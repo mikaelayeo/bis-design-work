@@ -80,6 +80,7 @@
 /* BisSnackbar (surface) */
 .bis-snack{position:fixed;right:16px;top:56px;z-index:60;display:flex;align-items:flex-start;gap:8px;background:var(--bis-surface);color:var(--bis-text);padding:12px;border-radius:8px;font-size:14px;line-height:20px;min-width:250px;max-width:302px;box-shadow:0 0 4px rgba(25,25,26,.15)}
 .bis-snack .sn-i{color:var(--bis-icon-success);font-size:16px;line-height:20px;flex:none}.bis-snack .sn-b{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px}.bis-snack .sn-x{border:0;background:none;color:#C9C9CE;cursor:pointer;padding:0 2px;font-size:14px;line-height:20px;flex:none}.bis-snack .sn-x:hover{color:var(--bis-text-2)}
+.bis-snack .sn-x{transition:.2s ease-in-out}  /* BisSnackbar close button motion, live Storybook 2026-11-29 */
 /* BisSelect (multiple, combobox, chips): the DS pre-release has it; this mirrors it for the user pickers */
 .bis-select{position:relative}
 .bis-select .dd{position:absolute;left:0;right:0;top:100%;margin-top:2px;overflow:hidden;background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:var(--bis-r);box-shadow:0 4px 12px rgba(0,0,0,.12);z-index:10}
@@ -101,7 +102,7 @@
 .bis-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 :focus-visible{outline:3px solid var(--bis-primary-150);outline-offset:0;box-shadow:none}
 /* G1 BisStepper (+ save status) */
-.bis-stepper-wrap{background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:8px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.bis-stepper-wrap{background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:4px;padding:16px 20px;display:flex;align-items:center;gap:16px;flex-wrap:wrap}
 .bis-stepper{list-style:none;margin:0;padding:0;display:flex;align-items:center;flex:1 1 380px;min-width:0;gap:0;flex-wrap:nowrap}
 .bis-step{display:flex;align-items:center;gap:8px;color:var(--bis-text-2);font-size:16px;line-height:26px}
 .bis-step+.bis-step::before{content:"";width:32px;flex:1 1 16px;min-width:12px;max-width:48px;height:1px;background:var(--bis-stroke);margin:0 4px 0 12px}
@@ -135,6 +136,8 @@
 .bis-bulkbar{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bis-primary-lighter);border:1px solid var(--bis-stroke);border-radius:4px;box-shadow:0 0 8px rgba(0,0,0,.15);flex-wrap:wrap}
 .bis-bulkbar .sel{font-weight:600}.bis-bulkbar .grow{flex:1}
 .bis-bulkbar .bdiv{width:1px;align-self:stretch;min-height:20px;background:var(--bis-stroke)}
+/* BULK card (Mika 2026-11-29): buttons in the bar never wrap or squeeze; when the bar is too narrow the row wraps and the main action stays on the right */
+.bis-bulkbar .bis-btn{flex-shrink:0;white-space:nowrap}.bis-bulkbar .bis-btn.primary{margin-left:auto}
 .bis-bulk-fixed{position:fixed;left:50%;bottom:76px;transform:translateX(-50%);z-index:20;width:min(640px,calc(100% - 32px))}
 /* G6 BisTreeList (role=tree; nested lists; level colours by depth) */
 .bis-tree,.bis-tree ul{list-style:none;margin:0;padding:0}
@@ -143,7 +146,7 @@
 .bis-trow{display:flex;align-items:center;gap:10px;min-height:34px;padding:4px 8px 4px 12px;border:1px solid var(--bis-stroke);border-radius:4px;background:var(--bis-surface)}
 .bis-trow:hover,.bis-trow:focus-within{background:var(--bis-primary-lighter);border-color:var(--bis-primary-400)}
 .bis-trow.sel{background:var(--bis-primary-lighter);border-color:var(--bis-primary-400)}
-.bis-dot{width:9px;height:9px;border-radius:2px;flex:none}
+.bis-dot{width:9px;height:9px;border-radius:50%;flex:none} /* round (Mika 2026-11-29; Figma draws a 9px square) */
 .bis-tname{flex:1;min-width:0}
 .bis-create{opacity:0;border:0;background:none;color:var(--bis-text-primary);font-weight:600;padding:0 4px;border-radius:4px;cursor:pointer;font-size:14px;font-family:inherit}
 .bis-trow:hover .bis-create,.bis-trow:focus-within .bis-create,.bis-create:focus-visible{opacity:1}
@@ -176,21 +179,33 @@
 .bis-grid>.c-12{grid-column:span 12}.bis-grid>.c-7{grid-column:span 7}.bis-grid>.c-5{grid-column:span 5}.bis-grid>.c-6{grid-column:span 6}.bis-grid>.c-4{grid-column:span 4}.bis-grid>.c-8{grid-column:span 8}
 @media(max-width:900px){.bis-grid>*{grid-column:span 12!important}}
 
-/* STAND-IN motion (Mika Nov 22: hover felt abrupt): 160ms ease on hover and focus changes; reduced motion switches it off */
-.bis-btn,.bis-chip,.bis-check,.bis-input,.bis-trow,.bis-create,.bis-step>button,.bis-scard-h .ed,.bis-banner .b-x,.bis-select .dd .opt,.bis-select .chips button,.bis-savestat button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease,box-shadow .16s ease}
+/* Motion (Mika 2026-11-29, review card MOTION "Match each component"): each component's own transition, read from the live Storybook
+   (pre.storybook.bissafety.app, Pre_Release) on 2026-11-29. No easing written = the browser default (ease), as in the DS.
+   BisButton 300ms ease-in-out (all) · BisChip background-color, border-color, filter .15s; its dismiss button opacity .15s · BisCheckbox .2s ease-in-out (all)
+   BisInput / BisSearchField / BisSelect field border-color, box-shadow .2s · BisSelect option background-color .2s, box-shadow .15s
+   STAND-IN, no Storybook component yet (nothing to read), so the old 160ms ease stays: tree row and Create, stepper step button and save status, summary card edit, banner close.
+   Reduced motion switches all of it off. */
+.bis-btn{transition:300ms ease-in-out}
+.bis-chip{transition:background-color .15s,border-color .15s,filter .15s}
+.bis-chip button,.bis-select .chips button{transition:opacity .15s}
+.bis-check{transition:.2s ease-in-out}
+.bis-input{transition:border-color .2s,box-shadow .2s}
+.bis-select .dd .opt{transition:background-color .2s,box-shadow .15s}
+.bis-trow,.bis-create,.bis-step>button,.bis-scard-h .ed,.bis-banner .b-x,.bis-savestat button{transition:background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease,box-shadow .16s ease}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
 
-/* G7 Collapse type="step" (approved by Mika Nov 22; from ds-components\review.html) */
+/* G7 Collapse type="step" (approved by Mika Nov 22; from ds-components\review.html)
+   DV-RADIUS (Mika 2026-11-29, follow the DS): 4px radius and a 52px header, as BisSection / Collapse in the live Storybook (bisSection-head 52px, radius 4px) */
 :root{--bis-surface-secondary-lightest:#F2F2F2;--bis-surface-success-lightest:#FAFFF2}
-.bis-acc{border:1px solid var(--bis-stroke-light);border-radius:8px;padding:12px;background:var(--bis-surface-secondary-lightest);display:flex;align-items:center;gap:10px;margin-top:8px}
+.bis-acc{border:1px solid var(--bis-stroke-light);border-radius:4px;box-sizing:border-box;min-height:52px;padding:0 12px;background:var(--bis-surface-secondary-lightest);display:flex;align-items:center;gap:10px;margin-top:8px}
 .bis-acc>.sn{width:18px;height:18px;border-radius:999px;border:1px solid var(--bis-stroke);background:var(--bis-surface-2);color:var(--bis-text-2);font-size:12px;line-height:16px;font-weight:600;display:grid;place-items:center;flex:none}
 .bis-acc>.lb{font-weight:600;color:var(--bis-text-2);flex:1}
 .bis-acc.done{background:var(--bis-surface-success-lightest);border-color:var(--bis-stroke-success-light)}
 .bis-acc.done>.sn{background:var(--bis-surface-success-lighter);border-color:var(--bis-stroke-success-light);color:var(--bis-icon-success)}
 .bis-acc.done>.lb{color:var(--bis-text)}
-.bis-acc.active{background:var(--bis-surface);border-color:var(--bis-primary);align-items:flex-start;flex-wrap:wrap}
-.bis-acc.active>.sn{background:var(--bis-primary);border-color:var(--bis-primary);color:#fff}
-.bis-acc.active>.lb{color:var(--bis-text)}
+.bis-acc.active{background:var(--bis-surface);border-color:var(--bis-primary);align-items:flex-start;flex-wrap:wrap;padding:0 12px 12px;row-gap:0}
+.bis-acc.active>.sn{background:var(--bis-primary);border-color:var(--bis-primary);color:#fff;margin-top:16px}
+.bis-acc.active>.lb{color:var(--bis-text);min-height:50px;display:flex;align-items:center}
 .bis-acc>.body{width:100%;padding-left:28px;font-size:12px;line-height:16px;color:var(--bis-text-2)}
 /* BisSegmentedButtons variant=tonal shape=pill (values read from the live Storybook, Pre_Release) */
 .bis-seg.filter{margin:2px 0 8px}
@@ -231,6 +246,7 @@
 .bis-tabs button[aria-selected=true]::after{content:"";position:absolute;left:0;right:0;bottom:-5px;height:4px;background:var(--bis-primary);border-radius:2px 2px 0 0}
 .bis-tabs button:hover:not([aria-selected=true]){color:var(--bis-text)}
 .bis-tabs button:disabled{color:var(--bis-text-secondary-light);cursor:not-allowed}
+.bis-tabs button{transition:color 200ms ease-in-out,background-color 200ms ease-in-out,border-color 200ms ease-in-out}  /* BisTab motion, live Storybook 2026-11-29 (its sliding indicator is not copied: ours is drawn per tab) */
 /* STAND-IN BisSelect (single, with search): flag B16, the pre-release single select was not compared in detail */
 .bis-sg{position:relative;display:inline-block}.bis-sg.full{display:block;width:100%}
 .bis-sg .sgb{display:flex;align-items:center;justify-content:space-between;gap:8px;width:100%;min-height:34px;padding:0 13px;border:1px solid var(--bis-stroke);border-radius:var(--bis-r);background:var(--bis-surface);font:inherit;font-size:14px;color:var(--bis-text);cursor:pointer;text-align:left}
@@ -249,13 +265,16 @@
 
 
 .bis-sg .none{padding:10px;color:var(--bis-text-2);font-size:12px}
-.bis-seg button,.bis-sg .sgb{transition:background-color .16s ease,border-color .16s ease,color .16s ease}
+/* motion, live Storybook 2026-11-29: BisSegmentedButtons items are BisButtons (300ms ease-in-out); BisSelect field border-color, box-shadow .2s; option background-color .2s, box-shadow .15s */
+.bis-seg button{transition:300ms ease-in-out}
+.bis-sg .sgb,.bis-sg.field .selbox{transition:border-color .2s,box-shadow .2s}
+.bis-sg .opt{transition:background-color .2s,box-shadow .15s}
 
 /* tooltip on a disabled segment: the reason it is off (stand-in B25) */
-.bis-seg button[data-tip],.lchip[data-tip]{position:relative}
-.bis-seg button[data-tip]::after,.lchip[data-tip]::after{content:attr(data-tip);position:absolute;z-index:40;top:100%;left:0;margin-top:8px;width:max-content;max-width:260px;padding:8px 12px;border-radius:var(--bis-r);background:var(--bis-text);color:var(--bis-surface);font-size:14px;font-weight:600;line-height:21px;text-align:left;white-space:normal;opacity:0;visibility:hidden;pointer-events:none}
-.bis-seg button[data-tip]::before,.lchip[data-tip]::before{content:"";position:absolute;z-index:41;top:100%;left:16px;margin-top:4px;width:8px;height:8px;background:var(--bis-text);transform:rotate(45deg);opacity:0;visibility:hidden;pointer-events:none}
-.bis-seg button[data-tip]:hover::after,.bis-seg button[data-tip]:hover::before,.lchip[data-tip]:hover::after,.lchip[data-tip]:hover::before{opacity:1;visibility:visible}
+.bis-seg button[data-tip],.lchip[data-tip],.tdel[data-tip],.tbtn[data-tip]{position:relative}
+.bis-seg button[data-tip]::after,.lchip[data-tip]::after,.tdel[data-tip]::after,.tbtn[data-tip]::after{content:attr(data-tip);position:absolute;z-index:40;top:100%;left:0;margin-top:8px;width:max-content;max-width:260px;padding:8px 12px;border-radius:var(--bis-r);background:var(--bis-text);color:var(--bis-surface);font-size:14px;font-weight:600;line-height:21px;text-align:left;white-space:normal;opacity:0;visibility:hidden;pointer-events:none}
+.bis-seg button[data-tip]::before,.lchip[data-tip]::before,.tdel[data-tip]::before,.tbtn[data-tip]::before{content:"";position:absolute;z-index:41;top:100%;left:16px;margin-top:4px;width:8px;height:8px;background:var(--bis-text);transform:rotate(45deg);opacity:0;visibility:hidden;pointer-events:none}
+.bis-seg button[data-tip]:hover::after,.bis-seg button[data-tip]:hover::before,.lchip[data-tip]:hover::after,.lchip[data-tip]:hover::before,.tdel[data-tip]:hover::after,.tbtn[data-tip]:hover::after,.tdel[data-tip]:hover::before,.tbtn[data-tip]:hover::before,.tdel[data-tip]:focus-visible::after,.tbtn[data-tip]:focus-visible::after,.tdel[data-tip]:focus-visible::before,.tbtn[data-tip]:focus-visible::before{opacity:1;visibility:visible}
 
 /* bulk bar with a field: one row; the field takes the free width, chips scroll inside it instead of growing the bar */
 .bis-bulkbar .bis-sg.field{flex:1 1 240px;width:auto;min-width:200px}
@@ -415,10 +434,11 @@ main{padding-bottom:120px}
 .card-h2{display:flex;align-items:center;gap:8px;margin-bottom:10px;font-weight:600;font-size:14px}
 .card-h2 .sp{flex:1}
 .hint{position:relative;display:inline-block}
-.hint .bis-tip{display:block;opacity:0;visibility:hidden;transition:opacity .18s ease,visibility 0s linear .18s;top:100%;left:0;margin-top:6px;width:300px}
+.hint .bis-tip{display:block;opacity:0;visibility:hidden;top:100%;left:0;margin-top:6px;width:300px}  /* BisTooltip has no transition in the live Storybook (2026-11-29), so it shows at once */
 .hint.r .bis-tip{left:auto;right:0}
 .hint.r .bis-tip::after{left:auto;right:20px}
-.hint:hover .bis-tip,.hint:focus-within .bis-tip{opacity:1;visibility:visible;transition:opacity .18s ease .12s,visibility 0s}
+.hint:hover .bis-tip,.hint:focus-within .bis-tip{opacity:1;visibility:visible}
+.hint .bis-tip.bis-pop{transition:opacity .18s ease,visibility 0s linear .18s}.hint:hover .bis-tip.bis-pop,.hint:focus-within .bis-tip.bis-pop{transition:opacity .18s ease .12s,visibility 0s}  /* Help popover is a stand-in (B23), no DS component to read: keeps its fade */
 /* Help popover (Mika, Nov 24): white, with a header, blue step numbers and a small grey closing line. Stand-in (B23): the DS BisTooltip is dark and text-only. */
 .bis-tip.bis-pop{background:var(--bis-surface);color:var(--bis-text);border:0;border-radius:8px;padding:0;width:340px;max-width:340px;font-weight:400;box-shadow:0 2px 10px rgba(25,25,26,.15)}
 .bis-tip.bis-pop::after{left:20px;top:-4px;box-shadow:-1px -1px 2px rgba(25,25,26,.06)}
@@ -463,13 +483,13 @@ main{padding-bottom:120px}
 .mgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px 24px}
 @media(max-width:700px){.mgrid{grid-template-columns:1fr}}
 .loc-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--bis-stroke-light);border-radius:var(--bis-r);padding:3px 8px;font-size:12px;background:var(--bis-surface)}
-.loc-chip .dot{width:8px;height:8px;border-radius:2px}
+.loc-chip .dot{width:8px;height:8px;border-radius:50%}
 /* Site step */
 .ssub{font-size:12px;line-height:16px;color:var(--bis-text-2);margin:2px 0 10px}
 .lvl-row{display:flex;align-items:center;gap:12px;margin:8px 0}.lvl-row .lk{width:52px;font-size:12px;color:var(--bis-text-2);flex:none}
 .lchips{display:flex;gap:4px;flex-wrap:wrap}
 /* BisChip selectable (values from the live Storybook): level words and filter pills */
-.lchip,.fpill{border:1px solid var(--bis-stroke);border-radius:4px;background:var(--bis-surface);color:var(--bis-text-primary);padding:4px 6px;min-height:28px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background-color .16s ease,border-color .16s ease,color .16s ease,opacity .16s ease}
+.lchip,.fpill{border:1px solid var(--bis-stroke);border-radius:4px;background:var(--bis-surface);color:var(--bis-text-primary);padding:4px 6px;min-height:28px;font:inherit;font-size:14px;font-weight:600;cursor:pointer;display:inline-flex;gap:6px;align-items:center;transition:background-color .15s,border-color .15s,filter .15s}  /* selectable BisChip motion, live Storybook 2026-11-29 */
 .lchip:hover:not(:disabled),.fpill:hover{filter:brightness(.97)}
 .lchip.on,.fpill[aria-pressed=true]{background:var(--bis-primary-lighter)}
 .lchip:disabled{opacity:1;cursor:default;color:color-mix(in srgb,var(--bis-text-primary) 50%,transparent);border-color:color-mix(in srgb,var(--bis-stroke) 50%,transparent)}
@@ -501,7 +521,7 @@ main{padding-bottom:120px}
 .irow,.crow-h,.bis-trow{cursor:pointer}
 .irow{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--bis-stroke-light);transition:background-color .16s ease}.irow:last-child{border-bottom:0}
 .irow:hover,.irow.sel{background:var(--bis-primary-lighter)}.irow.locked{cursor:default}.irow.locked:not(.sel):hover{background:none}.irow .tx{flex:1;min-width:0}.irow .tx small{display:block;font-size:12px;color:var(--bis-text-2)}
-.bis-bulkbar.inmodal{margin-top:8px;box-shadow:none;gap:8px;flex-wrap:nowrap}.bis-bulkbar.inmodal .bis-sg.pillsel .sgb{min-width:0}.bis-bulkbar.inmodal .sel{white-space:nowrap}
+.bis-bulkbar.inmodal{margin-top:8px;box-shadow:none;gap:8px;flex-wrap:wrap}.bis-bulkbar.inmodal .bis-sg.pillsel .sgb{min-width:0}.bis-bulkbar.inmodal .sel{white-space:nowrap}
 .lvl-loc{display:flex;gap:16px;align-items:flex-start}.lvl-loc>div:first-child{flex:1;min-width:0}
 .req{color:var(--bis-text-error)}
 
@@ -541,6 +561,61 @@ main{padding-bottom:120px}
 .rhd .ed:hover,.ritem .ed:hover,.rhd .ed:focus-visible,.ritem .ed:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
 .rhd .ed.rm:hover,.ritem .ed.rm:hover,.rhd .ed.rm:focus-visible,.ritem .ed.rm:focus-visible{color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
 .bis-sg .opt .sgt{margin-left:auto;font-size:12px;color:var(--bis-text-2)}.bis-sg .opt .sgt+.ck{margin-left:0}
+/* Nov 26 (D-117 to D-125): counters, name errors, types of place, schedule days, removal popover, Field Management stand-in */
+.bis-count{font-size:12px;line-height:16px;color:var(--bis-text-2);margin-left:auto;flex:none}.bis-count.over{color:var(--bis-text-error)}
+.nmeta{display:flex;gap:8px;align-items:flex-start;margin-top:4px;min-height:16px}.nerr{font-size:12px;line-height:16px;color:var(--bis-text-error);flex:1}.nerr[hidden]{display:none}
+.bis-input.invalid{border-color:var(--bis-text-error)}.bis-input.invalid:focus-within{border-color:var(--bis-text-error)}
+.nbad,.inote{display:block;font-size:12px;line-height:16px;margin-top:2px;font-weight:400}.nbad{color:var(--bis-text-error)}.inote{color:var(--bis-text-2)}
+.bis-banner.error{background:var(--bis-surface-error-lighter);border-color:var(--bis-text-error);color:var(--bis-text-error)}.bis-banner.error .b-icon{color:var(--bis-text-error)}
+.bis-banner+.slist,.bis-banner+.bis-banner{margin-top:8px}
+.bis-badge.warn{background:#FFF1D6;color:#8A5300}
+.rmpop{position:fixed;z-index:70;width:320px;background:var(--bis-surface);border-radius:8px;box-shadow:0 2px 12px rgba(25,25,26,.2);padding:14px 16px}
+.rmpop .rp-h{display:flex;gap:10px;font-size:14px;line-height:20px}.rmpop .rp-h i{color:#C77700;margin-top:3px;flex:none}
+.rmpop .rp-f{display:flex;justify-content:flex-end;gap:8px;margin-top:12px}
+.lvl-row .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;margin-left:4px;transition:background-color .16s ease,color .16s ease}
+.lvl-row .ed.rm:hover,.lvl-row .ed.rm:focus-visible{color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
+.tdel[aria-disabled=true]{cursor:default;color:#C4C4CA}.tdel[aria-disabled=true]:hover{background:none;color:var(--bis-icon-default-light)}
+.tdel[data-tip]::after{left:auto;right:0}.tdel[data-tip]::before{left:auto;right:10px}
+.lvl-add{margin:8px 0 0}
+.bis-dot.round{width:8px;height:8px;border-radius:50%}
+.bis-chip.sec{border-color:var(--bis-stroke);color:var(--bis-text-2);background:var(--bis-surface);font-weight:400}.bis-chip.sec button{color:var(--bis-text-2)}.bis-chip.sec:hover button{color:var(--bis-text)}
+.tbox{border:1px solid var(--bis-stroke);border-radius:4px;padding:6px 8px 4px;margin:0 0 12px;background:var(--bis-surface)}.tb-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px}.tb-h .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;font-size:13px;transition:background-color .16s ease,color .16s ease}.tb-h .ed:hover,.tb-h .ed:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
+.tb-r{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;height:24px;box-sizing:border-box;padding:0 8px;margin-bottom:4px;border:1px solid var(--bis-stroke-light);border-left:4px solid var(--tc);border-radius:4px}.tb-r b{margin-left:auto;font-weight:600;color:var(--bis-text-2)}
+.bis-modal-b .bis-help{line-height:18px;margin:0 0 10px}.bis-modal-b .bis-label{margin-bottom:2px}.mgrid .bis-label{margin-bottom:6px}.mgrid .bis-help{margin:0 0 8px;line-height:20px}.bis-modal-b .imp-bar{margin:0 0 10px}.bis-modal-b .implist{margin-top:0}
+.bis-modal-h i.lead{position:relative;top:1px;margin-right:-2px}
+.irow .tx{line-height:22px}.irow .tx small{line-height:16px;margin-top:1px}.irow .tx small.inote{margin-top:2px}
+/* Nov 26 (Mika, Figma 570:14500 + 221:9208): types of place list, and the coloured bar on every hierarchy row (the look of the mobile cards) */
+.tlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
+.trow{position:relative;display:flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;width:424px;max-width:calc(100% - 48px);margin-left:calc(var(--d)*24px);padding:0 8px 0 4px;border:1px solid var(--bis-stroke);border-left:4px solid var(--tc);border-radius:4px;background:var(--bis-surface);transition:margin-left .16s ease,border-color .16s ease,opacity .16s ease}
+.trow[data-nested]::before{content:"";position:absolute;left:-15px;bottom:50%;width:14px;height:var(--eh);border-left:1px solid var(--bis-stroke);border-bottom:1px solid var(--bis-stroke);border-bottom-left-radius:6px;pointer-events:none}
+.tlist{position:relative}.tlist.canDrag .trow{cursor:grab}.tlist .trow .bis-sg,.tlist .trow .tbtns{cursor:auto}.tlist .trow .tbtn,.tlist .trow .tdel,.tlist .trow .sgb{cursor:pointer}.tlist .trow .tbtn[aria-disabled=true],.tlist .trow .tdel[aria-disabled=true]{cursor:default}.trow.dragging{opacity:.45}.trow.dz-in{background:var(--bis-primary-lighter);border-color:var(--bis-primary-400);border-left-color:var(--tc)}
+#tline{position:absolute;height:2px;border-radius:2px;background:var(--bis-primary-400);pointer-events:none;z-index:5}#tline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--bis-primary-400)}#tline[hidden]{display:none}
+.tbtns .tdel{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;font-size:14px;transition:background-color .16s ease,color .16s ease}.tbtns .tdel:hover:not([aria-disabled=true]),.tbtns .tdel:focus-visible:not([aria-disabled=true]){color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
+.tgrip{border:0;background:none;color:#9A9AA2;cursor:grab;padding:4px 3px;border-radius:4px;display:flex;font-size:12px}.tgrip:hover{color:var(--bis-text-primary)}.tgrip[aria-disabled=true],.tgrip[aria-disabled=true]:hover{color:#D3D3D8;cursor:default}.tgrip:active{cursor:grabbing}
+.trow .bis-sg{flex:0 0 auto}
+.tbtns{margin-left:auto;display:flex;align-items:center;gap:6px}
+.tbtn{width:28px;height:28px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;background:#E7E7EA;color:var(--bis-text-primary);font-size:13px;cursor:pointer;position:relative;transition:background-color .16s ease,color .16s ease}
+.tbtn:hover:not([aria-disabled=true]){background:var(--bis-primary-lighter);color:var(--bis-primary-400)}
+.tbtn[aria-disabled=true]{background:#F2F2F4;color:#C2C2C8;cursor:default}
+.tbtn[data-tip]::after{left:auto;right:0}.tbtn[data-tip]::before{left:auto;right:10px}
+.tfoot{display:flex;align-items:center;justify-content:flex-end;gap:8px;margin-top:12px}.tcount{font-size:12px;color:var(--bis-text-2);margin-right:4px}
+.bis-tree ul{border-left:0}.bis-tree ul>li{position:relative}
+.bis-tree ul>li::before{content:"";position:absolute;left:-13px;top:-6px;width:13px;height:24px;border-left:1px solid var(--bis-stroke);border-bottom:1px solid var(--bis-stroke);border-bottom-left-radius:6px;pointer-events:none}
+.bis-tree ul>li:not(:last-child)::after{content:"";position:absolute;left:-13px;top:18px;bottom:-6px;border-left:1px solid var(--bis-stroke);pointer-events:none}
+/* Bar versus dot (Mika 2026-11-29, DS hand-off web-bislistitem / web-bistreelist): the left bar is only for contained cards,
+   bordered and listed separately (.trow and .tb-r type rows; future BisListItem prop). Tree rows (.bis-trow crew tree) and inline
+   lists touch each other, so they use the round level dot (.bis-dot), never the bar. A row never has both. */
+
+.bis-seg button[aria-disabled=true]{opacity:.5;cursor:default}
+.rwhen{flex-wrap:wrap}.rwhen .rwn{flex-basis:100%;margin:0}.rwhen .rmsg{flex-basis:100%}
+.rdays{display:flex;gap:4px;flex-wrap:wrap}
+.lchip.bad{border-color:var(--bis-text-error);color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
+.lchip i.fa-circle-exclamation{color:#C77700}.lchip.bad i.fa-circle-exclamation{color:var(--bis-text-error)}
+.rnm{padding:6px 12px 0}
+.rhd .bis-count{margin-left:0}
+.fmt{width:100%;border-collapse:collapse}.fmt th{text-align:left;font-size:12px;line-height:16px;color:var(--bis-text-2);font-weight:600;padding:8px;border-bottom:1px solid var(--bis-stroke-light)}.fmt td{padding:10px 8px;border-bottom:1px solid var(--bis-stroke-light);font-size:14px;vertical-align:middle}.fmt td.act{text-align:right;width:40px}
+.fmt .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:inline-flex;cursor:pointer}.fmt .ed.rm:hover,.fmt .ed.rm:focus-visible{color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
+.fm-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.fm-stat{border:1px solid var(--bis-stroke-light);border-radius:var(--bis-r);padding:14px}.fm-stat b{display:block;font-size:28px;line-height:34px;font-weight:600}.fm-stat span{font-size:12px;color:var(--bis-text-2)}
 /* Footer */
 .foot{position:fixed;left:0;right:0;bottom:0;background:var(--bis-surface);border-top:1px solid var(--bis-stroke-light);padding:12px 30px;display:flex;align-items:center;gap:8px;z-index:15}
 .foot[hidden]{display:none}
@@ -554,13 +629,14 @@ main{padding-bottom:120px}
 <div id="review" role="region" aria-label="Prototype controls"><div class="rv">
  <div class="rv-mt"><span class="rv-ttl">FM onboarding · Wave 1</span><span class="rv-sub">Phase 4: Home, Welcome, Crew, Site, Job, Routine · sample data</span></div>
  <div class="rv-right"><div class="rv-state"><span class="rv-lb">State</span><button class="rv-nav" id="pv" type="button" aria-label="Previous screen">‹</button>
-  <span class="rv-sel"><select id="jump" aria-label="Go to screen"><option value="home">Home</option><option value="welcome">Welcome</option><option value="crew">1 Crew</option><option value="site">2 Site</option><option value="job">3 Job</option><option value="routine">4 Routine</option></select><i>▼</i></span>
+  <span class="rv-sel"><select id="jump" aria-label="Go to screen"><option value="home">Home</option><option value="welcome">Welcome</option><option value="crew">1 Crew</option><option value="site">2 Site</option><option value="job">3 Job</option><option value="routine">4 Routine</option><option value="fm">Field Management (after setup)</option></select><i>▼</i></span>
   <button class="rv-nav" id="nx" type="button" aria-label="Next screen">›</button></div>
   <div class="rv-more"><button class="rv-btn" id="cb" type="button" aria-expanded="false" aria-haspopup="true" aria-controls="rvmenu">Controls ▾</button>
    <div class="rv-menu" id="rvmenu">
     <div class="rv-now"><span>Now showing</span><b id="now"></b></div>
     <div class="rv-sec">Prototype</div>
     <div class="rv-row"><label class="rv-lb" for="portal">Portal</label><select id="portal" aria-label="Portal state"><option value="users">With users</option><option value="none">No users</option></select></div>
+    <div class="rv-row"><label class="rv-lb" for="viewer">Home banner seen by</label><select id="viewer" aria-label="Who is looking at Home"><option value="owner">The admin setting up</option><option value="other">Another admin</option></select></div>
     <div class="rv-row"><label class="rv-lb" for="ssdemo">Save badge</label><select id="ssdemo" aria-label="Save badge state"><option value="live">Live (auto)</option><option value="saving">Saving</option><option value="min12">Saved 12 min ago</option><option value="hr3">Saved 3 hours ago</option><option value="err">Couldn’t save</option></select></div>
     <div class="rv-chips"><button class="rv-btn" id="reset" type="button">Reset prototype</button></div>
     <p class="rv-note">Everything on this page is sample data.</p>
@@ -590,13 +666,19 @@ const LOCS=(()=>{const st=[],roots=[];const a=T.map(([n,c,d],i)=>{st.length=d;co
  const stack=[];a.forEach(l=>{if(l.d>0)stack[l.d-1].kids.push(l);else roots.push(l);stack[l.d]=l;});a.roots=roots;return a;})();
 const NAV=['Home','Profile','Store','Rewards','Purchases','Users','Reporting','Calendar','Assets','Folders','QR','Field','Admin'];
 const STEPS=[['crew','Crew'],['site','Site'],['job','Job'],['routine','Routine']];
-const ROUTES=['home','welcome','crew','site','job','routine'];
-const fresh=()=>({route:'home',portal:new URLSearchParams(location.search).get('portal')==='none'?'none':'users',bannerOff:false,started:false,crews:[],sel:new Set(),m:null,n:0,tf:'l0',ret:[],s:{lv:1,words:[null,null,null],step:1,sites:[],n:0,filter:'all',q:'',csel:new Set(),ctf:null,targets:[]},j:{step:1,sites:[],n:0,filter:'all',q:'',csel:new Set(),ctf:null,targets:[]},r:{tab:'tpl',list:[],n:0,seq:0,rename:null,adding:null,editing:null,err:false}});
+const ROUTES=['home','welcome','crew','site','job','routine','fm'];
+const fresh=()=>({route:'home',portal:new URLSearchParams(location.search).get('portal')==='none'?'none':'users',bannerOff:false,started:false,viewer:'owner',otherOff:false,done:false,resume:'crew',fmTab:'overview',crews:[],sel:new Set(),m:null,n:0,tf:'l0',ret:[],s:{lv:1,words:[null,null,null],depth:[0,0,0],step:1,sites:[],n:0,filter:'all',q:'',csel:new Set(),ctf:null,targets:[]},j:{word:'Job',step:1,sites:[],n:0,filter:'all',q:'',csel:new Set(),ctf:null,targets:[]},r:{tab:'tpl',list:[],n:0,seq:0,rename:null,adding:null,editing:null,err:false}});
 let S=fresh();
 /* Site and Job share one step: P() is the list being built on this route, K() its words */
 const JOB=()=>S.route==='job';
 const P=()=>JOB()?S.j:S.s;
-const K=()=>JOB()?{one:'Job',many:'Jobs',lone:'job',lmany:'jobs'}:{one:'Site',many:'Sites',lone:'site',lmany:'sites'};
+/* the client's word for a Job (S-1.5: picked from a list, preselected Job; docs and support always say Job) */
+const JWORDS=['Job','Project','Work order'];
+const jw=()=>{ const o=S.j.word||'Job'; return {one:o,many:o+'s',lone:o.toLowerCase(),lmany:o.toLowerCase()+'s'}; };
+/* the client's word for the places crews work at (Anita, Nov 26): one type of place keeps its own name (Branch, Branches); two or more types are called Places */
+const plural=w=>/(s|x|z|ch|sh)$/i.test(w)?w+'es':/[^aeiou]y$/i.test(w)?w.slice(0,-1)+'ies':w+'s';
+const pw=()=>{ const o=(S.s.lv===1&&S.s.words[0])?S.s.words[0]:'Place', m=(S.s.lv===1&&S.s.words[0])?plural(o):'Places'; return {one:o,many:m,lone:o.toLowerCase(),lmany:m.toLowerCase()}; };
+const K=()=>JOB()?jw():pw();
 const $=s=>document.querySelector(s);
 const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const user=id=>USERS.find(u=>u.id===id);
@@ -622,18 +704,23 @@ function autosave(){ SAVE.status='saving'; SAVE.skew=0; ssDraw(); announce('Savi
 setInterval(ssDraw,5000);
 
 /* ============ Routing ============ */
-function go(r){ S.route=r; S.m=null; if(r!=='home') S.started=true; if(location.hash!=='#/'+r) history.replaceState(null,'','#/'+r); render(); window.scrollTo(0,0); }
+/* Setup is one state per portal (D-120): it counts as started once the first crew is saved, and "Continue setup" returns to the step where the admin stopped (each step saves). */
+const isStarted=()=>S.crews.length>0&&!S.done;
+function go(r){ S.route=r; S.m=null; if(STEPS.some(s=>s[0]===r)) S.resume=r; if(location.hash!=='#/'+r) history.replaceState(null,'','#/'+r); render(); window.scrollTo(0,0); }
 function render(){
- $('#jump').value=S.route; $('#portal').value=S.portal;
+ $('#jump').value=S.route; $('#portal').value=S.portal; $('#viewer').value=S.viewer;
  $('#nav').innerHTML=NAV.map(n=>`<button type="button" data-act="nav" data-n="${n}" id="nav-${n}"${(n==='Field'?S.route!=='home':n==='Home'&&S.route==='home')?' class="on" aria-current="page"':''}>${n}</button>`).join('')+'<button type="button" class="pinfo" aria-label="Info"><i class="fa-solid fa-square" aria-hidden="true"></i></button>';
- const v={home,welcome,crew,site,job:site,routine}[S.route];
+ const v={home,welcome,crew,site,job:site,routine,fm}[S.route];
  const sc2=$('#cl2')?$('#cl2').scrollTop:0; $('#app').innerHTML=v(); foot(); bulk(); modal(); ssDraw(); if($('#cl2')) $('#cl2').scrollTop=sc2;
 }
 
 /* ============ Home: a banner only (BisBanner) ============ */
 function home(){
  const rows=[['course with form - test',' <b style="color:#d93025">Waiting for Form Completion.</b>','04/16/2026','-','07/21/2026','80%','10 Mins','2/2','-','Resume'],['Kavya topic override from course','','04/16/2026','-','-','80%','95 Mins','0/1','-','Start'],['Kavya course override 1','','04/16/2026','-','-','80%','90 Mins','0/1','-','Start'],['Continuous Learning 01 ORIGINAL','','04/16/2026','-','-','80%','11 Mins','0/1','-','Start'],['Occupational Health And Safety Awareness For Supervisors in 5 Steps','','03/30/2026','-','-','100%','60 Mins','0/1','<i class="fa-regular fa-file-pdf" style="color:#d93025;font-size:20px"></i>','Start'],['17112_safetycourse1','','03/25/2026','-','-','80%','90 Mins','0/1','-','Start']];
- const banner=S.bannerOff?'':`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body"><span class="bis-badge blue">NEW</span> <span class="b-title">Field Management</span> See which crews are where, what's been done today, using the locations and people you already have.</div><button class="bis-btn primary" type="button" data-act="goto" data-r="welcome">Set it up</button><button class="bis-btn secondary" type="button" data-act="remind">Remind me next time</button><button class="b-x" type="button" aria-label="Dismiss" data-act="dismiss"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>`;
+ /* D-120: the admin who started setup sees "Continue setup"; any other admin sees a dismissible info banner and nothing is blocked; "Remind me next time" is 3 days; the banner is gone once setup is done */
+ const started=isStarted(), other=S.viewer==='other';
+ const otherBanner=`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management setup"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body"><span class="b-title">Alex Brooks is setting up Field Management</span> You can keep using your portal as usual. This message goes away when setup is done.</div><button class="b-x" type="button" aria-label="Dismiss" data-act="dismissother"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>`;
+ const banner=other?(S.done||S.otherOff?'':otherBanner):S.bannerOff||S.done?'':`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">${started?'<span class="b-title">Field Management setup</span> You’ve started setting up. Pick up where you stopped: your work is saved.':'<span class="bis-badge blue">NEW</span> <span class="b-title">Field Management</span> See which crews are where, what\'s been done today, using the locations and people you already have.'}</div><button class="bis-btn primary" type="button" data-act="goto" data-r="${started?S.resume:'welcome'}">${started?'Continue setup':'Set it up'}</button><button class="bis-btn secondary" type="button" data-act="remind">Remind me next time</button><button class="b-x" type="button" aria-label="Dismiss" data-act="dismiss"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>`;
  return `<div class="home-tools"><button class="bis-btn secondary-primary sm" type="button">⊕ Add Course</button><button class="bis-btn secondary-primary sm" type="button">Request Training</button><div class="home-seg"><span>All</span><span>Training</span><span>Forms</span><span>Tasks</span><span>Folders</span></div></div>${banner}
  <div class="home-bar"><span>Assigned</span><span class="o">Show Asset Forms</span></div>
  <table class="home-t"><tr><th>Training</th><th>Added</th><th>Due Date</th><th>Started</th><th>Pass Mark</th><th>Estimated Time</th><th>Segment</th><th>Materials</th><th></th></tr>${rows.map(r=>`<tr><td><a>${r[0]}</a>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]}</td><td style="text-align:right"><span class="st ${r[9]==='Start'?'go':'re'}">${r[9]}</span></td></tr>`).join('')}</table>`;
@@ -652,7 +739,7 @@ function welcome(){
 function stepper(cur){
  const ci=STEPS.findIndex(s=>s[0]===cur);
  return `<div class="bis-stepper-wrap"><ol class="bis-stepper" aria-label="Set up progress">${STEPS.map(([k,t],i)=>{
-  const inner=`<span class="bis-step-dot">${i<ci?'<i class="fa-solid fa-check" aria-hidden="true"></i>':i+1}</span><span class="bis-step-label">${t}</span>${i<ci?'<span class="bis-sr"> completed</span>':''}`;
+  const inner=`<span class="bis-step-dot">${i<ci?'<i class="fa-solid fa-check" aria-hidden="true"></i>':i+1}</span><span class="bis-step-label">${k==='job'?jw().one:k==='site'?pw().one:t}</span>${i<ci?'<span class="bis-sr"> completed</span>':''}`;
   return `<li class="bis-step ${i<ci?'done':i===ci?'current':''}"${i===ci?' aria-current="step"':''}>${i<ci?`<button type="button" data-act="goto" data-r="${k}">${inner}</button>`:inner}</li>`; }).join('')}</ol><span class="bis-savestat" id="savestat" hidden></span></div>`;
 }
 const setHead=cur=>`<div class="settitle"><i class="fa-solid fa-wrench" aria-hidden="true"></i><h1 style="font-size:18px;font-weight:500">Set up Field Management</h1></div><div style="grid-column:span 12">${stepper(cur)}</div>`;
@@ -661,7 +748,7 @@ function foot(){
  const f=$('#foot'), r=S.route, i=STEPS.findIndex(s=>s[0]===r);
  if(i<0&&r!=='welcome'){ f.hidden=true; return; } f.hidden=false;
  if(r==='site'||r==='job'){ const J=r==='job', st=P().sites, full=st.length&&sitesWith()===st.length, nx=J?'routine':'job', pv=J?'site':'crew', ok=full||(J&&!st.length);
-  f.innerHTML=`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="${pv}">Back</button><span class="sp"></span>${!J&&!st.length?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">I don’t need Sites</button>`:st.length&&!full?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">${sitesWith()?'Save and add the rest later':'Add crews later'}</button>`:''}<button class="bis-btn primary lg" id="cont" type="button" data-act="scont">Continue</button>`; return; }
+  f.innerHTML=`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="${pv}">Back</button><span class="sp"></span>${!J&&!st.length?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">I don’t need ${pw().many}</button>`:st.length&&!full?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">${sitesWith()?'Save and add the rest later':'Add crews later'}</button>`:''}<button class="bis-btn primary lg" id="cont" type="button" data-act="scont">Continue</button>`; return; }
  if(r==='routine'){ const n=S.r.list.length; f.innerHTML=`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="job">Back</button><span class="sp"></span><button class="bis-btn secondary lg" type="button" data-act="rskip">Skip for now</button><button class="bis-btn primary lg" id="cont" type="button" data-act="rcreate">${n>1?'Create '+n+' routines':'Create routine'}</button>`; return; }
  const prev=r==='welcome'?'home':i>0?STEPS[i-1][0]:'welcome', next=i>=0&&i<STEPS.length-1?STEPS[i+1][0]:null;
  f.innerHTML=r==='welcome'?`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="home">Back</button>`:`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="${prev}">Back</button><span class="sp"></span>${r==='crew'?`<button class="bis-btn primary lg" id="cont" type="button" data-act="ccont">Continue</button>`:next?`<button class="bis-btn primary lg" type="button" data-act="goto" data-r="${next}">Continue</button>`:`<button class="bis-btn primary lg" type="button" data-act="toast" data-m="That is the end of what is built so far">Finish</button>`}`;
@@ -671,7 +758,7 @@ function foot(){
 /* BisTreeList: role=tree, one tab stop (arrows move between rows), see KEYBOARD */
 function node(l){
  const cr=crewOfLoc(l.id), sel=S.sel.has(l.id), n=esc(l.n);
- return `<li role="treeitem" aria-level="${l.d+1}" aria-selected="${sel}"><div class="bis-trow${cr?' done':''}${sel?' sel':''}"><span class="bis-dot" style="background:${LC[Math.min(l.d,4)]}"></span><span class="bis-tname">${n}</span>${cr?`<span class="bis-created"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Created</span><button class="bis-edit" type="button" tabindex="-1" data-act="edit" data-id="${cr.id}" aria-label="Edit crew ${n}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>`:''}<span class="bis-counter">${l.c}</span><input class="bis-check" type="checkbox" data-act="sel" data-id="${l.id}" aria-label="Select ${n}${cr?' (already a crew)':''}" tabindex="${S.tf===l.id?0:-1}"${cr?' aria-disabled="true"':''}${sel?' checked':''}></div>${l.kids.length?`<ul role="group">${l.kids.map(node).join('')}</ul>`:''}</li>`;
+ return `<li role="treeitem" aria-level="${l.d+1}" aria-selected="${sel}"><div class="bis-trow${cr?' done':''}${sel?' sel':''}" style="--tc:${LC[Math.min(l.d,4)]}"><span class="bis-dot" style="background:var(--tc)" aria-hidden="true"></span><span class="bis-tname">${n}</span>${cr?`<span class="bis-created"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Created</span><button class="bis-edit" type="button" tabindex="-1" data-act="edit" data-id="${cr.id}" aria-label="Edit crew ${n}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>`:''}<span class="bis-counter">${l.c}</span><input class="bis-check" type="checkbox" data-act="sel" data-id="${l.id}" aria-label="Select ${n}${cr?' (already a crew)':''}" tabindex="${S.tf===l.id?0:-1}"${cr?' aria-disabled="true"':''}${sel?' checked':''}></div>${l.kids.length?`<ul role="group">${l.kids.map(node).join('')}</ul>`:''}</li>`;
 }
 const crewIcon=(c)=>`<i class="fa-solid ${c} e-ic" aria-hidden="true"></i>`;
 function crew(){
@@ -681,7 +768,7 @@ function crew(){
  <div class="root"><span>${ROOT.n}</span><span class="bis-counter">${ROOT.c}</span><span class="sp"></span><input class="bis-check" type="checkbox" data-act="selall" aria-label="Select all locations"${allOn?' checked':''}${all.length?'':' disabled'}></div>
  <ul class="bis-tree" role="tree" aria-label="Your user hierarchy" aria-multiselectable="true" id="tree">${LOCS.roots.map(node).join('')}</ul></section>`;
  /* Created crews: a plain list, name + people count + edit (Figma 432:3067, Mika Nov 22: no source label, no path). BisSummaryCard is not used here. */
- const list=S.crews.length?`<ul class="clist" id="crewlist" aria-label="Created crews">${S.crews.map(c=>`<li><span class="n">${esc(c.name)}</span><span class="bis-counter" title="${c.members.length} people">${c.members.length}</span><button class="ed rm" type="button" data-act="crewrm" data-id="${c.id}" aria-label="Remove ${esc(c.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button><button class="ed" type="button" data-act="edit" data-id="${c.id}" aria-label="Edit ${esc(c.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></li>`).join('')}</ul>`
+ const list=S.crews.length?`<ul class="clist" id="crewlist" aria-label="Created crews">${S.crews.map(c=>`<li><span class="n">${esc(c.name)}${nameNote(S.crews,c,'crew')}</span><span class="bis-counter" title="${c.members.length} people">${c.members.length}</span><button class="ed rm" type="button" data-act="crewrm" data-id="${c.id}" aria-label="Remove ${esc(c.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button><button class="ed" type="button" data-act="edit" data-id="${c.id}" aria-label="Edit ${esc(c.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></li>`).join('')}</ul>`
   :`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i></span><div class="e-t">No crews yet</div><div class="e-d">${empty?'You can create one now and add people later.':'Create them from your hierarchy on the left, or start from scratch.'}</div><button class="bis-btn secondary" type="button" data-act="scratch"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Create crew</button></div>`;
  const right=`<aside class="c-5 card${S.tried&&S.tried.crew&&!S.crews.length?' invalid':''}"><div class="card-h2"><span>Created crews</span><span class="bis-counter">${S.crews.length}</span><span class="sp"></span>${S.crews.length?`<button class="bis-btn primary sm" type="button" data-act="scratch"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Create</button>`:''}</div>${list}</aside>`;
  return `<div class="bis-grid setup">${setHead('crew')}${left}${right}</div>`;
@@ -711,13 +798,20 @@ function modal(){
  const loc=m.locId&&LOCS.find(l=>l.id===m.locId), linked=!!loc;
  const title=m.type==='edit'?'Edit crew':linked?'Create crew from location':'Create crew';
  const picker=(k,l)=>pickerHtml(m,k,l);
- const members=linked?`<div class="bis-label">Crew members <span class="bis-counter">${m.members.length}</span></div><p class="bis-help">Members come from ${esc(loc.n)}. Change who is in that location to change them.</p><div class="plbox"><label class="plsearch"><input id="mSearch" type="search" placeholder="Search" aria-label="Search crew members" autocomplete="off" data-act="msearch"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></label><div id="mlist">${peopleList(m.members,{key:'locked',label:'Crew members, from your user hierarchy'})}</div></div>`
+ /* D-130: members of a crew made from a location start as a one-time copy of that location; add or remove like any crew, and it never changes the location */
+ const members=linked?`<div class="bis-label">Crew members <span class="bis-counter" id="mcount">${m.members.length}</span></div><p class="bis-help">Starts with the people in ${esc(loc.n)}. Adding or removing people here does not change ${esc(loc.n)}. Deactivated users are not included.</p>${picker("members","Search users to add as crew members")}`
   :`<div class="bis-label">Crew members <span class="bis-counter" id="mcount">${m.members.length}</span></div><p class="bis-help">Anyone in your portal. One person can join many crews.</p>${picker('members','Search users to add as crew members')}`;
  box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid fa-helmet-safety lead" aria-hidden="true"></i><span id="mTitle">${title}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
- <div class="bis-modal-b"><div class="mgrid"><div class="bis-field"><label class="bis-label" for="mName">Name</label><div class="bis-input"><input id="mName" value="${esc(m.name)}" autocomplete="off"></div></div><div>${linked?`<div class="bis-label">Location</div><span class="hint"><span class="loc-chip" tabindex="0" aria-describedby="loc-tip"><span class="dot" style="background:${LC[Math.min(loc.d,4)]}"></span>${esc(loc.n)}</span><span class="bis-tip" id="loc-tip" role="tooltip">From your location hierarchy: ${esc(loc.path)}</span></span>`:''}</div>
- <div>${members}</div><div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span></div><p class="bis-help">The selected supervisor(s) will have access to this crew</p>${picker('sup','Search users to add as supervisors')}</div></div></div>
+ <div class="bis-modal-b"><div class="mgrid"><div class="bis-field"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input"><input id="mName" value="${esc(m.name)}" maxlength="${NMAX}" aria-required="true" aria-describedby="mNameErr" autocomplete="off"></div>${nameMeta()}</div><div>${linked?`<div class="bis-label">Location</div><span class="hint"><span class="loc-chip" tabindex="0" aria-describedby="loc-tip"><span class="dot" style="background:${LC[Math.min(loc.d,4)]}"></span>${esc(loc.n)}</span><span class="bis-tip" id="loc-tip" role="tooltip">From your location hierarchy: ${esc(loc.path)}</span></span>`:''}</div>
+ <div>${members}</div><div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span></div><p class="bis-help">Who is responsible for this crew</p>${picker('sup','Search users to add as supervisors')}</div></div></div>
  <div class="bis-modal-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${m.name.trim()?'':' disabled'}>${m.type==='edit'?'Save':'Create'}</button></div></div></div>`;
+ nameUi();
 }
+/* Names (D-124): unique ignoring capitals and trailing spaces, up to 60 characters, with a counter. The Create/Save button waits until the name is fine. */
+const nameMeta=()=>`<div class="nmeta"><span class="nerr" id="mNameErr" role="alert" hidden><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span></span></span><span class="bis-count" id="mCount" aria-hidden="true">0/${NMAX}</span></div>`;
+function nameInfo(){ const m=S.m; if(!m||m.kind==='imp'||m.kind==='done') return null; if(m.kind==='site') return {list:m.job?S.j.sites:S.s.sites,id:m.siteId,noun:m.job?'job':pw().lone}; return {list:S.crews,id:m.crewId,noun:'crew'}; }
+function nameMsg(){ const i=nameInfo(); if(!i) return ''; const v=S.m.name.trim(); if(v.length>NMAX) return 'A name can be up to '+NMAX+' characters. This one has '+v.length+'.'; if(v&&nameCount(i.list,v,i.id)) return 'A '+i.noun+' named “'+v+'” already exists.'; return ''; }
+function nameUi(){ if(!S.m) return; const msg=nameMsg(), b=$('#mSave'); if(b) b.disabled=!saveOk(); const e=$('#mNameErr'); if(e){ e.hidden=!msg; e.querySelector('span').textContent=msg; } const inp=$('#mName'); if(inp){ inp.parentElement.classList.toggle('invalid',!!msg); inp.setAttribute('aria-invalid',!!msg); } const c=$('#mCount'); if(c){ c.textContent=S.m.name.length+'/'+NMAX; c.classList.toggle('over',S.m.name.trim().length>=NMAX); } }
 const mrowsOld=q=>{ const l=S.m.members.filter(id=>user(id).n.toLowerCase().includes(q)||user(id).l.includes(q)); return l.length?l.map(id=>`<div><span>${esc(user(id).n)}</span><span class="bis-login">${esc(user(id).l)}</span></div>`).join(''):`<div class="bis-empty embedded compact"><span class="e-ic"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="e-t">No people found</div><div class="e-d">Nothing matches “${esc(q)}”.</div></div>`; };
 const pkList=key=>{ const m=S.m, q=(m[key+'q']||'').toLowerCase(); return USERS.filter(u=>(u.n.toLowerCase().includes(q)||u.l.includes(q))); };
 function pkRefresh(key){
@@ -740,10 +834,10 @@ function unpick(key,id){ const m=S.m; m[key]=m[key].filter(x=>x!==id); announce(
 function saveModal(){
  if(S.m.kind==='imp') return impCreate();
  if(S.m.kind==='site') return siteSave();
- const m=S.m, name=m.name.trim(); if(!name) return;
+ const m=S.m, name=m.name.trim(); if(!name||nameMsg()) return;
  let fallback;
- if(m.type==='edit'){ const c=S.crews.find(x=>x.id===m.crewId); c.name=name; c.sup=m.sup.slice(); if(!c.locId) c.members=m.members.slice(); toast('Crew saved'); }
- else { S.crews.push({id:'c'+(++S.n),name,locId:m.locId||null,members:m.locId?LOCS.find(l=>l.id===m.locId).members.slice():m.members.slice(),sup:m.sup.slice()}); if(m.locId) S.sel.delete(m.locId); toast('Crew created'); }
+ if(m.type==='edit'){ const c=S.crews.find(x=>x.id===m.crewId); c.name=name; c.sup=m.sup.slice(); c.members=m.members.slice(); toast('Crew saved'); }
+ else { S.crews.push({id:'c'+(++S.n),name,locId:m.locId||null,members:m.members.slice(),sup:m.sup.slice()}); if(m.locId) S.sel.delete(m.locId); toast('Crew created'); }
  S.m=null; render(); focusFirst(S.ret,'[data-act=scratch]','#tree input'); autosave();
 }
 /* toast with an optional Undo (BisSnackbar action); Ctrl/Cmd+Z does the same while it shows */
@@ -751,28 +845,75 @@ let tt, UNDO=null;
 function toast(msg,undo,kind){ UNDO=undo||null; $('#toast').innerHTML=`<div class="bis-snack${kind==='err'?' err':''}" role="status"><i class="${kind==='err'?'fa-solid fa-circle-exclamation':'fa-regular fa-circle-check'} sn-i" aria-hidden="true"></i><div class="sn-b"><span>${esc(msg)}</span>${undo?'<button class="bis-btn link" type="button" data-act="undo">Undo</button>':''}</div><button class="sn-x" type="button" data-act="toastx" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>`; announce(msg+(undo?'. Press Control Z to undo':'')); clearTimeout(tt); tt=setTimeout(()=>{ $('#toast').innerHTML=''; UNDO=null; },kind==='err'?6000:undo?7000:3000); }
 function runUndo(){ if(!UNDO) return; const u=UNDO; UNDO=null; $('#toast').innerHTML=''; u(); }
 /* Remove a crew or a Site (Mika, Nov 22): gone at once, Undo in the snackbar */
+/* D-119 and D-125: every removal is held 7 seconds with Undo (button or Ctrl/Cmd+Z); the prototype hides it at once and Undo puts it back. Removing a crew, Site or Job also takes it out of every routine's "Applies to" (the stale chip bug); Undo puts the chip back. */
+const stripApply=id=>{ const had=S.r.list.filter(r=>r.apply.includes(id)).map(r=>r.id); S.r.list.forEach(r=>{ r.apply=r.apply.filter(v=>v!==id); }); return had; };
+const restoreApply=(id,had)=>had.forEach(rid=>{ const r=S.r.list.find(x=>x.id===rid); if(r&&!r.apply.includes(id)) r.apply.push(id); });
 function removeCrew(id){ const i=S.crews.findIndex(c=>c.id===id); if(i<0) return; const c=S.crews[i], att=[S.s,S.j].map(L=>L.sites.filter(x=>x.crews.includes(id)).map(x=>x.id));
- S.crews.splice(i,1); [S.s,S.j].forEach(L=>{ L.sites.forEach(x=>{ x.crews=x.crews.filter(y=>y!==id); }); L.targets=L.targets.filter(y=>y!==id); });
+ S.crews.splice(i,1); [S.s,S.j].forEach(L=>{ L.sites.forEach(x=>{ x.crews=x.crews.filter(y=>y!==id); }); L.targets=L.targets.filter(y=>y!==id); }); const ap=stripApply(id);
  render(); focusFirst(c.locId?`input[data-act=sel][data-id="${c.locId}"]`:'','#crewlist .ed','[data-act=scratch]'); autosave();
- toast(c.name+' removed',()=>{ S.crews.splice(i,0,c); [S.s,S.j].forEach((L,n)=>att[n].forEach(sid=>{ const s=L.sites.find(x=>x.id===sid); if(s&&!s.crews.includes(id)) s.crews.push(id); })); render(); focusFirst(`[data-act=edit][data-id="${id}"].ed`); autosave(); }); }
-function removeSite(id){ const i=P().sites.findIndex(x=>x.id===id); if(i<0) return; const L=P(), st=L.sites[i], kids=L.sites.filter(x=>x.parentId===id).map(x=>x.id), jobs=JOB()?[]:S.j.sites.filter(x=>x.atSite===id).map(x=>x.id);
- L.sites.splice(i,1); L.sites.forEach(x=>{ if(x.parentId===id) x.parentId=''; }); jobs.forEach(j=>{ S.j.sites.find(x=>x.id===j).atSite=''; }); L.csel.delete(id);
- render(); focusFirst('#slist [data-act=sedit]','#btn-new-site'); autosave();
- toast(st.name+' removed',()=>{ L.sites.splice(i,0,st); kids.forEach(k=>{ const x=L.sites.find(y=>y.id===k); if(x) x.parentId=id; }); jobs.forEach(j=>{ const x=S.j.sites.find(y=>y.id===j); if(x) x.atSite=id; }); render(); focusFirst(`[data-act=sedit][data-id="${id}"]`); autosave(); }); }
+ toast(c.name+' removed',()=>{ S.crews.splice(i,0,c); [S.s,S.j].forEach((L,n)=>att[n].forEach(sid=>{ const s=L.sites.find(x=>x.id===sid); if(s&&!s.crews.includes(id)) s.crews.push(id); })); restoreApply(id,ap); render(); focusFirst(`[data-act=edit][data-id="${id}"].ed`); autosave(); }); }
+/* a Site or Job (ids start with s or j) */
+function removeSite(id){ const isJob=String(id)[0]==='j', L=isJob?S.j:S.s, i=L.sites.findIndex(x=>x.id===id); if(i<0) return; const st=L.sites[i], kids=L.sites.filter(x=>x.parentId===id).map(x=>x.id), jobs=isJob?[]:S.j.sites.filter(x=>x.atSite===id).map(x=>x.id);
+ L.sites.splice(i,1); L.sites.forEach(x=>{ if(x.parentId===id) x.parentId=''; }); jobs.forEach(j=>{ S.j.sites.find(x=>x.id===j).atSite=''; }); L.csel.delete(id); const ap=stripApply(id);
+ render(); focusFirst('#slist [data-act=sedit]','#btn-new-site','[data-act=siterm]'); autosave();
+ toast(st.name+' removed',()=>{ L.sites.splice(i,0,st); kids.forEach(k=>{ const x=L.sites.find(y=>y.id===k); if(x) x.parentId=id; }); jobs.forEach(j=>{ const x=S.j.sites.find(y=>y.id===j); if(x) x.atSite=id; }); restoreApply(id,ap); render(); focusFirst(`[data-act=sedit][data-id="${id}"]`,`[data-act=siterm][data-id="${id}"]`); autosave(); }); }
+/* A Site or Job used by routines first asks (D-119): a warning popover, Cancel or Remove, then the Undo message */
+function closePop(){ const p=$('#rmpop'); if(p) p.remove(); }
+function askRemoveSite(id,btn){ const isJob=String(id)[0]==='j', st=(isJob?S.j:S.s).sites.find(x=>x.id===id); if(!st) return;
+ const used=S.r.list.filter(r=>r.apply.includes(id)); if(!used.length) return removeSite(id);
+ const more=used.length-1, rn=r=>r.name||'an unnamed routine', msg=`${esc(st.name)} is used by ${esc(rn(used[0]))}${more?` and ${more} other${more>1?'s':''}`:''}. Removing it takes it out of ${more?'those routines':'that routine'}.`;
+ closePop(); const b=btn.getBoundingClientRect(), el=document.createElement('div'); el.id='rmpop'; el.className='rmpop'; el.setAttribute('role','alertdialog'); el.setAttribute('aria-labelledby','rmpopt'); el.dataset.for=id;
+ el.innerHTML=`<div class="rp-h"><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i><span id="rmpopt">${msg}</span></div><div class="rp-f"><button class="bis-btn tertiary sm" type="button" data-act="rmcancel">Cancel</button><button class="bis-btn primary sm" type="button" data-act="rmgo" data-id="${id}">Remove</button></div>`;
+ document.body.appendChild(el); const w=el.offsetWidth; el.style.top=Math.min(b.bottom+8,innerHeight-el.offsetHeight-12)+'px'; el.style.left=Math.max(12,Math.min(b.right-w,innerWidth-w-12))+'px'; el.querySelector('[data-act=rmcancel]').focus(); announce(msg.replace(/&amp;/g,'&')); }
 
 /* ============ Site (W1 step 2): levels, create Sites, put crews in Sites ============
    Figma: Site section 448:22678 (Levels and Name, Import, Import Location Modal, Attaching Crew). Step cards are Collapse type="step". */
 const WORDS=['Region','Division','Branch','Site','Facility','Yard'];
-const ROWS={1:['Top'],2:['Top','Lowest'],3:['Top','Middle','Lowest']};
 const SRC={loc:'From Location',asset:'From Assets',scratch:'From Scratch'};
 const helpPop=(title,steps,note)=>`<span class="bis-tip bis-pop" role="tooltip"><span class="pop-h"><i class="fa-solid fa-circle-info" aria-hidden="true"></i>${title}</span><ol>${steps.map(s=>`<li><span>${s}</span></li>`).join('')}</ol><span class="pop-f" style="display:block">${note}</span></span>`;
-const SITE_TIP='What is a Site? Anywhere your crews do their work, whatever you call it.';
-const JOB_TIP='What is a Job? Work with a start and an end, that your crews move onto.';
+const SITE_TIP=()=>`What is a ${pw().one}? Anywhere your crews do their work, whatever you call it.`;
+const JOB_TIP=()=>`What is a ${jw().one}? Work with a start and an end, that your crews move onto.`;
 /* sample assets for "From your assets" (no Figma frame: it mirrors the location import, with the category filter Mika kept) */
 const CATS=['Equipment','Vehicles','Facilities'];
-const ASSETS=[['Paver P-300','Equipment'],['Roller R-12','Equipment'],['Skid Steer S-7','Equipment'],['Excavator E-20','Equipment'],['Dump Truck 04','Vehicles'],['Water Truck 02','Vehicles'],['Fuel Truck 01','Vehicles'],['Pickup 11','Vehicles'],['Lowbed Trailer','Vehicles'],['Yard Compound A','Facilities'],['Shop Building','Facilities'],['Fuel Island','Facilities']].map(([n,c],i)=>({id:'a'+i,n,c}));
-const lvW=()=>JOB()?['Job']:S.s.words.slice(0,S.s.lv);
+const ASSETS=[['Paver P-300','Equipment'],['Roller R-12','Equipment'],['Skid Steer S-7','Equipment'],['Excavator E-20','Equipment'],['Dump Truck 04','Vehicles'],['Water Truck 02','Vehicles'],['Fuel Truck 01','Vehicles'],['Pickup 11','Vehicles'],['Lowbed Trailer','Vehicles'],['Yard Compound A','Facilities',[1,2,3,4,5,6]],['Shop Building','Facilities',[1,2,3,4,5,6]],['Fuel Island','Facilities'],
+ /* sample problem names for the fix step (D-123, D-124): a name over 60 characters and a name used twice */
+ ['Mobile Asphalt Paving and Compaction Unit, Highway 7 Northbound Corridor Yard B','Equipment'],['Roller R-12','Equipment']].map(([n,c,wd],i)=>({id:'a'+i,n,c,wd:wd||[1,2,3,4,5]}));
+/* names (D-124): unique ignoring capitals and trailing spaces, at most 60 characters, with a counter */
+const NMAX=60, normN=s=>String(s||'').trim().toLowerCase();
+const DAYS=[[1,'Mon','Monday'],[2,'Tue','Tuesday'],[3,'Wed','Wednesday'],[4,'Thu','Thursday'],[5,'Fri','Friday'],[6,'Sat','Saturday'],[7,'Sun','Sunday']];
+const nameCount=(list,name,exceptId)=>list.filter(x=>x.id!==exceptId&&normN(x.name)===normN(name)).length;
+/* a list item's name problem: '' (fine), 'long' or 'dup' */
+const nameProb=(list,x)=>String(x.name||'').trim().length>NMAX?'long':nameCount(list,x.name,x.id)?'dup':'';
+const nameNote=(list,x,noun)=>{ const p=nameProb(list,x); return p?`<small class="nbad" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${p==='long'?'This name has '+x.name.trim().length+' characters. The most is '+NMAX+'.':'Another '+noun+' is named “'+esc(x.name.trim())+'”. Names must be different.'}</small>`:''; };
+/* every name problem, for the fix-before-you-finish check (D-123, D-124) */
+const badNames=()=>[...S.crews.filter(c=>nameProb(S.crews,c)).map(x=>({route:'crew',x})),...S.s.sites.filter(c=>nameProb(S.s.sites,c)).map(x=>({route:'site',x})),...S.j.sites.filter(c=>nameProb(S.j.sites,c)).map(x=>({route:'job',x}))];
+const lvW=()=>JOB()?[jw().one]:S.s.words.slice(0,S.s.lv);
 const lvDone=()=>lvW().length===P().lv&&lvW().every(Boolean);
+/* Types of place (Figma 570:14500, Mika Nov 26): an ordered list of up to 3 types, each with a depth (0 = on its own, 1 = inside the type above, 2 = inside that). A type's parent type is the nearest type above it that is one level shallower, so "2 nested + 1 on its own" works. A Site's level is its type's position in the list. */
+const tDep=i=>S.s.depth[i]||0;
+const isNest=()=>S.s.depth.slice(0,S.s.lv).some(d=>d>0);
+const tpar=i=>{ const d=tDep(i); if(d<1) return -1; for(let j=i-1;j>=0;j--) if(tDep(j)===d-1) return j; return -1; };
+const tCol=d=>LC[1+Math.min(d,2)];
+const tSub=i=>{ let e=i; while(e+1<S.s.lv&&tDep(e+1)>tDep(i)) e++; return e; };
+const canIn=i=>{ if(i<1||tDep(i)>tDep(i-1)) return false; let mx=0; for(let j=i;j<=tSub(i);j++) mx=Math.max(mx,tDep(j)); return mx<2; };
+const inWhy=i=>i<1?'There is nothing above it to nest it inside.':tDep(i)>tDep(i-1)?'It is already inside the type above.':'Places nest up to 3 types deep.';
+/* a Site's parent must sit in the parent type; drop the ones that no longer do (returns how many) */
+const syncParents=()=>{ let n=0; S.s.sites.forEach(x=>{ if(!x.parentId) return; const par=S.s.sites.find(y=>y.id===x.parentId); if(!par||par.level!==tpar(x.level)){ x.parentId=''; n++; } }); return n; };
+const tSnap=()=>{ const p=S.s; return {lv:p.lv,words:p.words.slice(),depth:p.depth.slice(),sites:p.sites.map(x=>[x.id,x.level,x.parentId])}; };
+const tRestore=sn=>{ const p=S.s; p.lv=sn.lv; p.words=sn.words.slice(); p.depth=sn.depth.slice(); sn.sites.forEach(([id,l,pid])=>{ const x=p.sites.find(y=>y.id===id); if(x){ x.level=l; x.parentId=pid; } }); render(); autosave(); };
+/* run a change to the types list; if it takes places out of their parents, say so with Undo */
+function tChange(fn,focusSel){ const sn=tSnap(); fn(); const n=syncParents(); render(); autosave(); if(focusSel) focusFirst(focusSel); if(n) toast(n+(n===1?' place no longer sits':' places no longer sit')+' inside another.',()=>{ tRestore(sn); focusFirst(focusSel); }); }
+/* drop a type (with the types nested under it) before / after another type, or inside it (as its last child); the sites follow their types */
+function tDrop(from,t,mode,dep){ const p=S.s, lv=p.lv, e=tSub(from); if(mode!=='here'&&t>=from&&t<=e) return;
+ const rows=Array.from({length:lv},(_,k)=>({o:k,w:p.words[k],d:p.depth[k]})), block=rows.splice(from,e-from+1), hd=block[0].d;
+ let at,nd;
+ if(mode==='here'){ at=from; nd=dep; }
+ else { const ti=rows.findIndex(r=>r.o===t), td=rows[ti].d; let end=ti; while(end+1<rows.length&&rows[end+1].d>td) end++; at=mode==='before'?ti:end+1; nd=mode==='in'?td+1:(dep!==undefined?dep:td); }
+ const delta=nd-hd; block.forEach(r=>{ r.d=Math.max(0,Math.min(2,r.d+delta)); }); rows.splice(at,0,...block);
+ rows[0].d=0; for(let k=1;k<lv;k++) rows[k].d=Math.min(rows[k].d,rows[k-1].d+1);
+ const ni=rows.indexOf(block[0]);
+ tChange(()=>{ const inv=[]; rows.forEach((r,k)=>{ inv[r.o]=k; p.words[k]=r.w; p.depth[k]=r.d; }); p.sites.forEach(x=>{ if(x.level!==undefined) x.level=inv[x.level]; }); },'#tg-'+ni); }
+function tMove(i,k){ if(k<0){ if(i>0) tDrop(i,i-1,'before'); } else { const n=tSub(i)+1; if(n<S.s.lv) tDrop(i,n,'after'); } }
 const plW=a=>{ const p=a.map(w=>w+'s'); return p.length<2?p[0]:p.length===2?p.join(' or '):p.slice(0,-1).join(', ')+', or '+p[p.length-1]; };
 const aW=a=>'a '+(a.length<2?a[0]:a.length===2?a.join(' or a '):a.slice(0,-1).join(', ')+', or a '+a[a.length-1]);
 const siteById=id=>P().sites.find(x=>x.id===id);
@@ -809,11 +950,22 @@ function acc(n,title,status,body,inv){
  return `<div class="bis-acc" aria-disabled="true"><span class="sn">${n}</span><span class="lb">${title}<span class="bis-sr">${sr}</span></span></div>`;
 }
 function sLevels(){
- const lv=P().lv, words=P().words;
- return `<p class="ssub">Like a branch with sites inside it. Pick how many levels, then name each.</p>
- <div class="lvl-row"><span class="lk">Levels</span><div class="bis-seg" role="radiogroup" aria-label="How many levels">${[1,2,3].map(n=>`<button type="button" role="radio" id="slv-${n}" aria-checked="${lv===n}" tabindex="${lv===n?0:-1}" data-act="slv" data-n="${n}">${n===1?'No, one level':n+' levels'}</button>`).join('')}</div></div>
- ${ROWS[lv].map((r,i)=>`<div class="lvl-row"><span class="lk">${r}</span><div class="lchips" role="group" aria-label="${r} level name">${WORDS.map(w=>{ const on=words[i]===w, off=!on&&words.slice(0,lv).includes(w), at=off?words.slice(0,lv).indexOf(w):-1; return `<button type="button" class="lchip${on?' on':''}" id="w-${i}-${w}" aria-pressed="${on}" data-act="sword" data-i="${i}" data-w="${w}"${off?` disabled data-tip="Already selected as the ${ROWS[lv][at]} level."`:''}>${on?'<i class="fa-solid fa-check" aria-hidden="true"></i>':''}${w}</button>`; }).join('')}</div></div>`).join('')}
- <div class="step-foot"><button class="bis-btn primary" id="s1go" type="button" data-act="sgo" data-n="1"${lvDone()?'':' disabled'}>Continue</button></div>`;
+ /* Types of place (D-117, Figma 570:14500): up to 3 types in a list. Indent a type to nest it inside the one above; a type left alone stays flat, so 2 nested + 1 flat works. A type can't be removed while places use it (the bin is disabled, a hover says why and how many). A client can have up to 3 types in all; more room is added later in Settings, which is not in this prototype. */
+ const p=S.s, lv=p.lv, words=p.words, used=i=>p.sites.filter(x=>x.level===i).length;
+ const rows=Array.from({length:lv},(_,i)=>{
+  const d=tDep(i), par=tpar(i), nm=words[i]||'type '+(i+1), n=used(i);
+  const sel=sg('tw-'+i,{pill:true,opts:()=>WORDS.filter(x=>x===words[i]||!words.slice(0,lv).includes(x)).map(x=>({v:x,l:x})),val:()=>words[i]||'',set:v=>{ words[i]=v; },ph:'Select Name',label:'Name of type '+(i+1),after:()=>{ render(); autosave(); }});
+  const rmWhy=n?`${n} ${n===1?'place uses':'places use'} ${words[i]||'this type'}. Move or remove ${n===1?'it':'them'} first.`:lv<=1?'You need at least one type of place.':'';
+  const tb=(act,icon,ok,label,why)=>`<button type="button" class="tbtn" id="${act}-${i}" data-act="${act}" data-i="${i}" aria-label="${label}${ok?'':'. '+esc(why)}"${ok?'':` aria-disabled="true" data-tip="${esc(why)}"`}><i class="fa-solid ${icon}" aria-hidden="true"></i></button>`;
+  return `<li class="trow" data-i="${i}" style="--d:${d};--tc:${tCol(d)};--eh:${par>=0?(i-par)*44-18:0}px"${par>=0?' data-nested="1"':''}>${lv>1?`<button type="button" class="tgrip" id="tg-${i}" data-act="tgrip" aria-label="Move ${esc(nm)}. Press the up or down arrow key to move it, or drag." tabindex="0"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>`:''}${sel}<span class="tbtns">${tb('tout','fa-outdent',d>0,'Move '+esc(nm)+' out','It is already on its own.')}${tb('tin','fa-indent',canIn(i),'Nest '+esc(nm)+' inside the type above',inWhy(i))}<button type="button" class="ed rm tdel" data-act="stype-rm" data-i="${i}" id="trm-${i}" aria-label="Remove ${esc(nm)}${rmWhy?'. '+esc(rmWhy):''}"${rmWhy?` aria-disabled="true" data-tip="${esc(rmWhy)}"`:''}><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></span></li>`; });
+ return `<p class="ssub">Add up to 3 types. Indent a type to nest it inside the one above.</p>
+ <ul class="tlist${lv>1?' canDrag':''}" id="tlist" aria-label="Types of place">${rows.join('')}</ul>
+ ${lv<3&&p.sites.length?`<div class="bis-banner" role="status" style="margin-top:12px"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">You have room for ${3-lv} more ${3-lv===1?'type':'types'} of place (up to 3 in all). Add ${3-lv===1?'it':'them'} here, or later in Settings.</div></div>`:''}
+ <div class="tfoot"><span class="tcount">${lv}/3 created</span><button class="bis-btn secondary" id="stype-add" type="button" data-act="stype-add"${lv>=3?' disabled':''}><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Add</button><button class="bis-btn primary" id="s1go" type="button" data-act="sgo" data-n="1"${lvDone()?'':' disabled'}>Continue</button></div>`;
+}
+function jWord(){
+ const sel=`<div class="bis-seg" role="radiogroup" aria-label="Word for a Job">${JWORDS.map(x=>`<button type="button" role="radio" aria-checked="${S.j.word===x}" tabindex="${S.j.word===x?0:-1}" id="jw-${x.replace(/ /g,'-')}" data-act="jword" data-v="${x}">${x}</button>`).join('')}</div>`;
+ return `<p class="ssub">Pick the word your team uses. Docs and support still say Job.</p><div class="lvl-row">${sel}</div><div class="tfoot"><button class="bis-btn primary" id="s1go" type="button" data-act="sgo" data-n="1">Continue</button></div>`;
 }
 function sCreate(){
  const w=lvW(), cnt=k=>P().sites.filter(x=>x.src===k).length;
@@ -831,22 +983,29 @@ function sAttach(){
  return `<div class="nextcue"><p class="ssub">Add crews to each ${K().one} in the Created ${K().lmany} panel${P().sites.length>1?', or choose Bulk add crews to add the same crews to several at once':''}.</p><i class="fa-solid fa-arrow-right nc-r" aria-hidden="true"></i><i class="fa-solid fa-arrow-down nc-d" aria-hidden="true"></i></div>`;
 }
 /* Created sites panel: plain list, banner and crew boxes appear once crews are being attached (step 3) */
-const multiOn=()=>{ if(S.route!=='site'&&S.route!=='job') return false; const p=P(); return !!(p.multi&&p.step>=(JOB()?2:3)&&p.sites.length>1&&S.crews.length); };
+const multiOn=()=>{ if(S.route!=='site'&&S.route!=='job') return false; const p=P(); return !!(p.multi&&p.step>=3&&p.sites.length>1&&S.crews.length); };
+/* the chosen types of place (or the word for Jobs), kept in view on the right; the pencil reopens that step */
+function tBox(){
+ const J=JOB(); if(P().step<2||(!J&&!lvDone())) return '';
+ const p=S.s, rows=J?`<div class="tb-r" style="--tc:${LC[0]}"><span>${esc(S.j.word)}</span></div>`:Array.from({length:p.lv},(_,i)=>`<div class="tb-r" style="--tc:${tCol(tDep(i))};margin-left:${tDep(i)*12}px"><span>${esc(p.words[i])}</span><b>${p.sites.filter(x=>x.level===i).length}</b></div>`).join('');
+ return `<div class="tbox"><div class="tb-h"><span>${J?'Your word for Jobs':'Your types of place'}</span><button class="ed" type="button" data-act="sstep" data-n="1" aria-label="Change ${J?'your word for Jobs':'your types of place'}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></div>${rows}</div>`;
+}
 function sPanel(){
- const sites=P().sites, three=P().step>=(JOB()?2:3), full=sitesWith(), all=sites.length&&full===sites.length; if(all) P().tried=false;
+ const sites=P().sites, three=P().step>=3, full=sitesWith(), all=sites.length&&full===sites.length; if(all) P().tried=false;
  const canMulti=three&&sites.length>1&&S.crews.length>0, multi=multiOn();
  const banner=three&&sites.length?(all?`<div class="bis-banner success" role="status"><span class="b-icon"><i class="fa-regular fa-circle-check" aria-hidden="true"></i></span><div class="b-body">All ${K().lmany} have crews!</div><span class="b-counter">${full}/${sites.length}</span></div>`:`<div class="bis-banner" role="status"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">${K().many} need to have crews to be valid. You can add them later.</div><span class="b-counter">${full}/${sites.length}</span></div>`):'';
  const pick=(s,ph)=>sg('sc-'+s.id,{multi:true,opts:()=>S.crews.map(c=>({v:c.id,l:c.name})),vals:()=>s.crews,set:a=>{ s.crews=a.slice(); },ph:ph||'Search crews',field:true,what:'crews',label:'Crews for '+s.name,none:'No crews found',after:(rf)=>{ render(); autosave(); if(rf!==false) focusFirst('#sgb-sc-'+s.id); }});
  const box=s=>s.crews.length?`<div class="attbox"><div class="attk fld"><span>Crews</span>${pick(s)}</div></div>`:`<div class="noatt${P().tried?' err':''}">${pick(s,P().tried?'Add at least one crew. Search to add.':'No crews yet. Search to add one.')}</div>`;
  const mbox=s=>{ const cs=s.crews.map(id=>S.crews.find(x=>x.id===id)).filter(Boolean); return cs.length?`<div class="attbox"><div class="attk"><span>Crews</span><button class="bis-btn link" type="button" data-act="sclear" data-id="${s.id}" aria-label="Clear the crews of ${esc(s.name)}">Clear</button></div><div class="chips">${cs.map(x=>sChip(x.name,`data-act="detach" data-c="${x.id}" data-s="${s.id}"`,`Remove ${esc(x.name)} from ${esc(s.name)}`)).join('')}</div></div>`:`<div class="noatt muted"><span>No crews yet</span></div>`; };
- const body=sites.length?`${banner}<ul class="slist${multi?' multi':''}" id="slist" aria-label="Created ${K().lmany}">${sites.map(s=>`<li${multi&&P().csel.has(s.id)?' class="sel"':''}><div class="srow-h"><span class="n">${esc(s.name)}</span><span class="src">${SRC[s.src]}${s.atSite&&S.s.sites.some(x=>x.id===s.atSite)?' · At '+esc(S.s.sites.find(x=>x.id===s.atSite).name):''}</span>${multi?`<span class="bis-counter" title="${s.crews.length} ${s.crews.length===1?'crew':'crews'}">${s.crews.length}</span><input class="bis-check" type="checkbox" data-act="csel" data-id="${s.id}" aria-label="Select ${K().one} ${esc(s.name)}"${P().csel.has(s.id)?' checked':''}>`:`<button class="ed rm" type="button" data-act="siterm" data-id="${s.id}" aria-label="Remove ${esc(s.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button><button class="ed" type="button" data-act="sedit" data-id="${s.id}" aria-label="Edit ${esc(s.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>`}</div>${three?(multi?mbox(s):box(s)):''}</li>`).join('')}</ul>`
-  :`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="e-t">No ${K().lmany} yet</div><div class="e-d">Create them in Step ${JOB()?1:2}: Create ${K().many}</div></div>`;
- return `<aside class="c-5 card${P().blk===2&&!sites.length?' invalid':''}${three&&sites.length&&!all&&S.crews.length&&!P().tried&&!multi?' next':''}"><div class="card-h2"><span>Created ${K().lmany}</span><span class="bis-counter">${sites.length}</span>${canMulti?`<button class="bis-btn secondary sm multi-t" type="button" data-act="multi" aria-pressed="${multi}">${multi?'<i class="fa-solid fa-check" aria-hidden="true"></i> Done':'<i class="fa-solid fa-list-check" aria-hidden="true"></i> Bulk add crews'}</button>`:''}</div>${body}</aside>`;
+ const nb=sites.filter(x=>nameProb(sites,x)).length, nbanner=nb?`<div class="bis-banner error" role="alert"><span class="b-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></span><div class="b-body">${nb} ${nb===1?'name needs':'names need'} fixing before you finish. Names are up to ${NMAX} characters, and each ${K().lone} needs its own name. Use the pencil to rename.</div></div>`:'';
+ const body=sites.length?`${nbanner}${banner}<ul class="slist${multi?' multi':''}" id="slist" aria-label="Created ${K().lmany}">${sites.map(s=>`<li${multi&&P().csel.has(s.id)?' class="sel"':''}><div class="srow-h"><span class="n">${esc(s.name)}</span><span class="src">${SRC[s.src]}${s.atSite&&S.s.sites.some(x=>x.id===s.atSite)?' · At '+esc(S.s.sites.find(x=>x.id===s.atSite).name):''}</span>${multi?`<span class="bis-counter" title="${s.crews.length} ${s.crews.length===1?'crew':'crews'}">${s.crews.length}</span><input class="bis-check" type="checkbox" data-act="csel" data-id="${s.id}" aria-label="Select ${K().one} ${esc(s.name)}"${P().csel.has(s.id)?' checked':''}>`:`<button class="ed rm" type="button" data-act="siterm" data-id="${s.id}" aria-label="Remove ${esc(s.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button><button class="ed" type="button" data-act="sedit" data-id="${s.id}" aria-label="Edit ${esc(s.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>`}</div>${nameNote(sites,s,K().lone)}${three?(multi?mbox(s):box(s)):''}</li>`).join('')}</ul>`
+  :`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid fa-location-dot" aria-hidden="true"></i></span><div class="e-t">No ${K().lmany} yet</div><div class="e-d">Create them in Step 2: Create ${K().many}</div></div>`;
+ return `<aside class="c-5 card${P().blk===2&&!sites.length?' invalid':''}${three&&sites.length&&!all&&S.crews.length&&!P().tried&&!multi?' next':''}"><div class="card-h2"><span>Created ${K().lmany}</span><span class="bis-counter">${sites.length}</span>${canMulti?`<button class="bis-btn secondary sm multi-t" type="button" data-act="multi" aria-pressed="${multi}">${multi?'<i class="fa-solid fa-check" aria-hidden="true"></i> Done':'<i class="fa-solid fa-list-check" aria-hidden="true"></i> Bulk add crews'}</button>`:''}</div>${tBox()}${body}</aside>`;
 }
 function site(){
- const J=JOB(), s=P(), st=i=>i<s.step?'done':i===s.step?'active':'locked', tip=J?JOB_TIP:SITE_TIP, k=K();
- const left=`<section class="c-7 card"><div class="card-h"><div class="grow"><h2>Set up your <span class="hint"><button class="bis-btn link" type="button">${k.many}</button><span class="bis-tip" role="tooltip">${tip}</span></span></h2><p class="sub">${J?'Make your Jobs from your locations, your assets or from scratch.':'Make your Sites from your user hierarchy or from scratch.'}</p></div><span class="hint r"><button class="bis-btn secondary sm" type="button"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Help</button>${J?helpPop('How to set up Jobs',['Add Jobs from your locations, your assets or from scratch. Jobs are optional.','If a Job happens at one of your Sites, link it when you create it.','Put crews in your Jobs: tick crews and choose their Jobs, or choose the crews inside each Job. A crew can be in more than one Job.'],'Every Job needs a crew, but you can add them later.'):helpPop('How to set up Sites',['Choose how many levels you need, or none, and name them.','Add Sites from your locations, your assets or from scratch.','Put crews in your Sites: tick crews and choose their Sites, or choose the crews inside each Site. A crew can be in more than one Site.'],'Every Site needs a crew, but you can add them later.')}</span></div>
- ${J?acc(1,'Create Jobs',st(1),sCreate())+acc(2,'Put crews in your Jobs',st(2),sAttach(),P().tried&&sitesWith()<P().sites.length):acc(1,'Do some of your places sit inside others?',st(1),sLevels(),P().blk===1&&s.step===1)+acc(2,'Create Sites',st(2),sCreate(),P().blk===2&&!s.sites.length)+acc(3,'Put crews in your Sites',st(3),sAttach(),P().tried&&sitesWith()<P().sites.length)}</section>`;
+ const J=JOB(), s=P(), st=i=>i<s.step?'done':i===s.step?'active':'locked', tip=J?JOB_TIP():SITE_TIP(), k=K();
+ const left=`<section class="c-7 card"><div class="card-h"><div class="grow"><h2>Set up your <span class="hint"><button class="bis-btn link" type="button">${k.many}</button><span class="bis-tip" role="tooltip">${tip}</span></span></h2><p class="sub">${J?`Make your ${k.many} from your locations, your assets or from scratch.`:`Make your ${k.many} from your user hierarchy or from scratch.`}</p></div><span class="hint r"><button class="bis-btn secondary sm" type="button"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Help</button>${J?helpPop(`How to set up ${k.many}`,[`Pick the word your team uses for a Job. Docs and support still say Job.`,`Add ${k.many} from your locations, your assets or from scratch. ${k.many} are optional.`,`If a ${k.one} happens at one of your ${pw().many}, link it when you create it.`,`Put crews in your ${k.many}: tick crews and choose their ${k.many}, or choose the crews inside each ${k.one}. A crew can be in more than one ${k.one}.`],`Every ${k.one} needs a crew, but you can add them later.`):helpPop(`How to set up ${k.many}`,['Name up to 3 types of place. Indent a type to nest it inside the one above.',`Add ${k.many} from your locations, your assets or from scratch.`,`Put crews in your ${k.many}: tick crews and choose their ${k.many}, or choose the crews inside each ${k.one}. A crew can be in more than one ${k.one}.`],`Every ${k.one} needs a crew, but you can add them later.`)}</span></div>
+ ${J?acc(1,'Choose your word for Jobs',st(1),jWord())+acc(2,'Create '+k.many,st(2),sCreate(),P().blk===2&&!s.sites.length)+acc(3,'Put crews in your '+k.many,st(3),sAttach(),P().tried&&sitesWith()<P().sites.length):acc(1,'Set up your types of place',st(1),sLevels(),P().blk===1&&s.step===1)+acc(2,'Create '+k.many,st(2),sCreate(),P().blk===2&&!s.sites.length)+acc(3,'Put crews in your '+k.many,st(3),sAttach(),P().tried&&sitesWith()<P().sites.length)}</section>`;
  return `<div class="bis-grid setup">${setHead(S.route)}${left}${sPanel()}</div>`;
 }
 
@@ -854,6 +1013,9 @@ function site(){
 function openImport(src){ S.ret=['#btn-imp-'+src]; S.m={kind:'imp',src,sel:new Set(),lvl:{},q:'',cat:'',hide:false,f:'all',lv:null,ctf:null}; modal(); focusFirst('#imq'); }
 const impItems=()=>S.m.src==='loc'?LOCS:ASSETS;
 const impImported=id=>P().sites.some(x=>x.locId===id||x.assetId===id);
+/* notes on an import row (D-123, D-124): never block; the name problems are fixed after importing */
+const wdText=wd=>{ if(!wd||wd.join()==='1,2,3,4,5') return ''; const c=wd.every((d,i)=>!i||d===wd[i-1]+1); return ' · Works '+(c?DAYS[wd[0]-1][1]+' to '+DAYS[wd[wd.length-1]-1][1]:wd.map(d=>DAYS[d-1][1]).join(', ')); };
+const impNote=(x,done)=>{ if(done) return ''; const out=[]; if(JOB()&&S.s.sites.some(s=>s.locId===x.id||s.assetId===x.id)) out.push('Already imported as a '+pw().one+'.'); if(x.n.trim().length>NMAX) out.push('Name is over '+NMAX+' characters. You can shorten it after importing.'); else if(impItems().some(y=>y.id!==x.id&&normN(y.n)===normN(x.n))||P().sites.some(s=>normN(s.name)===normN(x.n))) out.push('Another one has this name. You can rename it after importing.'); return out.map(t=>'<small class="inote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> '+t+'</small>').join(''); };
 const impPickable=x=>!impImported(x.id)&&S.m.lvl[x.id]===undefined;
 function impVisible(){ const m=S.m, q=m.q.toLowerCase(); return impItems().filter(x=>x.n.toLowerCase().includes(q)&&(m.src!=='asset'||!m.cat||x.c===m.cat)&&(m.f==='all'||m.lvl[x.id]===m.f)&&!(m.hide&&m.lvl[x.id]!==undefined)); }
 function impRows(){
@@ -861,23 +1023,23 @@ function impRows(){
  if(!v.length) return `<li class="bis-empty embedded compact" role="presentation"><span class="e-ic"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="e-t">No ${word} found</div><div class="e-d">${m.q?'Nothing matches “'+esc(m.q)+'”.':'Nothing in this view yet.'}</div></li>`;
  const en=v.filter(impPickable), cur=en.some(x=>x.id===m.ctf)?m.ctf:(en[0]&&en[0].id);
  return v.map(x=>{ const done=impImported(x.id), lv=m.lvl[x.id], sel=m.sel.has(x.id);
-  const dot=`<span class="bis-dot" style="background:${m.src==='loc'?LC[Math.min(x.d,4)]:'#AFAFB5'}"></span>`;
-  return `<li class="irow${sel?' sel':''}${(done||lv!==undefined)?' locked':''}">${dot}<div class="tx"><span>${esc(x.n)}</span><small>${m.src==='loc'?x.c+' users':esc(x.c)}</small></div>${done?'<span class="bis-created"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Imported</span>':lv!==undefined?`<span class="bis-chip sm pill">${esc(W[lv])}<button type="button" data-act="iunset" data-id="${x.id}" aria-label="Remove ${esc(W[lv])} from ${esc(x.n)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`:''}<input class="bis-check" type="checkbox" data-act="isel" data-id="${x.id}" data-rove="implist" aria-label="Select ${esc(x.n)}" tabindex="${x.id===cur?0:-1}"${done||lv!==undefined?' disabled':''}${sel?' checked':''}></li>`; }).join('');
+  const dot=m.src==='loc'?`<span class="bis-dot" style="background:${LC[Math.min(x.d,4)]}"></span>`:'';
+  return `<li class="irow${sel?' sel':''}${(done||lv!==undefined)?' locked':''}">${dot}<div class="tx"><span>${esc(x.n)}</span><small>${m.src==='loc'?x.c+' users':esc(x.c)+wdText(x.wd)}</small>${impNote(x,done)}</div>${done?'<span class="bis-created"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Imported</span>':lv!==undefined?`<span class="bis-chip sm pill sec"><span class="bis-dot round" style="background:${JOB()?LC[0]:tCol(tDep(lv))}"></span>${esc(W[lv])}<button type="button" data-act="iunset" data-id="${x.id}" aria-label="Remove ${esc(W[lv])} from ${esc(x.n)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`:''}<input class="bis-check" type="checkbox" data-act="isel" data-id="${x.id}" data-rove="implist" aria-label="Select ${esc(x.n)}" tabindex="${x.id===cur?0:-1}"${done||lv!==undefined?' disabled':''}${sel?' checked':''}></li>`; }).join('');
 }
 function impModal(){
  const m=S.m, box=$('#modal'), J=JOB(), W=lvW(), loc=m.src==='loc', tot=impItems().length, word=loc?'locations':'assets', assigned=J?m.sel.size:Object.keys(m.lvl).length;
  if(m.f!=='all'&&!Object.values(m.lvl).some(v=>v===m.f)) m.f='all';
- const pill=(k,l,c)=>`<button type="button" role="radio" id="imf-${k}" aria-checked="${m.f===k}" tabindex="${m.f===k?0:-1}" data-act="ifilter" data-f="${k}"${k!=='all'&&!c?` disabled data-tip="Nothing is set as ${l} yet. Select a ${loc?'location':'asset'} in the list, then choose ${l} as its level."`:''}>${l}<span class="bs">${c}</span></button>`;
+ const pill=(k,l,c)=>`<button type="button" role="radio" id="imf-${k}" aria-checked="${m.f===k}" tabindex="${m.f===k?0:-1}" data-act="ifilter" data-f="${k}"${k!=='all'&&!c?` disabled data-tip="Nothing is set as ${l} yet. Select a ${loc?'location':'asset'} in the list, then choose ${l} as its type."`:''}>${l}<span class="bs">${c}</span></button>`;
  const pills=pill('all','All',tot)+W.map((w,i)=>pill(i,w,Object.values(m.lvl).filter(v=>v===i).length)).join('');
  const cat=loc?'':sg('icat',{opts:()=>[{v:'',l:'All categories'},...CATS.map(c=>({v:c,l:c}))],val:()=>m.cat,set:v=>{m.cat=v;},label:'Category',compact:true,after:()=>impRe()});
  /* the selection bar stays in place (Mika, Nov 24): grey and "Nothing selected" until something is ticked; Select all is always there */
  const none=!m.sel.size;
  const vis=impVisible().filter(impPickable), allSel=vis.length>0&&vis.every(x=>m.sel.has(x.id)), anyLv=!J&&Object.keys(m.lvl).length>0;
- const bar=none?`<div class="bis-bulkbar inmodal none" role="region" aria-label="Selected ${word}"><span class="sel">Nothing selected</span><span class="grow"></span>${vis.length?'<button class="bis-btn link" type="button" data-act="iall">Select all</button>':''}${anyLv?'<button class="bis-btn secondary" type="button" data-act="iclrlv" aria-label="Clear all levels">Clear</button>':''}</div>`
-  :`<div class="bis-bulkbar inmodal" role="region" aria-label="Selected ${word}"><span class="sel">${m.sel.size} selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.lv,set:v=>{m.lv=Number(v); m.lvErr=false;},ph:'Select level',compact:true,pill:true,next:m.lv===null&&!m.lvErr,invalid:!!m.lvErr&&m.lv===null,label:'Level for the selected '+word,after:()=>impRe()})}<span class="grow"></span>${allSel?'':'<button class="bis-btn link" type="button" data-act="iall">Select all</button>'}<button class="bis-btn link" type="button" data-act="idesel">Deselect all</button>${J?'':'<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="iacc" type="button" data-act="iaccept">Accept</button>'}</div>`;
+ const bar=none?`<div class="bis-bulkbar inmodal none" role="region" aria-label="Selected ${word}"><span class="sel">Nothing selected</span><span class="grow"></span>${vis.length?'<button class="bis-btn link" type="button" data-act="iall">Select all</button>':''}${anyLv?'<button class="bis-btn secondary" type="button" data-act="iclrlv" aria-label="Clear all types">Clear</button>':''}</div>`
+  :`<div class="bis-bulkbar inmodal" role="region" aria-label="Selected ${word}"><span class="sel">${m.sel.size} selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.lv,set:v=>{m.lv=Number(v); m.lvErr=false;},ph:'Select type',compact:true,pill:true,next:m.lv===null&&!m.lvErr,invalid:!!m.lvErr&&m.lv===null,label:'Type for the selected '+word,after:()=>impRe()})}<span class="grow"></span>${allSel?'':'<button class="bis-btn link" type="button" data-act="iall">Select all</button>'}<button class="bis-btn link" type="button" data-act="idesel">Deselect all</button>${J?'':'<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="iacc" type="button" data-act="iaccept">Accept</button>'}</div>`;
  box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal narrow" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid fa-location-dot lead" aria-hidden="true"></i><span id="mTitle">${loc?'Import from location':'Import from assets'}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
- <div class="bis-modal-b"><div class="bis-label">${loc?'Location':'Assets'} <span class="bis-counter">${tot}</span></div><p class="bis-help">Select which ${word} you want imported as ${aW(W)}.</p>
- ${J?'':`<div class="imp-bar"><div class="bis-seg rect imp" role="radiogroup" aria-label="Show by level">${pills}</div><span class="grow"></span>${m.f==='all'?`<button class="bis-btn link" type="button" data-act="ihide" aria-pressed="${m.hide}"><i class="fa-regular ${m.hide?'fa-eye-slash':'fa-eye'}" aria-hidden="true"></i> ${m.hide?'Show':'Hide'} selected</button>`:''}</div>`}
+ <div class="bis-modal-b"><div class="bis-label">${loc?'Location':'Assets'} <span class="bis-counter">${tot}</span></div><p class="bis-help">Select which ${word} you want imported as ${aW(W)}.${loc?' People in deactivated accounts are not brought in.':''}</p>
+ ${J?'':`<div class="imp-bar"><div class="bis-seg rect imp" role="radiogroup" aria-label="Show by type">${pills}</div><span class="grow"></span>${m.f==='all'?`<button class="bis-btn link" type="button" data-act="ihide" aria-pressed="${m.hide}"><i class="fa-regular ${m.hide?'fa-eye-slash':'fa-eye'}" aria-hidden="true"></i> ${m.hide?'Show':'Hide'} selected</button>`:''}</div>`}
  <div class="imp-bar"><div class="bis-input" style="flex:1"><input id="imq" type="search" placeholder="Search" aria-label="Search ${word}" value="${esc(m.q)}" data-act="iq" autocomplete="off"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>${cat}</div>
  <ul class="implist" id="implist" aria-label="${loc?'Locations':'Assets'}">${impRows()}</ul>${bar}</div>
  <div class="bis-modal-f">${(assigned||m.sel.size)?`<button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${assigned?'':' disabled'}>Create</button>`:`<button class="bis-btn secondary" type="button" data-act="mclose">Close</button>`}</div></div></div>`;
@@ -887,46 +1049,57 @@ function impRe(focusSel){ const sc=$('#implist')?$('#implist').scrollTop:0, a=do
 function impCreate(){
  const m=S.m, J=JOB(), items=impItems().filter(x=>J?(m.sel.has(x.id)&&impPickable(x)):m.lvl[x.id]!==undefined); if(!items.length) return;
  const made=new Map(P().sites.filter(x=>x.locId).map(x=>[x.locId,x]));
- items.forEach(x=>{ const st={id:(J?'j':'s')+(++P().n),name:x.n,src:m.src,locId:m.src==='loc'?x.id:null,assetId:m.src==='asset'?x.id:null,level:J?undefined:m.lvl[x.id],parentId:'',atSite:'',sup:[],crews:[]};
-  if(m.src==='loc'){ const idx=LOCS.indexOf(x); let d=x.d; for(let j=idx-1;j>=0&&d>0;j--){ if(LOCS[j].d<d){ d=LOCS[j].d; const p=made.get(LOCS[j].id); if(p&&p.level<st.level){ st.parentId=p.id; break; } } } made.set(x.id,st); }
+ items.forEach(x=>{ const st={id:(J?'j':'s')+(++P().n),name:x.n,src:m.src,locId:m.src==='loc'?x.id:null,assetId:m.src==='asset'?x.id:null,wd:x.wd,level:J?undefined:m.lvl[x.id],parentId:'',atSite:'',sup:[],crews:[]};
+  if(m.src==='loc'){ const idx=LOCS.indexOf(x); let d=x.d; for(let j=idx-1;j>=0&&d>0;j--){ if(LOCS[j].d<d){ d=LOCS[j].d; const p=made.get(LOCS[j].id); if(isNest()&&p&&p.level===tpar(st.level)){ st.parentId=p.id; break; } } } made.set(x.id,st); }
   P().sites.push(st); });
  const n=items.length; S.m=null; render(); focusFirst(S.ret); autosave(); toast(n+(n===1?' '+K().lone+' imported':' '+K().lmany+' imported'));
 }
 
 /* ---- Create site / Edit site (Figma 478:10608, 478:10484) ---- */
-function openSiteModal(o,ret){ S.ret=ret||[]; S.m=Object.assign({kind:'site',job:JOB(),atSite:'',sup:[],supq:'',open:null,hl:{members:0,sup:0},name:'',level:P().lv===1?0:null,parentId:''},o); modal(); const n=$('#mName'); if(n){ n.focus(); n.select(); } }
-const saveOk=()=>{ const m=S.m; return !!m.name.trim()&&(m.kind!=='site'||m.job||m.level!==null); };
+function openSiteModal(o,ret){ S.ret=ret||[]; S.m=Object.assign({kind:'site',job:JOB(),atSite:'',wd:[1,2,3,4,5],sup:[],supq:'',open:null,hl:{members:0,sup:0},name:'',level:P().lv===1?0:null,parentId:''},o); modal(); const n=$('#mName'); if(n){ n.focus(); n.select(); } }
+const saveOk=()=>{ const m=S.m; return !!m.name.trim()&&!nameMsg()&&(m.kind!=='site'||m.job||m.level!==null)&&!(m.kind==='site'&&m.job&&!m.atSite&&!m.wd.length); };
+/* D-132: a Job with no Place has its own working days (Mon to Fri by default, set here); a Job at a Place uses the Place's days */
+const wdSpan=wd=>{ const c=wd.every((d,i)=>!i||d===wd[i-1]+1); return c&&wd.length>1?DAYS[wd[0]-1][1]+' to '+DAYS[wd[wd.length-1]-1][1]:wd.map(d=>DAYS[d-1][1]).join(', '); };
+function jobDays(m){ const pl=m.atSite&&S.s.sites.find(x=>x.id===m.atSite);
+ if(pl) return `<div><div class="bis-label">Working days</div><p class="bis-help">Uses the working days of ${esc(pl.name)} (${wdSpan(pl.wd||[1,2,3,4,5])}).</p></div>`;
+ return `<div><div class="bis-label" id="swdL">Working days</div><p class="bis-help">The days this ${K().lone} is worked. Its routines are only due on these days.</p><div class="rdays" role="group" aria-labelledby="swdL">${DAYS.map(([n,sh,l])=>{ const on=m.wd.includes(n); return `<button type="button" class="lchip${on?' on':''}" id="swd-${n}" aria-pressed="${on}" aria-label="${l}" data-act="swday" data-id="${n}">${on?'<i class="fa-solid fa-check" aria-hidden="true"></i>':''}${sh}</button>`; }).join('')}</div>${m.wd.length?'':'<p class="nerr" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Choose at least one day.</p>'}</div>`; }
 function siteModal(){
  const m=S.m, box=$('#modal'), J=!!m.job, W=lvW(), edit=m.type==='edit', st=edit&&siteById(m.siteId), loc=st&&st.locId&&LOCS.find(l=>l.id===st.locId);
  const again=()=>{ modal(); };
- const at=sg('satsite',{opts:()=>[{v:'',l:'None'},...S.s.sites.map(x=>({v:x.id,l:x.name}))],val:()=>m.atSite||'',set:v=>{ m.atSite=v; },ph:'None',full:true,label:'At a Site',after:again});
- const lvl=sg('slevel',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.level,set:v=>{ m.level=Number(v); const p=m.parentId&&siteById(m.parentId); if(p&&!(p.level<m.level)) m.parentId=''; },ph:'Select level',full:true,label:'Level',after:again});
- const parents=[{v:'',l:'None'},...P().sites.filter(x=>x.id!==m.siteId&&m.level!==null&&x.level<m.level).map(x=>({v:x.id,l:x.name}))];
- const par=sg('sparent',{opts:()=>parents,val:()=>m.parentId,set:v=>{ m.parentId=v; },ph:'None',full:true,label:'Inside another site',disabled:m.level===null||m.level===0,after:again});
- box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid fa-location-dot lead" aria-hidden="true"></i><span id="mTitle">${edit?'Edit ':'Create '}${J?'job':'site'}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
- <div class="bis-modal-b"><div class="mgrid"><div class="bis-field"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input"><input id="mName" value="${esc(m.name)}" placeholder="Type ${J?'job':'site'} name" aria-required="true" autocomplete="off"></div></div>
- <div class="lvl-loc">${J?'':`<div><div class="bis-label">Level</div>${lvl}</div>`}${loc?`<div><div class="bis-label">Location</div><span class="hint"><span class="loc-chip" tabindex="0" aria-describedby="loc-tip"><span class="dot" style="background:${LC[Math.min(loc.d,4)]}"></span>${esc(loc.n)}</span><span class="bis-tip" id="loc-tip" role="tooltip">From your location hierarchy: ${esc(loc.path)}</span></span></div>`:''}</div>
- ${J?`<div><div class="bis-label">At a Site <span class="bis-opt">optional</span></div><p class="bis-help">Is this job done at one of your Sites?</p>${at}</div>`:`<div><div class="bis-label">Inside another site</div><p class="bis-help">Is this site nested under another site?</p>${par}</div>`}
- <div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span></div><p class="bis-help">The selected supervisor(s) will have access to this ${J?'job':'site'}</p>${pickerHtml(m,'sup','Search users to add as supervisors')}</div></div></div>
- <div class="bis-modal-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${saveOk()?'':' disabled'}>${edit?'Save':'Create '+(J?'job':'site')}</button></div></div></div>`;
- pkRefresh('sup');
+ const at=sg('satsite',{opts:()=>[{v:'',l:'None'},...S.s.sites.map(x=>({v:x.id,l:x.name}))],val:()=>m.atSite||'',set:v=>{ m.atSite=v; },ph:'None',full:true,label:'At a '+pw().one,after:again});
+ const lvl=sg('slevel',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.level,set:v=>{ m.level=Number(v); const p=m.parentId&&siteById(m.parentId); if(p&&p.level!==tpar(m.level)) m.parentId=''; },ph:'Select type',full:true,label:'Type of place',after:again});
+ const parents=[{v:'',l:'None'},...P().sites.filter(x=>x.id!==m.siteId&&m.level!==null&&tpar(m.level)>=0&&x.level===tpar(m.level)).map(x=>({v:x.id,l:x.name}))];
+ const par=sg('sparent',{opts:()=>parents,val:()=>m.parentId,set:v=>{ m.parentId=v; },ph:'None',full:true,label:'Inside another '+pw().lone,disabled:m.level===null||tpar(m.level)<0,after:again});
+ box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid fa-location-dot lead" aria-hidden="true"></i><span id="mTitle">${edit?'Edit ':'Create '}${K().lone}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
+ <div class="bis-modal-b"><div class="mgrid"><div class="bis-field"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input"><input id="mName" value="${esc(m.name)}" placeholder="Type ${K().lone} name" maxlength="${NMAX}" aria-required="true" aria-describedby="mNameErr" autocomplete="off"></div>${nameMeta()}</div>
+ <div class="lvl-loc">${J?'':`<div><div class="bis-label">Type of place</div>${lvl}</div>`}${loc?`<div><div class="bis-label">Location</div><span class="hint"><span class="loc-chip" tabindex="0" aria-describedby="loc-tip"><span class="dot" style="background:${LC[Math.min(loc.d,4)]}"></span>${esc(loc.n)}</span><span class="bis-tip" id="loc-tip" role="tooltip">From your location hierarchy: ${esc(loc.path)}</span></span></div>`:''}</div>
+ ${J?`<div><div class="bis-label">At a ${pw().one} <span class="bis-opt">optional</span></div><p class="bis-help">Is this ${K().lone} done at one of your ${pw().many}?</p>${at}</div>${jobDays(m)}`:isNest()?`<div><div class="bis-label">Inside another ${pw().lone}</div><p class="bis-help">Is this ${pw().lone} nested under another ${pw().lone}?</p>${par}</div>`:''}
+ <div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span></div><p class="bis-help">Who is responsible for this ${K().lone}</p>${pickerHtml(m,'sup','Search users to add as supervisors')}</div></div></div>
+ <div class="bis-modal-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${saveOk()?'':' disabled'}>${edit?'Save':'Create '+(J?'job':pw().lone)}</button></div></div></div>`;
+ pkRefresh('sup'); nameUi();
 }
 function siteSave(){
  const m=S.m; if(!saveOk()) return;
- const J=!!m.job, w=J?'Job':'Site';
- if(m.type==='edit'){ Object.assign(siteById(m.siteId),{name:m.name.trim(),sup:m.sup.slice()},J?{atSite:m.atSite||''}:{level:m.level,parentId:m.parentId}); toast(w+' saved'); }
- else { P().sites.push(Object.assign({id:(J?'j':'s')+(++P().n),name:m.name.trim(),src:'scratch',locId:null,assetId:null,sup:m.sup.slice(),crews:[]},J?{atSite:m.atSite||''}:{level:m.level,parentId:m.parentId})); toast(w+' created'); }
+ const J=!!m.job, w=J?'Job':pw().one;
+ if(m.type==='edit'){ Object.assign(siteById(m.siteId),{name:m.name.trim(),sup:m.sup.slice()},J?{atSite:m.atSite||'',wd:m.wd.slice()}:{level:m.level,parentId:m.parentId}); toast(w+' saved'); }
+ else { P().sites.push(Object.assign({id:(J?'j':'s')+(++P().n),name:m.name.trim(),src:'scratch',locId:null,assetId:null,sup:m.sup.slice(),crews:[]},J?{atSite:m.atSite||'',wd:m.wd.slice()}:{level:m.level,parentId:m.parentId})); toast(w+' created'); }
  S.m=null; render(); focusFirst(S.ret,'#btn-new-site'); autosave();
 }
 
 /* ============ Routine (step 4): the first routine, forms only (S-3.1, S-3.6) ============
    Source: the "First routine" step of the earlier onboarding prototype (no Figma frame yet). Out of Wave 1 (D-100): the phone preview and "From a folder". */
 const FORMS=['Field Level Hazard Assessment (FLHA)','Foreman Daily Sign-Off','Toolbox Talk','Equipment Pre-Use Check','Traffic Control Plan','Spill Kit Check'];
-const RWHEN=['Every working day','Every day','Weekly'], RDAYS=['Monday','Tuesday','Wednesday','Thursday','Friday'];
-const rTplBody=()=>({tpl:'sod',name:'Start of Day',when:'Every working day',day:'Monday',dirty:false,items:[{id:'i'+(++S.r.seq),slot:'FLHA',n:null,req:true},{id:'i'+(++S.r.seq),slot:'Equipment pre-use check',n:null,req:true}]});
+/* Schedule (D-121): "Every working day" or "Weekly" (one or more days, Monday to Sunday); "Every day" is gone. A day is disabled, marked "!", with a tooltip when an attached Site or Job does not work it (a Job at a Site uses the Site's days; default Monday to Friday). */
+const RWHEN=['Every working day','Weekly'];
+const wdOf=x=>{ const base=String(x.id)[0]==='j'&&x.atSite?S.s.sites.find(s=>s.id===x.atSite):x; return (base&&base.wd)||[1,2,3,4,5]; };
+const placesOf=r=>rApply(r).map(v=>S.s.sites.find(x=>x.id===v)||S.j.sites.find(x=>x.id===v)).filter(Boolean);
+const dayOff=(r,d)=>{ const off=placesOf(r).filter(p=>!wdOf(p).includes(d)); return off.length?off:null; };
+const dayTip=off=>'Not a working day at '+off[0].name+(off.length>1?' and '+(off.length-1)+' other'+(off.length>2?'s':''):'');
+const rDayBad=r=>r.when==='Weekly'&&(!r.days.length||r.days.some(d=>dayOff(r,d)));
+const rTplBody=()=>({tpl:'sod',name:'Start of Day',when:'Every working day',days:[1],dirty:false,items:[{id:'i'+(++S.r.seq),slot:'FLHA',n:null,req:true},{id:'i'+(++S.r.seq),slot:'Equipment pre-use check',n:null,req:true}]});
 const rById=id=>S.r.list.find(r=>r.id===id);
 const rFormsLeft=r=>FORMS.filter(f=>!r.items.some(i=>i.n===f));
-const rTargets=()=>[{v:'alljobs',l:'Every new Job',t:'Job'},...S.s.sites.map(x=>({v:x.id,l:x.name,t:'Site'})),...S.j.sites.map(x=>({v:x.id,l:x.name,t:'Job'})),...S.crews.map(x=>({v:x.id,l:x.name,t:'Crew'}))];
+const rTargets=()=>[{v:'alljobs',l:'Every new '+jw().one,t:jw().one},...S.s.sites.map(x=>({v:x.id,l:x.name,t:pw().one})),...S.j.sites.map(x=>({v:x.id,l:x.name,t:jw().one})),...S.crews.map(x=>({v:x.id,l:x.name,t:'Crew'}))];
 const rApply=r=>{ const ok=rTargets().map(x=>x.v); return r.apply.filter(v=>ok.includes(v)); };
 const rChanged=(r,focus)=>{ r.dirty=true; render(); autosave(); if(focus) focusFirst(focus); };
 function rSeg(r,it){ const nm=esc(it.n||it.slot||'this item');
@@ -946,20 +1119,21 @@ function rAdd(r){
 }
 function rApplyHtml(r){
  const ap=rApply(r), tg=rTargets(), name=v=>(tg.find(x=>x.v===v)||{l:v}).l;
- const pk=sg('rap-'+r.id,{multi:true,opts:()=>tg,vals:()=>rApply(r),set:a=>{ r.apply=a.slice(); },ph:'Search Sites, Jobs and crews',field:true,up:true,what:'Sites, Jobs and crews',label:'Where '+r.name+' applies',none:'No matches',after:(rf)=>{ render(); autosave(); if(rf!==false) focusFirst('#sgb-rap-'+r.id); }});
+ const pk=sg('rap-'+r.id,{multi:true,opts:()=>tg,vals:()=>rApply(r),set:a=>{ r.apply=a.slice(); },ph:'Search '+pw().many+', '+jw().many+' and crews',field:true,up:true,what:pw().many+', '+jw().many+' and crews',label:'Where '+r.name+' applies',none:'No matches',after:(rf)=>{ render(); autosave(); if(rf!==false) focusFirst('#sgb-rap-'+r.id); }});
  return `<div class="rfoot"><div class="rfh">Applies to <span class="bis-opt">optional</span></div>${pk}
   ${ap.length?`
   <div class="rhow"><span class="mut">How many are needed at each one</span> <b>Each person</b></div><p class="rnote">You can change it for each place on its Requirements.</p>`
-  :`<div class="rhint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Won’t run until it’s on a Site or Job.</div>`}</div>`;
+  :`<div class="rhint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Won’t run until it’s on a ${pw().one} or ${jw().one}.</div>`}</div>`;
 }
 function rCard(r){
  const ren=S.r.rename===r.id, tpl=!!r.tpl;
- const name=ren?`<input class="radin" id="rn-${r.id}" value="${esc(r.name)}" placeholder="Name it, e.g. End of day" aria-label="Routine name" maxlength="60" data-act="rname" data-id="${r.id}" autocomplete="off">`
+ const name=ren?`<input class="radin" id="rn-${r.id}" value="${esc(r.name)}" placeholder="Name it, e.g. End of day" aria-label="Routine name" maxlength="60" data-act="rname" data-id="${r.id}" autocomplete="off"${S.r.nameErr?' aria-invalid="true"':''}><span class="bis-count" id="rncount" aria-hidden="true">${r.name.length}/${NMAX}</span>`
   :`<span class="rhn"><b title="${esc(r.name)}">${esc(r.name)}</b><button class="ed" type="button" data-act="rren" data-id="${r.id}" aria-label="Rename ${esc(r.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></span>`;
  const when=sg('rw-'+r.id,{opts:()=>RWHEN.map(w=>({v:w,l:w})),val:()=>r.when,set:v=>{ r.when=v; r.dirty=true; },label:'When',compact:true,after:()=>{ render(); autosave(); focusFirst('#sgb-rw-'+r.id); }});
- const day=r.when==='Weekly'?sg('rd-'+r.id,{opts:()=>RDAYS.map(w=>({v:w,l:w})),val:()=>r.day,set:v=>{ r.day=v; r.dirty=true; },label:'Day of the week',compact:true,after:()=>{ render(); autosave(); focusFirst('#sgb-rd-'+r.id); }}):'';
- return `<section class="rcard" aria-label="${esc(r.name)}"><div class="rhd">${name}${tpl?`<span class="bis-badge gray" title="From a template">Template</span><button class="bis-btn link" type="button" data-act="rreset" data-id="${r.id}"${r.dirty?'':' disabled'}>Reset</button>`:''}<span class="grow"></span><button class="ed rm" type="button" data-act="rrm" data-id="${r.id}" aria-label="Remove ${esc(r.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></div>
-  <div class="rwhen"><span class="mut">When</span>${when}${day}</div>
+ const conflict=r.when==='Weekly'?r.days.filter(d=>dayOff(r,d)):[];
+ const day=r.when==='Weekly'?`<div class="rdays" role="group" aria-label="Days of the week">${DAYS.map(([n,s,l])=>{ const on=r.days.includes(n), off=dayOff(r,n); return `<button type="button" class="lchip${on?' on':''}${off&&on?' bad':''}" id="rd-${r.id}-${n}" aria-pressed="${on}" aria-label="${l}${off?'. '+esc(dayTip(off)):''}" data-act="rday" data-r="${r.id}" data-id="${n}"${off?` data-tip="${esc(dayTip(off))}"`:''}${off&&!on?' disabled':''}>${off?'<i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i>':on?'<i class="fa-solid fa-check" aria-hidden="true"></i>':''}${s}</button>`; }).join('')}</div>${conflict.length?`<div class="rmsg" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${conflict.map(d=>DAYS[d-1][2]).join(', ')} ${conflict.length>1?'are':'is'} not a working day at ${esc(dayOff(r,conflict[0])[0].name)}. Choose another day, or add ${conflict.length>1?'those days':DAYS[conflict[0]-1][2]} to its working days.</div>`:S.r.err&&!r.days.length?`<div class="rmsg" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Choose at least one day.</div>`:''}`:'';
+ return `<section class="rcard" aria-label="${esc(r.name)}"><div class="rhd">${name}${tpl?`<span class="bis-badge gray" title="From a template">Template</span><button class="bis-btn link" type="button" data-act="rreset" data-id="${r.id}"${r.dirty?'':' disabled'}>Reset</button>`:''}<span class="grow"></span><button class="ed rm" type="button" data-act="rrm" data-id="${r.id}" aria-label="Remove ${esc(r.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></div>${ren&&S.r.nameErr?`<div class="rmsg rnm" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(S.r.nameErr)}</div>`:''}
+  <div class="rwhen"><span class="mut">When</span>${when}${day}<p class="rnote rwn">Days come from the working days of the ${pw().many} and ${jw().many} it applies to (Monday to Friday unless changed).</p></div>
   <div class="ritems">${r.items.map(it=>rItem(r,it)).join('')||'<div class="rnote" style="padding:8px 0">Nothing in it yet.</div>'}${rAdd(r)}</div>${rApplyHtml(r)}</section>`;
 }
 function routine(){
@@ -967,37 +1141,69 @@ function routine(){
  const tabs=`<div class="bis-tabs" role="tablist" aria-label="Where to add a routine from">${[['tpl','Templates'],['scratch','From scratch']].map(([k,l])=>`<button type="button" role="tab" id="rt-${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" data-act="rtab" data-t="${k}">${l}</button>`).join('')}</div>`;
  const body=tab==='tpl'?`<p class="ssub">Our routine templates</p><div class="rtrow"><div class="tx"><b>Start of Day</b><span>Every working day, before work starts</span></div><span class="mut">2 items</span><button class="bis-btn secondary sm" id="btn-radd" type="button" data-act="radd" aria-pressed="${has}">${has?'<i class="fa-solid fa-check" aria-hidden="true"></i> Added':'<i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Add'}</button></div>`
   :`<p class="ssub">Start an empty routine. You’ll name it and add forms in Your routines.</p><button class="bis-btn secondary sm" id="btn-rnew" type="button" data-act="rnew"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Create</button>`;
- const left=`<section class="c-5 card"><div class="card-h"><div class="grow"><h2>Add routines</h2><p class="sub">A routine is what’s expected on a schedule. Add as many as you like, from any of these.</p></div><span class="hint r"><button class="bis-btn secondary sm" type="button"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Help</button>${helpPop('How to set up a routine',['Add one from <b>Templates</b>, or choose <b>Create</b> under <b>From scratch</b>.','In <b>Your routines</b>, choose when it runs, then add the forms your crews fill in. Mark each one <b>Required</b> or <b>Optional</b>.','Under <b>Applies to</b>, choose the Sites, Jobs or crews it covers. It won’t run until it’s on one.'],'Choose Create routine when you’re done, or Skip for now. You can add more routines later.')}</span></div>${tabs}<div class="rbody">${body}</div></section>`;
+ const left=`<section class="c-5 card"><div class="card-h"><div class="grow"><h2>Add routines</h2><p class="sub">A routine is what’s expected on a schedule. Add as many as you like, from any of these.</p></div><span class="hint r"><button class="bis-btn secondary sm" type="button"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Help</button>${helpPop('How to set up a routine',['Add one from <b>Templates</b>, or choose <b>Create</b> under <b>From scratch</b>.','In <b>Your routines</b>, choose when it runs, then add the forms your crews fill in. Mark each one <b>Required</b> or <b>Optional</b>.','Under <b>Applies to</b>, choose the '+pw().many+', '+jw().many+' or crews it covers. It won’t run until it’s on one.'],'Choose Create routine when you’re done, or Skip for now. You can add more routines later.')}</span></div>${tabs}<div class="rbody">${body}</div></section>`;
  const right=`<aside class="c-7 card${S.tried&&S.tried.routine&&!R.list.length?' invalid':''}"><div class="card-h2"><span>Your routines</span><span class="bis-counter">${R.list.length}</span></div>${R.list.length?R.list.map(rCard).join(''):`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid fa-repeat" aria-hidden="true"></i></span><div class="e-t">No routines yet</div><div class="e-d">Add a template, or start from scratch.</div><button class="bis-btn secondary" type="button" data-act="rnew"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Create from scratch</button></div>`}</aside>`;
  return `<div class="bis-grid setup">${setHead('routine')}${left}${right}</div>`;
 }
-function rNameSave(id,v,refocus){ const r=rById(id); if(!r||S.r.rename!==id) return; S.r.rename=null; v=(v||'').trim(); if(!v&&!r.tpl) v='Untitled routine'; if(v&&v!==r.name){ r.name=v; r.dirty=true; autosave(); } render(); if(refocus) focusFirst(`[data-act=rren][data-id="${id}"]`); }
-function rFinish(msg,done){ S.bannerOff=true; go('home'); if(done){ S.ret=[]; S.m={kind:'done'}; modal(); focusFirst('#fmGo'); announce('Field Management is set up'); } else toast(msg); }
+/* a free name: "Untitled routine", "Untitled routine 2", … (names are unique, D-124) */
+function uniqueName(list,base){ let n=base, k=1; while(nameCount(list,n)){ k++; n=(base.slice(0,NMAX-String(k).length-1)+' '+k); } return n; }
+function rNameSave(id,v,refocus){ const r=rById(id); if(!r||S.r.rename!==id) return; v=(v||'').trim().slice(0,NMAX); if(!v&&!r.tpl) v=uniqueName(S.r.list.filter(x=>x.id!==id),'Untitled routine');
+ if(v&&nameCount(S.r.list,v,id)){ const msg='A routine named “'+v+'” already exists.'; if(refocus){ S.r.nameErr=msg; render(); const el=$('#rn-'+id); if(el){ el.focus(); el.select(); } return; } S.r.rename=null; S.r.nameErr=null; render(); return toast(msg+' It keeps its old name.',null,'err'); }
+ S.r.nameErr=null; S.r.rename=null; if(v&&v!==r.name){ r.name=v; r.dirty=true; autosave(); } render(); if(refocus) focusFirst(`[data-act=rren][data-id="${id}"]`); }
+function rFinish(msg,done,undo){ S.bannerOff=true; S.done=true; go('home'); if(done){ S.ret=[]; S.m={kind:'done'}; modal(); focusFirst('#fmGo'); announce('Field Management is set up'); } else toast(msg,undo); }
 /* success modal on Home after Create routine (Mika, Nov 24): BisModal success variant, icon in the title, tertiary Close + primary Go to Field Management */
-function doneModal(){ $('#modal').innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal svc" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mDesc"><button class="x" type="button" data-act="mclose" aria-label="Close dialog">×</button><div class="svc-ic"><i class="fa-solid fa-check" aria-hidden="true"></i></div><h2 id="mTitle">Field Management is set up</h2><p id="mDesc">Your crews, Sites and routines are ready. You can change any of them later in Field Management.</p><div class="svc-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Close</button><button class="bis-btn primary" id="fmGo" type="button" data-act="gofm">Go to Field Management</button></div></div></div>`; }
+function doneModal(){ $('#modal').innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal svc" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mDesc"><button class="x" type="button" data-act="mclose" aria-label="Close dialog">×</button><div class="svc-ic"><i class="fa-solid fa-check" aria-hidden="true"></i></div><h2 id="mTitle">Field Management is set up</h2><p id="mDesc">Your crews, ${pw().many} and routines are ready. You can change any of them later in Field Management.</p><div class="svc-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Close</button><button class="bis-btn primary" id="fmGo" type="button" data-act="gofm">Go to Field Management</button></div></div></div>`; }
 function rCreate(){
  if(!S.r.list.length){ (S.tried=S.tried||{}).routine=true; render(); toast('Add a routine first, or choose Skip for now.',null,'err'); return; }
+ const bn=badNames(); if(bn.length){ const f=bn[0]; go(f.route); toast(bn.length+(bn.length===1?' name needs':' names need')+' fixing before you finish. Each name is used once and is up to '+NMAX+' characters.',null,'err'); return; }
  const bad=S.r.list.some(r=>r.items.some(i=>!i.n&&i.req));
  if(bad){ S.r.err=true; render(); const el=document.querySelector('.ritem.err'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const b=el.querySelector('.sgb'); if(b) b.focus(); } announce('Pick one of your forms for each required item, or make it optional'); return; }
+ const bd=S.r.list.find(rDayBad);
+ if(bd){ S.r.err=true; render(); const f=document.getElementById('rd-'+bd.id+'-'+((bd.days.find(d=>dayOff(bd,d)))||bd.days[0]||1)); if(f){ f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true}); } toast('Fix the days of the week on '+(bd.name||'your routine')+' before you create it.',null,'err'); return; }
  S.r.err=false; const n=S.r.list.length; rFinish(n===1?'Routine created':n+' routines created',true);
 }
 function rClick(a,t,id){
  const r=t.dataset.r?rById(t.dataset.r):rById(id);
  if(a==='rtab'){ S.r.tab=t.dataset.t; render(); return focusFirst('#rt-'+S.r.tab); }
- if(a==='radd'){ const i=S.r.list.findIndex(x=>x.tpl==='sod'); if(i>=0){ S.r.list.splice(i,1); announce('Template removed'); } else { S.r.list.push(Object.assign({id:'r'+(++S.r.n),apply:[]},rTplBody())); announce('Template added'); } render(); autosave(); return focusFirst('#btn-radd'); }
- if(a==='rnew'){ const id2='r'+(++S.r.n); S.r.list.push({id:id2,tpl:null,name:'',when:'Every working day',day:'Monday',dirty:false,items:[],apply:[]}); S.r.rename=id2; render(); autosave(); const el=$('#rn-'+id2); if(el) { el.focus(); el.scrollIntoView({block:'center'}); } return; }
- if(a==='rrm'){ S.r.list=S.r.list.filter(x=>x.id!==id); render(); autosave(); return focusFirst('#btn-radd','#btn-rnew'); }
+ /* every removal has Undo (D-125) */
+ const rUndoRm=(x,i,label)=>toast(label+' removed',()=>{ S.r.list.splice(Math.min(i,S.r.list.length),0,x); render(); autosave(); focusFirst('#btn-radd','#btn-rnew'); });
+ if(a==='radd'){ const i=S.r.list.findIndex(x=>x.tpl==='sod'); if(i>=0){ const x=S.r.list.splice(i,1)[0]; render(); autosave(); rUndoRm(x,i,x.name||'Template'); return focusFirst('#btn-radd'); } else { const b=Object.assign({id:'r'+(++S.r.n),apply:[]},rTplBody()); if(nameCount(S.r.list,b.name)) b.name=uniqueName(S.r.list,b.name); S.r.list.push(b); announce('Template added'); } render(); autosave(); return focusFirst('#btn-radd'); }
+ if(a==='rnew'){ const id2='r'+(++S.r.n); S.r.list.push({id:id2,tpl:null,name:'',when:'Every working day',days:[1],dirty:false,items:[],apply:[]}); S.r.rename=id2; S.r.nameErr=null; render(); autosave(); const el=$('#rn-'+id2); if(el) { el.focus(); el.scrollIntoView({block:'center'}); } return; }
+ if(a==='rrm'){ const i=S.r.list.findIndex(x=>x.id===id), x=S.r.list[i]; if(!x) return; S.r.list.splice(i,1); render(); autosave(); rUndoRm(x,i,x.name||'Routine'); return focusFirst('#btn-radd','#btn-rnew'); }
+ if(a==='rday'){ const d=+id, on=r.days.includes(d); if(!on&&dayOff(r,d)) return; r.days=on?r.days.filter(x=>x!==d):[...r.days,d].sort((p,q)=>p-q); return rChanged(r,'#rd-'+r.id+'-'+d); }
  if(a==='rren'){ S.r.rename=id; render(); const el=$('#rn-'+id); if(el){ el.focus(); el.select(); } return; }
  if(a==='rreset'){ const keep={id:r.id,apply:r.apply}; Object.assign(r,rTplBody(),keep); S.r.rename=null; S.r.editing=null; render(); autosave(); return focusFirst(`[data-act=rren][data-id="${id}"]`); }
  if(a==='ritemreq'){ const it=r.items.find(x=>x.id===id); it.req=t.dataset.v==='req'; return rChanged(r,`#rq-${r.id}-${id}-${t.dataset.v}`); }
- if(a==='ritemrm'){ r.items=r.items.filter(x=>x.id!==id); return rChanged(r,`#radd-${r.id}`); }
+ if(a==='ritemrm'){ const i=r.items.findIndex(x=>x.id===id), it=r.items[i]; if(!it) return; r.items.splice(i,1); rChanged(r,`#radd-${r.id}`); return toast((it.n||it.slot||'Item')+' removed',()=>{ const rr=rById(r.id); if(!rr) return; rr.items.splice(Math.min(i,rr.items.length),0,it); rr.dirty=true; render(); autosave(); }); }
  if(a==='ritemed'){ S.r.editing=r.id+'-'+id; render(); return sgOpen('rp-'+r.id+'-'+id); }
  if(a==='ritemcancel'){ const k=S.r.editing; S.r.editing=null; render(); return focusFirst(k?`[data-act=ritemed][data-r="${k.split('-')[0]}"][data-id="${k.split('-')[1]}"]`:''); }
  if(a==='raddopen'){ S.r.adding=r.id; render(); return sgOpen('ra-'+r.id); }
  if(a==='raddcancel'){ S.r.adding=null; render(); return focusFirst('#radd-'+r.id); }
  if(a==='rdetach'){ r.apply=r.apply.filter(x=>x!==id); render(); autosave(); return focusFirst('#sgb-rap-'+r.id); }
  if(a==='rcreate') return rCreate();
- if(a==='rskip') return rFinish('Skipped for now');
+ if(a==='rskip'){ /* Wave 1 has no drafts: Skip for now discards what was started (D-124), with Undo */ const had=S.r.list; S.r.list=[]; S.r.err=false; return rFinish(had.length?'Skipped for now. The routines you started weren’t saved.':'Skipped for now',false,had.length?()=>{ S.r.list=had; S.done=false; S.bannerOff=false; go('routine'); autosave(); }:null); }
+}
+
+/* ============ Field Management after setup (D-122): empty states and "Needs crews" ============
+   Not a designed page in Wave 1 onboarding: a stand-in so the empty states, "Needs crews" (not Inactive) and removal-with-Undo in live lists can be seen. Open it from "Go to Field Management", the Field menu after setup, or the State list. */
+function fm(){
+ const tab=S.fmTab, SS=S.s.sites, JJ=S.j.sites, cr=S.crews;
+ const tabs=[['overview','Overview'],['sites','All '+pw().many],['jobs','All '+jw().many],['crews','Crews']];
+ const nav=`<div class="bis-tabs" role="tablist" aria-label="Field Management">${tabs.map(([k,l])=>`<button type="button" role="tab" id="fmt-${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" data-act="fmtab" data-t="${k}">${l}</button>`).join('')}</div>`;
+ const empty=(ic,t,d,btn)=>`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid ${ic}" aria-hidden="true"></i></span><div class="e-t">${t}</div><div class="e-d">${d}</div>${btn||''}</div>`;
+ const setupBtn=S.done?`<button class="bis-btn secondary" type="button" data-act="toast" data-m="Creating happens here in the real product"><i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Create</button>`:`<button class="bis-btn secondary" type="button" data-act="goto" data-r="${isStarted()?S.resume:'welcome'}">${isStarted()?'Continue setup':'Set up Field Management'}</button>`;
+ /* a Site or Job with no crew shows "Needs crews", which is not Inactive (a deliberate switch-off); it can still be edited and given routines */
+ const status=x=>x.crews.length?'<span class="bis-badge green">Active</span>':'<span class="bis-badge warn" title="No crew yet. You can still edit it and set up routines, but it is not running for workers."><i class="fa-solid fa-triangle-exclamation" aria-hidden="true"></i> Needs crews</span>';
+ const table=(L,isJob)=>`<table class="fmt"><thead><tr><th>${isJob?jw().one:pw().one}</th><th>${isJob?'At a '+pw().one:'Type of place'}</th><th>Crews</th><th>Status</th><th><span class="bis-sr">Actions</span></th></tr></thead><tbody>${L.map(x=>`<tr><td><b>${esc(x.name)}</b></td><td>${isJob?esc((SS.find(s=>s.id===x.atSite)||{}).name||'None'):esc(S.s.words[x.level]||'')}</td><td>${x.crews.length}</td><td>${status(x)}</td><td class="act"><button class="ed rm" type="button" data-act="siterm" data-id="${x.id}" aria-label="Remove ${esc(x.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></td></tr>`).join('')}</tbody></table>`;
+ let body;
+ if(tab==='overview'){
+  if(!SS.length&&!JJ.length) body=empty('fa-chart-simple','Nothing to show yet','Your Overview fills in once you have '+pw().many+' or '+jw().many+' with crews and routines.',setupBtn);
+  else if(![...SS,...JJ].some(x=>x.crews.length)) body=empty('fa-helmet-safety','Your '+pw().many+' and '+jw().many+' need crews','Put a crew in each '+pw().one+' or '+jw().one+' and its work shows up here.',`<button class="bis-btn secondary" type="button" data-act="fmtab" data-t="sites">See All ${pw().many}</button>`);
+  else body=`<div class="fm-stats"><div class="fm-stat"><b>${SS.filter(x=>x.crews.length).length}/${SS.length}</b><span>${pw().many} with crews</span></div><div class="fm-stat"><b>${JJ.filter(x=>x.crews.length).length}/${JJ.length}</b><span>${jw().many} with crews</span></div><div class="fm-stat"><b>${S.r.list.length}</b><span>Routines</span></div></div><p class="rnote" style="margin-top:12px">What’s done and what’s missing today shows here once your routines start running.</p>`;
+ } else if(tab==='sites') body=SS.length?table(SS,false):empty('fa-location-dot','No '+pw().many+' yet','Create a '+pw().one+', then put your crews in it.',setupBtn);
+ else if(tab==='jobs') body=JJ.length?table(JJ,true):empty('fa-briefcase','No '+jw().lmany+' yet',jw().many+' are optional. Create one when you have work with a start and an end.',setupBtn);
+ else body=(cr.length&&!SS.length&&!JJ.length?`<div class="bis-banner" role="status" style="margin-bottom:12px"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">Your crews aren’t in a ${pw().one} or ${jw().one} yet. Create a ${pw().one} or ${jw().one}, then put your crews in it.</div></div>`:'')+(cr.length?`<ul class="clist" aria-label="Crews">${cr.map(c=>`<li><span class="n">${esc(c.name)}</span><span class="bis-counter" title="${c.members.length} people">${c.members.length}</span><button class="ed rm" type="button" data-act="fmcrewrm" data-id="${c.id}" aria-label="Remove ${esc(c.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></li>`).join('')}</ul>`:empty('fa-helmet-safety','No crews yet','Crews are the groups of people who work together.',setupBtn));
+ return `<div class="bis-grid setup"><div class="settitle"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h1 style="font-size:18px;font-weight:500">Field Management</h1></div><div style="grid-column:span 12">${nav}</div><section class="c-12 card" aria-label="${tabs.find(x=>x[0]===tab)[1]}">${body}</section></div>`;
 }
 
 /* ============ Events ============ */
@@ -1005,15 +1211,18 @@ document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]'); if(!t) return; const a=t.dataset.act, id=t.dataset.id;
  if(t.type==='checkbox'){ if(t.getAttribute('aria-disabled')==='true'){ e.preventDefault(); } return; }
  if(a==='overlay'){ if(e.target===t) closeModal(); return; }
- if(a==='nav'){ const n=t.dataset.n; if(n==='Home') go('home'); else if(n==='Field') go(S.route==='home'?(S.started?'crew':'welcome'):S.route); return; }
+ if(a==='nav'){ const n=t.dataset.n; if(n==='Home') go('home'); else if(n==='Field') go(S.route==='home'?(S.done?'fm':isStarted()?S.resume:'welcome'):S.route); return; }
  if(a==='goto') return go(t.dataset.r);
- if(a==='remind'){ S.bannerOff=true; render(); return toast('We’ll remind you next time'); }
+ if(a==='remind'){ S.bannerOff=true; render(); return toast('We’ll remind you in 3 days'); }
  if(a==='dismiss'){ S.bannerOff=true; return render(); }
+ if(a==='dismissother'){ S.otherOff=true; return render(); }
+ if(a==='fmtab'){ S.fmTab=t.dataset.t; render(); return focusFirst('#fmt-'+S.fmTab); }
  if(a==='toast') return toast(t.dataset.m);
  if(a==='retry') return autosave();
  if(a==='make'){ const l=LOCS.find(x=>x.id===id); return openModal({type:'create',locId:id,name:l.n,members:l.members.slice()},[`input[data-act=sel][data-id="${id}"]`]); }
  if(a==='scratch') return openModal({type:'create',name:''},['[data-act=scratch]','#crewlist .ed']);
  if(a==='edit'){ const c=S.crews.find(x=>x.id===id); return openModal({type:'edit',crewId:id,locId:c.locId,name:c.name,members:c.members.slice(),sup:c.sup.slice()},[c.locId?`input[data-act=sel][data-id="${c.locId}"]`:'',`[data-act=edit][data-id="${id}"].ed`]); }
+ if(a==='swday'){ const m=S.m, d=+id; m.wd=m.wd.includes(d)?m.wd.filter(x=>x!==d):[...m.wd,d].sort((p,q)=>p-q); modal(); const b=document.getElementById('swd-'+d); if(b) b.focus(); return; }
  if(a==='mclose') return closeModal();
  if(a==='msave') return saveModal();
  if(a==='pkdone') return closePk(t.dataset.k,false);
@@ -1024,31 +1233,39 @@ document.addEventListener('click',e=>{
  if(a==='bulkclear'){ S.sel.clear(); render(); announce('Selection cleared'); return focusFirst(`input[data-act=sel][data-id="${S.tf}"]`); }
  if(a==='bulkmake') return bulkMake();
  /* Site step */
- if(a==='slv'){ P().lv=+t.dataset.n; render(); return focusFirst('#slv-'+P().lv); }
- if(a==='sword'){ const i=+t.dataset.i, w=t.dataset.w; P().words[i]=P().words[i]===w?null:w; render(); return focusFirst('#w-'+i+'-'+w); }
- if(a==='sgo'){ if(JOB()){ P().step=2; render(); autosave(); return focusFirst('#slist .sgq','#acc2 button'); } if(+t.dataset.n===1){ P().sites.forEach(x=>{ x.level=Math.min(x.level,P().lv-1); }); P().step=2; render(); autosave(); return focusFirst('#btn-imp-loc'); } P().step=3; render(); autosave(); return focusFirst('#slist .sgq','#acc3 button'); }
- if(a==='sstep'){ P().step=+t.dataset.n; render(); return focusFirst((JOB()?['#btn-imp-loc','#slist .sgq']:['#slv-'+P().lv,'#btn-imp-loc','#slist .sgq'])[P().step-1]); }
+ if(a==='stype-add'){ const p=P(); if(p.lv>=3) return; p.depth[p.lv]=0; p.words[p.lv]=null; p.lv++; render(); autosave(); return focusFirst('#sgb-tw-'+(p.lv-1)); }
+ if(a==='tin'||a==='tout'){ if(t.getAttribute('aria-disabled')==='true') return; const i=+t.dataset.i, d=a==='tin'?1:-1; return tChange(()=>{ for(let j=i,e=tSub(i);j<=e;j++) S.s.depth[j]+=d; },'#'+a+'-'+i+',#tg-'+i); }
+ if(a==='tgrip') return;
+ if(a==='stype-rm'){ if(t.getAttribute('aria-disabled')==='true') return; const p=P(), i=+t.dataset.i, sn=tSnap(), nm=p.words[i]||'Type';
+  tChange(()=>{ const e=tSub(i); for(let j=i+1;j<=e;j++) p.depth[j]--; p.words.splice(i,1); p.words.push(null); p.depth.splice(i,1); p.depth.push(0); p.lv--; p.sites.forEach(x=>{ if(x.level>i) x.level--; }); },'#stype-add,#s1go');
+  return toast(nm+' removed',()=>{ tRestore(sn); focusFirst('#trm-'+i); }); }
+ if(a==='jword'){ S.j.word=t.dataset.v; render(); autosave(); return focusFirst('#jw-'+t.dataset.v.replace(/ /g,'-')); }
+ if(a==='sgo'){ if(+t.dataset.n===1){ if(!JOB()) P().sites.forEach(x=>{ x.level=Math.min(x.level,P().lv-1); }); P().step=2; render(); autosave(); return focusFirst('#btn-imp-loc'); } P().step=3; render(); autosave(); return focusFirst('#slist .sgq','#acc3 button'); }
+ if(a==='sstep'){ P().step=+t.dataset.n; render(); return focusFirst((JOB()?['#jw-'+S.j.word.replace(/ /g,'-'),'#btn-imp-loc','#slist .sgq']:['#sgb-tw-0','#btn-imp-loc','#slist .sgq'])[P().step-1]); }
  if(a==='simp') return openImport(t.dataset.src);
  if(a==='snew') return openSiteModal({type:'create'},['#btn-new-site']);
- if(a==='sedit'){ const st=siteById(id); return openSiteModal({type:'edit',siteId:id,name:st.name,level:st.level,parentId:st.parentId,atSite:st.atSite||'',sup:st.sup.slice()},[`[data-act=sedit][data-id="${id}"]`]); }
+ if(a==='sedit'){ const st=siteById(id); return openSiteModal({type:'edit',siteId:id,name:st.name,level:st.level,parentId:st.parentId,atSite:st.atSite||'',wd:(st.wd||[1,2,3,4,5]).slice(),sup:st.sup.slice()},[`[data-act=sedit][data-id="${id}"]`]); }
  
- if(a==='sclear'){ siteById(id).crews=[]; render(); focusFirst(`input[data-act=csel][data-id="${id}"]`,`[data-act=sedit][data-id="${id}"]`); return autosave(); }
- if(a==='detach'){ const st=siteById(t.dataset.s), c=t.dataset.c; st.crews=st.crews.filter(x=>x!==c); render(); focusFirst(`input[data-act=csel][data-id="${t.dataset.s}"]`,`[data-act=sedit][data-id="${t.dataset.s}"]`); return autosave(); }
+ if(a==='sclear'){ const st=siteById(id), prev=st.crews.slice(); st.crews=[]; render(); focusFirst(`input[data-act=csel][data-id="${id}"]`,`[data-act=sedit][data-id="${id}"]`); autosave(); return toast('Crews cleared from '+st.name,()=>{ st.crews=prev; render(); autosave(); }); }
+ if(a==='detach'){ const st=siteById(t.dataset.s), c=t.dataset.c, prev=st.crews.slice(), cn=S.crews.find(x=>x.id===c); st.crews=st.crews.filter(x=>x!==c); render(); focusFirst(`input[data-act=csel][data-id="${t.dataset.s}"]`,`[data-act=sedit][data-id="${t.dataset.s}"]`); autosave(); return toast((cn?cn.name:'Crew')+' removed from '+st.name,()=>{ st.crews=prev; render(); autosave(); }); }
  if(a==='sgopen') return SG.open===id?sgClose(id,true):sgOpen(id);
  if(a==='sgfopen'){ if(SG.open!==id) return sgOpen(id); const f=document.getElementById('sgb-'+id); return f&&f.focus(); }
  if(a==='sgclear'){ const c=SGD[id]; c.set([]); SG.dirty=true; if(SG.open===id){ sgRedraw(id); return sgListRedraw(id); } return c.after?c.after():sgRedraw(id); }
- if(a==='sgrm'){ const c=SGD[id]; c.set(c.vals().filter(x=>String(x)!==String(t.dataset.v))); return c.after?c.after():sgRedraw(id); }
+ if(a==='sgrm'){ /* chip X or bin: removed with Undo (D-125); a removal inside a dialog can only be undone while that dialog is open */ const c=SGD[id], prev=c.vals().slice(), v=t.dataset.v, o=c.opts().find(x=>String(x.v)===String(v)), mm=S.m; c.set(prev.filter(x=>String(x)!==String(v))); if(c.after) c.after(); else sgRedraw(id); return toast(((o&&o.l)||'Item')+' removed',()=>{ if(S.m!==mm) return; c.set(prev); SG.dirty=true; if(c.after) c.after(false); else sgRedraw(id); }); }
  if(a==='sgdone') return sgClose(id,true,false);
  if(a==='sgcancel') return sgClose(id,true,true);
  if(a==='crewrm') return removeCrew(id);
- if(a==='siterm') return removeSite(id);
+ if(a==='siterm') return askRemoveSite(id,t);
+ if(a==='rmcancel'){ const f=$('#rmpop').dataset.for; closePop(); return focusFirst(`[data-act=siterm][data-id="${f}"]`); }
+ if(a==='rmgo'){ closePop(); return removeSite(id); }
+ if(a==='fmcrewrm') return removeCrew(id);
  if(a==='undo'){ runUndo(); return; }
- if(a==='ccont'){ if(S.crews.length) return go('site'); (S.tried=S.tried||{}).crew=true; render(); toast('Create at least one crew to continue.',null,'err'); return; }
- if(a==='scont'){ const J=JOB(), st=P().sites, nx=J?'routine':'job'; if(J&&!st.length) return go(nx); const need=st.filter(x=>!x.crews.length); if(st.length&&!need.length) return go(nx); if(!st.length){ const lv=!J&&P().step===1; P().blk=lv?1:2; render(); toast(lv?`Answer “Do some of your places sit inside others?” first, then create your ${K().many}.`:`Create a ${K().one} first, or choose “I don’t need ${K().many}”.`,null,'err'); setTimeout(()=>{ const el=document.getElementById('acc'+P().blk); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const f=el.querySelector('button,input,select,[tabindex="0"]'); if(f) f.focus({preventScroll:true}); } },60); return; } P().tried=true; if(P().step<(J?2:3)) P().step=J?2:3; render(); const first=need[0]; toast(`${need.length} ${need.length===1?K().one:K().many} still ${need.length===1?'needs':'need'} crews. Add crews, or choose “${sitesWith()?'Save and add the rest later':'Add crews later'}”.`,null,'err'); setTimeout(()=>{ const el=$('#sgb-sc-'+first.id); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus({preventScroll:true}); } },60); return; }
- if(a==='gofm'){ closeModal(); toast('Field Management opens here in the real product'); return; }
+ if(a==='ccont'){ const bc=S.crews.filter(c=>nameProb(S.crews,c)); if(bc.length){ render(); toast(bc.length+(bc.length===1?' crew name needs':' crew names need')+' fixing. Each crew needs its own name, up to '+NMAX+' characters.',null,'err'); return; } if(S.crews.length) return go('site'); (S.tried=S.tried||{}).crew=true; render(); toast('Create at least one crew to continue.',null,'err'); return; }
+ if(a==='scont'){ const J=JOB(), st=P().sites, nx=J?'routine':'job'; if(J&&!st.length) return go(nx); const bn=st.filter(x=>nameProb(st,x)); if(bn.length){ render(); toast(bn.length+(bn.length===1?' name needs':' names need')+' fixing. Each '+K().lone+' needs its own name, up to '+NMAX+' characters. Use the pencil to rename.',null,'err'); setTimeout(()=>{ const el=document.querySelector('[data-act=sedit][data-id="'+bn[0].id+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus({preventScroll:true}); } },60); return; } const need=st.filter(x=>!x.crews.length); if(st.length&&!need.length) return go(nx); if(!st.length){ const lv=!J&&P().step===1; P().blk=lv?1:2; render(); toast(lv?`Set up your types of place first, then create your ${K().many}.`:`Create a ${K().one} first, or choose “I don’t need ${K().many}”.`,null,'err'); setTimeout(()=>{ const el=document.getElementById('acc'+P().blk); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const f=el.querySelector('button,input,select,[tabindex="0"]'); if(f) f.focus({preventScroll:true}); } },60); return; } P().tried=true; if(P().step<3) P().step=3; render(); const first=need[0]; toast(`${need.length} ${need.length===1?K().one:K().many} still ${need.length===1?'needs':'need'} crews. Add crews, or choose “${sitesWith()?'Save and add the rest later':'Add crews later'}”.`,null,'err'); setTimeout(()=>{ const el=$('#sgb-sc-'+first.id); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus({preventScroll:true}); } },60); return; }
+ if(a==='gofm'){ S.m=null; modal(); return go('fm'); }
  if(a==='toastx'){ $('#toast').innerHTML=''; UNDO=null; return; }
  if(a==='sgpick') return sgPick(id,t.dataset.v);
- if(/^r(tab|add|new|rm|ren|reset|create|skip|detach|addopen|addcancel)$|^ritem/.test(a)) return rClick(a,t,id);
+ if(/^r(tab|add|new|rm|ren|reset|create|skip|detach|addopen|addcancel|day)$|^ritem/.test(a)) return rClick(a,t,id);
  /* import modal */
  if(a==='ifilter'){ S.m.f=t.dataset.f==='all'?'all':Number(t.dataset.f); return impRe(); }
  if(a==='ihide'){ S.m.hide=!S.m.hide; return impRe('[data-act=ihide]'); }
@@ -1058,11 +1275,33 @@ document.addEventListener('click',e=>{
  if(a==='msadd'){ const p=P(), sel=p.sites.filter(x=>p.csel.has(x.id)), cr=p.targets.filter(id=>S.crews.some(x=>x.id===id)); if(!sel.length||!cr.length) return; sel.forEach(s=>cr.forEach(cid=>{ if(!s.crews.includes(cid)) s.crews.push(cid); })); p.csel.clear(); p.targets=[]; render(); autosave(); toast((cr.length===1?'1 crew':cr.length+' crews')+' added to '+(sel.length===1?sel[0].name:sel.length+' '+K().many)); return focusFirst('[data-act=msall]','[data-act=multi]'); }
  if(a==='iall'){ impVisible().filter(impPickable).forEach(x=>S.m.sel.add(x.id)); announce(S.m.sel.size+' selected'); return impRe('[data-act=iall]'); }
  if(a==='idesel'){ S.m.sel.clear(); S.m.lvErr=false; announce('Selection cleared'); return impRe('[data-act=iall]'); }
- if(a==='iclrlv'){ S.m.lvl={}; S.m.f='all'; announce('Levels cleared'); return impRe('[data-act=iall]'); }
- if(a==='iaccept'){ const m=S.m; if(m.lv===null){ m.lvErr=true; announce('Choose a level first'); impRe(); const b=document.getElementById('sgb-ilv'); if(b) b.focus(); return; } const n=m.sel.size; m.sel.forEach(x=>{ m.lvl[x]=m.lv; }); m.sel.clear(); m.lv=null; announce(n+(n===1?' item':' items')+' given a level'); return impRe('#imq'); }
+ if(a==='iclrlv'){ S.m.lvl={}; S.m.f='all'; announce('Types cleared'); return impRe('[data-act=iall]'); }
+ if(a==='iaccept'){ const m=S.m; if(m.lv===null){ m.lvErr=true; announce('Choose a type first'); impRe(); const b=document.getElementById('sgb-ilv'); if(b) b.focus(); return; } const n=m.sel.size; m.sel.forEach(x=>{ m.lvl[x]=m.lv; }); m.sel.clear(); m.lv=null; announce(n+(n===1?' item':' items')+' given a type'); return impRe('#imq'); }
  if(a==='iunset'){ delete S.m.lvl[id]; return impRe(); }
 });
 document.addEventListener('click',e=>{ const ch=e.target.closest&&e.target.closest('.bis-chip'); if(ch&&!e.target.closest('button')){ const b=ch.querySelector(':scope>button[data-act]'); if(b){ e.stopPropagation(); e.preventDefault(); b.click(); return; } } },true);
+/* types of place: drag a row by any empty part of it (the arrow keys on the handle move it too). Drag up or down and a line shows where it lands between two rows; drag left or right and the line moves in or out one step at a time, so the line shows the depth it will have (shorter = nested). Over the middle of a row, the row lights up and the dragged type goes inside it. */
+let TD=null,TDt=null,TDm=null,TDd,TDx=0;
+const tClear=()=>{ document.querySelectorAll('.trow.dz-in,.trow.dragging').forEach(x=>x.classList.remove('dz-in','dragging')); const l=document.getElementById('tline'); if(l) l.hidden=true; };
+const tRowAt=(list,y)=>{ let best=null,bd=1e9; list.querySelectorAll('.trow').forEach(r=>{ const b=r.getBoundingClientRect(), d=y<b.top?b.top-y:y>b.bottom?y-b.bottom:0; if(d<bd){ bd=d; best=r; } }); return bd<=12?best:null; };
+document.addEventListener('pointerdown',e=>{ document.querySelectorAll('.trow[draggable]').forEach(r=>r.removeAttribute('draggable')); const r=e.target.closest&&e.target.closest('.trow'); if(r&&S.s.lv>1&&!e.target.closest('.bis-sg,.tbtns')) r.setAttribute('draggable','true'); });
+document.addEventListener('dragstart',e=>{ const r=e.target.closest&&e.target.closest('.trow'); if(!r) return; TD=+r.dataset.i; TDt=null; TDd=undefined; TDx=e.clientX-r.getBoundingClientRect().left; r.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',String(TD)); });
+document.addEventListener('dragover',e=>{ if(TD===null) return; const list=document.getElementById('tlist'); document.querySelectorAll('.trow.dz-in').forEach(x=>x.classList.remove('dz-in')); const l0=document.getElementById('tline'); if(l0) l0.hidden=true; TDt=null; if(!list||!list.contains(e.target)) return;
+ const r=tRowAt(list,e.clientY); if(!r) return; e.preventDefault();
+ const t=+r.dataset.i, eD=tSub(TD), b=r.getBoundingClientRect(), y=(e.clientY-b.top)/b.height; let bm=0; for(let j=TD;j<=eD;j++) bm=Math.max(bm,tDep(j)-tDep(TD));
+ let mode=(t>=TD&&t<=eD)?'here':y<.3?'before':y>.7?'after':'in';
+ if(mode==='in'&&tDep(t)+1+bm>2) mode=y<.5?'before':'after';
+ TDt=t; TDm=mode; TDd=undefined;
+ if(mode==='in'){ r.classList.add('dz-in'); return; }
+ const rest=[]; for(let k=0;k<S.s.lv;k++) if(k<TD||k>eD) rest.push(k);
+ let pos; if(mode==='here') pos=TD; else if(mode==='before') pos=rest.indexOf(t); else { let end=rest.indexOf(t); while(end+1<rest.length&&tDep(rest[end+1])>tDep(t)) end++; pos=end+1; }
+ const prev=pos>0?rest[pos-1]:null, maxD=Math.min(prev===null?0:tDep(prev)+1,2-bm), lb=list.getBoundingClientRect();
+ const d=Math.max(0,Math.min(maxD,Math.round((e.clientX-TDx-lb.left)/24))); TDd=d;
+ let ln=document.getElementById('tline'); if(!ln){ ln=document.createElement('div'); ln.id='tline'; list.appendChild(ln); } ln.hidden=false;
+ const el=k=>list.querySelector('.trow[data-i="'+k+'"]'), pe=prev===null?null:el(prev);
+ ln.style.top=(pe?pe.offsetTop+pe.offsetHeight+3:el(rest[0]).offsetTop-5)+'px'; ln.style.left=(d*24)+'px'; ln.style.width=r.offsetWidth+'px'; });
+document.addEventListener('drop',e=>{ if(TD===null||TDt===null) return; e.preventDefault(); const from=TD,t=TDt,m=TDm,d=TDd; TD=null; TDt=null; tClear(); tDrop(from,t,m,d); });
+document.addEventListener('dragend',()=>{ TD=null; TDt=null; tClear(); });
 document.addEventListener('click',e=>{ const row=e.target.closest&&e.target.closest('.irow,.crow-h,.bis-trow,.slist.multi>li'); if(!row||e.target.closest('button,input,a,[data-sg]')) return; const cb=row.querySelector('input.bis-check:not(:disabled)'); if(cb&&cb.getAttribute('aria-disabled')!=='true') cb.click(); });
 document.addEventListener('mousedown',e=>{ if(e.target.closest('.dd,.sgl')) e.preventDefault(); });  /* keep the field focused while picking with the mouse */
 document.addEventListener('change',e=>{ const t=e.target;
@@ -1071,7 +1310,8 @@ document.addEventListener('change',e=>{ const t=e.target;
  else if(t.dataset.act==='isel'){ const id=t.dataset.id, m=S.m; t.checked?m.sel.add(id):m.sel.delete(id); m.ctf=id; impRe(); announce(m.sel.size+' selected'); }
  else if(t.dataset.act==='selall'){ LOCS.filter(r=>!crewOfLoc(r.id)).forEach(r=>t.checked?S.sel.add(r.id):S.sel.delete(r.id)); keepFocus(render); announce(S.sel.size+' selected'); } });
 document.addEventListener('input',e=>{ const t=e.target;
- if(t.id==='mName'){ S.m.name=t.value; const b=$('#mSave'); if(b) b.disabled=!saveOk(); }
+ if(t.dataset.act==='rname'){ const c=$('#rncount'); if(c) c.textContent=t.value.length+'/'+NMAX; if(S.r.nameErr){ S.r.nameErr=null; const m2=document.querySelector('.rnm'); if(m2) m2.remove(); t.removeAttribute('aria-invalid'); } }
+ if(t.id==='mName'){ S.m.name=t.value; nameUi(); }
  else if(t.dataset.act==='iq'){ S.m.q=t.value; $('#implist').innerHTML=impRows(); }
  else if(t.dataset.sgq){ const sid=t.dataset.sgq, v=t.value; if(SG.open!==sid){ sgOpen(sid); const f=document.getElementById('sgb-'+sid); if(f) f.value=v; } SG.q=v; SG.hl=0; sgListRedraw(sid); }
  else if(t.dataset.pkin){ const k=t.dataset.pkin; S.m[k+'q']=t.value; openPk(k); S.m.hl[k]=0; pkRefresh(k); }
@@ -1085,6 +1325,7 @@ document.addEventListener('click',e=>{ const i=e.target.closest&&e.target.closes
 
 document.addEventListener('focusout',e=>{ const t0=e.target; if(t0.dataset&&t0.dataset.act==='rname') return rNameSave(t0.dataset.id,t0.value,false); const w=e.target.closest&&e.target.closest('[data-sg]'); if(!w) return; const id=w.dataset.sg; setTimeout(()=>{ if(SG.open===id&&!document.activeElement.closest('[data-sg="'+id+'"]')) sgClose(id,false); },120); });
 document.addEventListener('click',e=>{ if(SG.open&&!e.target.closest('[data-sg]')) sgClose(SG.open,false); });
+document.addEventListener('click',e=>{ if($('#rmpop')&&!e.target.closest('#rmpop')&&!e.target.closest('[data-act=siterm]')) closePop(); },true);
 /* clicking in a list or on the field's frame keeps the cursor in the field, so the list stays open while you pick (BisSelect) */
 document.addEventListener('mousedown',e=>{ const t=e.target; if(t.closest&&t.closest('.bis-sg .sgp, .bis-sg .selbox')&&t.tagName!=='INPUT') e.preventDefault(); });
 /* arrow, Home and End move between the ticks of a list */
@@ -1099,8 +1340,10 @@ function navList(e,sel){ const boxes=[...document.querySelectorAll(sel)].filter(
           Ctrl/Cmd+Enter creates the ticked rows; Esc clears the selection. Changes are announced to screen readers. */
 document.addEventListener('keydown',e=>{
  const t=e.target, m=S.m, mod=e.ctrlKey||e.metaKey;
- if(mod&&(e.key==='z'||e.key==='Z')&&UNDO&&!m&&!(t.matches&&t.matches('input,textarea'))){ e.preventDefault(); return runUndo(); }
+ if(e.key==='Escape'&&$('#rmpop')){ e.preventDefault(); const f=$('#rmpop').dataset.for; closePop(); return focusFirst(`[data-act=siterm][data-id="${f}"]`); }
+ if(mod&&(e.key==='z'||e.key==='Z')&&UNDO&&!(t.matches&&t.matches('input,textarea'))){ e.preventDefault(); return runUndo(); }
  if(t.dataset&&t.dataset.act==='rname'){ if(e.key==='Enter'){ e.preventDefault(); return rNameSave(t.dataset.id,t.value,true); } if(e.key==='Escape'){ e.preventDefault(); const id=t.dataset.id; S.r.rename=null; render(); return focusFirst(`[data-act=rren][data-id="${id}"]`,'#btn-rnew'); } }
+ if(t.dataset&&t.dataset.act==='jword'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); const i=Math.max(0,Math.min(JWORDS.length-1,JWORDS.indexOf(S.j.word)+k)); S.j.word=JWORDS[i]; render(); autosave(); focusFirst('#jw-'+JWORDS[i].replace(/ /g,'-')); } return; }
  if(t.dataset&&t.dataset.act==='ritemreq'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); const r=rById(t.dataset.r), it=r.items.find(x=>x.id===t.dataset.id); it.req=k<0; return rChanged(r,`#rq-${r.id}-${it.id}-${it.req?'req':'opt'}`); } return; }
  if(t.dataset&&t.dataset.act==='rtab'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); S.r.tab=k>0?'scratch':'tpl'; render(); return focusFirst('#rt-'+S.r.tab); } return; }
  /* single select (BisSelect): Arrow keys open and move, Enter opens or picks, Esc closes, Tab leaves */
@@ -1145,7 +1388,7 @@ document.addEventListener('keydown',e=>{
  }
  if(t.matches&&t.matches('.bis-seg.imp button')){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); const bs=[...t.parentElement.querySelectorAll('button:not(:disabled)')], n=bs[Math.max(0,Math.min(bs.length-1,bs.indexOf(t)+k))]; if(n){ S.m.f=n.dataset.f==='all'?'all':Number(n.dataset.f); impRe('#imf-'+n.dataset.f); } } return; }
  if(t.matches&&t.matches('.bis-seg.filter button')){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); const bs=[...t.parentElement.querySelectorAll('button:not(:disabled)')], n=bs[Math.max(0,Math.min(bs.length-1,bs.indexOf(t)+k))]; if(n){ P().filter=n.dataset.f; render(); focusFirst('#fp-'+P().filter); } } return; }
- if(t.matches&&t.matches('.bis-seg button')){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); P().lv=Math.max(1,Math.min(3,P().lv+k)); render(); focusFirst('#slv-'+P().lv); } return; }
+ if(t.matches&&t.matches('.tgrip')){ const k={ArrowUp:-1,ArrowDown:1}[e.key]; if(k){ e.preventDefault(); const i=+t.closest('.trow').dataset.i; tMove(i,k); } return; }
  if(t.matches&&t.matches('#tree input[data-act=sel]')){
   const boxes=[...document.querySelectorAll('#tree input[data-act=sel]')], i=boxes.indexOf(t);
   if(e.key==='ArrowDown'){ e.preventDefault(); if(boxes[i+1]) boxes[i+1].focus(); }
@@ -1173,14 +1416,15 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&!S.m&&multiOn()&&!e.target.
  addEventListener('keydown',e=>{ if(/SELECT|INPUT|TEXTAREA/.test(e.target.tagName)||e.target.isContentEditable) return; if(e.key.toLowerCase()==='h'&&!e.ctrlKey&&!e.metaKey&&!e.altKey&&!S.m) fold(!document.body.classList.contains('folded')); });
 })();
 $('#portal').addEventListener('change',e=>{ S.portal=e.target.value; render(); });
+$('#viewer').addEventListener('change',e=>{ S.viewer=e.target.value; S.otherOff=false; go('home'); });
 $('#ssdemo').addEventListener('change',e=>{ const v=e.target.value; clearTimeout(saveT);
  if(v==='live'){ SAVE.status=S.crews.length?'saved':'idle'; SAVE.skew=0; SAVE.at=Date.now(); }
  else if(v==='saving'){ SAVE.status='saving'; } else if(v==='err'){ SAVE.status='error'; }
  else { SAVE.status='saved'; SAVE.at=Date.now(); SAVE.skew=(v==='min12'?12*60000:3*3600000); }
  ssDraw(); });
-$('#reset').addEventListener('click',()=>{ const p=S.portal; S=fresh(); S.portal=p; SAVE.status='idle'; SAVE.skew=0; $('#ssdemo').value='live'; go('home'); });
+$('#reset').addEventListener('click',()=>{ const p=S.portal; S=fresh(); S.portal=p; SAVE.status='idle'; SAVE.skew=0; $('#ssdemo').value='live'; $('#viewer').value='owner'; go('home'); });
 window.addEventListener('hashchange',()=>{ const r=location.hash.replace('#/',''); if(r&&r!==S.route&&ROUTES.includes(r)){ S.route=r; S.m=null; render(); } });
-{ const r=location.hash.replace('#/',''); if(ROUTES.includes(r)){ S.route=r; if(r!=='home') S.started=true; } render(); }
+{ const r=location.hash.replace('#/',''); if(ROUTES.includes(r)){ S.route=r; if(STEPS.some(s=>s[0]===r)) S.resume=r; } render(); }
 </script>
 </body>
 </html>
