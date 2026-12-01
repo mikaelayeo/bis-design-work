@@ -133,8 +133,11 @@
 .bis-banner .b-x{border:0;background:none;padding:4px;border-radius:4px;color:var(--bis-text-2);display:flex;cursor:pointer}
 .bis-banner .b-x:hover{background:rgba(0,0,0,.06)}
 /* G5 BisBulkBar (the fixed placement is the page's: .bis-bulk-fixed) */
-.bis-bulkbar{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bis-primary-lighter);border:1px solid var(--bis-stroke);border-radius:4px;box-shadow:0 0 8px rgba(0,0,0,.15);flex-wrap:wrap}
-.bis-bulkbar .sel{font-weight:600}.bis-bulkbar .grow{flex:1}
+.bis-bulkbar{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bis-primary-lighter);border:1px solid var(--bis-stroke);border-radius:4px;flex-wrap:nowrap;min-width:0}
+/* placement: floating has Shadows/L3 and only shows with something selected; inline has no shadow (DS hand-off 2026-11-30). One line always: the slot control shrinks (100 to 200px) and the count truncates */
+.bis-bulk-fixed .bis-bulkbar{box-shadow:0 0 8px rgba(0,0,0,.15)}
+.bis-bulkbar .sel{font-weight:600;min-width:0;flex:0 .01 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.bis-bulkbar>.bis-sg{flex:0 1 200px;min-width:100px;max-width:200px}.bis-bulkbar>.bis-sg .sgb{width:100%;min-width:0}.bis-bulkbar .grow{flex:1}
 .bis-bulkbar .bdiv{width:1px;align-self:stretch;min-height:20px;background:var(--bis-stroke)}
 /* BULK card (Mika 2026-11-29): buttons in the bar never wrap or squeeze; when the bar is too narrow the row wraps and the main action stays on the right */
 .bis-bulkbar .bis-btn{flex-shrink:0;white-space:nowrap}.bis-bulkbar .bis-btn.primary{margin-left:auto}
@@ -153,7 +156,7 @@
 .bis-created{color:var(--bis-text-success);font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:4px}
 /* STAND-IN extension (flag B3, Nov 24): a created row keeps its "Created" badge and always shows an Edit pencil to the right of it (no hover reveal, no hover "Create"; rows are created from the bulk bar). Row height is fixed so hover never changes it. */
 .bis-trow .bis-edit{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;background:none;border-radius:4px;cursor:pointer;font-size:14px;color:var(--bis-icon-default-light)}.bis-trow .bis-edit:hover,.bis-trow .bis-edit:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
-.bis-trow{height:36px;box-sizing:border-box}
+.bis-trow{height:40px;box-sizing:border-box} /* follows BisListItem, 40px (DS hand-off 2026-11-30) */
 /* G8 BisEmptyState and BisSummaryCard */
 .bis-empty{background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:8px;padding:28px 16px;display:grid;justify-items:center;gap:4px;text-align:center}
 .bis-empty.embedded{border:0;padding:56px 16px}  /* STAND-IN (flag B6): borderless variant for use inside a card */
@@ -210,7 +213,7 @@
 /* BisSegmentedButtons variant=tonal shape=pill (values read from the live Storybook, Pre_Release) */
 .bis-seg.filter{margin:2px 0 8px}
 .bis-seg{display:inline-flex;border:1px solid var(--bis-stroke);border-radius:999px;background:var(--bis-surface)}
-.bis-seg button{border:1px solid transparent;background:transparent;padding:2px 6px;min-height:24px;font:inherit;font-size:14px;font-weight:400;color:var(--bis-text);cursor:pointer}
+.bis-seg button{border:1px solid transparent;background:transparent;padding:4px 8px;min-height:24px;font:inherit;font-size:14px;font-weight:400;color:var(--bis-text);cursor:pointer}
 .bis-seg button:first-child{border-radius:999px 0 0 999px}.bis-seg button:last-child{border-radius:0 999px 999px 0}
 .bis-seg button+button{border-left-color:var(--bis-stroke)}
 /* BisSelect multi combobox, from Storybook (field 34px min, 1px #AFAFB5, blue when open; chips = BisChip dismissible primary 24px pill; menu rows 40px, selected = leading check + blue text; highlighted = #F2F2F2 + inset blue ring) */
@@ -235,8 +238,9 @@
 .bis-seg button{display:inline-flex;align-items:center;gap:4px}
 .bis-seg button:hover:not([disabled]):not([aria-checked=true]){background:var(--bis-surface-secondary-lightest)}
 .bis-seg button[disabled]{background:var(--bis-surface-secondary-lightest);color:var(--bis-text-secondary-light);cursor:not-allowed}
-.bis-seg .bs{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:1px solid currentColor;border-radius:999px;font-size:12px;line-height:16px;font-weight:400;box-sizing:border-box}
-.bis-seg .bs.err{color:var(--bis-text-error)}
+/* segment badge = round BisCounterBadge, count only: outline (default) or red; shows 0 (Mika, 2026-12-01) */
+.bis-seg .bs{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:2px 4px;border:1px solid var(--bis-stroke);border-radius:12px;background:transparent;color:var(--bis-text-2);font-size:12px;line-height:16px;font-weight:600;box-sizing:border-box}
+.bis-seg .bs.err{background:var(--bis-text-error);border-color:var(--bis-text-error);color:#fff}
 .bis-bulkbar.none{background:var(--bis-surface-secondary-lightest);border-color:var(--bis-stroke-light);color:var(--bis-text-2)}.bis-bulkbar.none .sel{color:var(--bis-text-2)}
 .bis-seg button[aria-checked=true]{background:var(--bis-primary-lighter);color:var(--bis-text-primary);font-weight:600;border-color:transparent}
 /* BisTab default (Storybook navigation-bistab--default): tablist with a 1px #DFDFE2 bottom line; tabs 38px, padding 6px 12px, 16px/600/24px; selected #19191A with a 4px #0078B3 bar (radius 2px 2px 0 0) over the line, others #636368 */
@@ -277,7 +281,7 @@
 .bis-seg button[data-tip]:hover::after,.bis-seg button[data-tip]:hover::before,.lchip[data-tip]:hover::after,.lchip[data-tip]:hover::before,.tdel[data-tip]:hover::after,.tbtn[data-tip]:hover::after,.tdel[data-tip]:hover::before,.tbtn[data-tip]:hover::before,.tdel[data-tip]:focus-visible::after,.tbtn[data-tip]:focus-visible::after,.tdel[data-tip]:focus-visible::before,.tbtn[data-tip]:focus-visible::before{opacity:1;visibility:visible}
 
 /* bulk bar with a field: one row; the field takes the free width, chips scroll inside it instead of growing the bar */
-.bis-bulkbar .bis-sg.field{flex:1 1 240px;width:auto;min-width:200px}
+.bis-bulkbar .bis-sg.field{flex:0 1 200px;width:auto;min-width:100px;max-width:200px}
 .bis-bulkbar .bis-sg.field~.grow{display:none}
 .bis-bulkbar .bis-sg.field .selbox{max-height:72px;overflow:auto}
 
@@ -455,7 +459,7 @@ main{padding-bottom:120px}
 .root .sp{flex:1}
 .bis-check[aria-disabled=true]{background:var(--bis-surface-disabled);border-color:var(--bis-stroke-light);cursor:default}
 .crew-list{display:grid;gap:8px}
-.bis-select .dd .opt .ck{margin-left:auto;color:var(--bis-primary-400)}
+.bis-select .dd .opt .ck{order:-1;margin-left:0;align-self:center;font-size:12px;color:var(--bis-text-primary)}.bis-select .dd .opt[aria-selected=true]{color:var(--bis-text-primary)} /* BisSelect: leading check on picked rows, no checkbox (DS hand-off) */
 .clist{list-style:none;margin:0;padding:0}.clist li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bis-stroke-light)}.clist li:last-child{border-bottom:0}.clist .n{flex:1;min-width:0}
 .clist .ed{transition:background-color .16s ease,color .16s ease;border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer}.clist .ed:hover{background:var(--bis-primary-lighter)}
 .bis-select .dd .none{padding:10px;color:var(--bis-text-2);font-size:14px}
@@ -521,7 +525,7 @@ main{padding-bottom:120px}
 .irow,.crow-h,.bis-trow{cursor:pointer}
 .irow{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--bis-stroke-light);transition:background-color .16s ease}.irow:last-child{border-bottom:0}
 .irow:hover,.irow.sel{background:var(--bis-primary-lighter)}.irow.locked{cursor:default}.irow.locked:not(.sel):hover{background:none}.irow .tx{flex:1;min-width:0}.irow .tx small{display:block;font-size:12px;color:var(--bis-text-2)}
-.bis-bulkbar.inmodal{margin-top:8px;box-shadow:none;gap:8px;flex-wrap:wrap}.bis-bulkbar.inmodal .bis-sg.pillsel .sgb{min-width:0}.bis-bulkbar.inmodal .sel{white-space:nowrap}
+.bis-bulkbar.inmodal{margin-top:8px;box-shadow:none;gap:8px}.bis-bulkbar.inmodal .bis-sg.pillsel .sgb{min-width:0}.bis-bulkbar.inmodal .sel{white-space:nowrap}
 .lvl-loc{display:flex;gap:16px;align-items:flex-start}.lvl-loc>div:first-child{flex:1;min-width:0}
 .req{color:var(--bis-text-error)}
 
@@ -798,10 +802,11 @@ function makeCrews(ids){ ids.forEach(id=>{ const l=LOCS.find(x=>x.id===id); if(!
 /* BisBulkBar: N selected, Select all, Clear, divider, action */
 function bulk(){
   if(multiOn()){ const p=P(), n=p.csel.size, every=p.sites.every(x=>p.csel.has(x.id));
-   $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected ${K().lmany}"><span class="sel">${n} selected</span>${sg('btarget',{multi:true,opts:()=>S.crews.map(x=>({v:x.id,l:x.name})),vals:()=>P().targets,set:a=>{ P().targets=a; },ph:'Search crews',up:true,field:true,what:'crews',label:'Crews to add to the selected '+K().lmany,none:'No crews found',after:()=>bulk()})}<span class="grow"></span>${every?'':'<button class="bis-btn link" type="button" data-act="msall">Select all</button>'}<button class="bis-btn link" type="button" data-act="mdesel">Deselect all</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="satt" type="button" data-act="msadd"${p.targets.length?'':' disabled'}>Add crews</button></div></div>`
-    :`<div class="bis-bulk-fixed"><div class="bis-bulkbar none" role="region" aria-label="Selected ${K().lmany}"><span class="sel">Nothing selected</span><span class="grow"></span><button class="bis-btn link" type="button" data-act="msall">Select all</button></div></div>`; return; }
+   $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected ${K().lmany}"><span class="sel">${n} selected</span>${sg('btarget',{multi:true,opts:()=>S.crews.map(x=>({v:x.id,l:x.name})),vals:()=>P().targets,set:a=>{ P().targets=a; },ph:'Search crews',up:true,field:true,what:'crews',label:'Crews to add to the selected '+K().lmany,none:'No crews found',after:()=>bulk()})}<span class="grow"></span>${every?'':'<button class="bis-btn link" type="button" data-act="msall">Select all</button>'}<button class="bis-btn secondary" type="button" data-act="mdesel">Clear</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="satt" type="button" data-act="msadd"${p.targets.length?'':' disabled'}>Add crews</button></div></div>`
+    :''; return; } /* floating (DS hand-off 2026-11-30): never shown with nothing selected */
   const n=S.route==='crew'?S.sel.size:0;
- $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected locations"><span class="sel">${n} selected</span><span class="grow"></span><button class="bis-btn link" type="button" data-act="bulkall">Select all</button><button class="bis-btn secondary" type="button" data-act="bulkclear">Clear</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" type="button" data-act="bulkmake">Create</button></div></div>`:'';
+ const allOn=LOCS.filter(r=>!crewOfLoc(r.id)).every(r=>S.sel.has(r.id));
+ $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected locations"><span class="sel">${n} selected</span><span class="grow"></span>${allOn?'':'<button class="bis-btn link" type="button" data-act="bulkall">Select all</button>'}<button class="bis-btn secondary" type="button" data-act="bulkclear">Clear</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" type="button" data-act="bulkmake">Create</button></div></div>`:'';
 }
 function bulkMake(){ const n=S.sel.size; if(!n) return; makeCrews([...S.sel]); render(); focusFirst(`input[data-act=sel][data-id="${S.tf}"]`,'#tree input'); autosave(); toast(n+(n===1?' crew created':' crews created')); }
 
@@ -1054,11 +1059,11 @@ function impModal(){
  const pill=(k,l,c)=>`<button type="button" role="radio" id="imf-${k}" aria-checked="${m.f===k}" tabindex="${m.f===k?0:-1}" data-act="ifilter" data-f="${k}"${k!=='all'&&!c?` disabled data-tip="Nothing is set as ${l} yet. Select a ${loc?'location':'asset'} in the list, then choose ${l} as its type."`:''}>${l}<span class="bs">${c}</span></button>`;
  const pills=pill('all','All',tot)+W.map((w,i)=>pill(i,w,Object.values(m.lvl).filter(v=>v===i).length)).join('');
  const cat=loc?'':sg('icat',{opts:()=>[{v:'',l:'All categories'},...CATS.map(c=>({v:c,l:c}))],val:()=>m.cat,set:v=>{m.cat=v;},label:'Category',compact:true,after:()=>impRe()});
- /* the selection bar stays in place (Mika, Nov 24): grey and "Nothing selected" until something is ticked; Select all is always there */
+ /* inline BisBulkBar with showWhenEmpty (Mika, Nov 24; DS hand-off 2026-11-30): grey "Nothing selected", type select and Accept disabled, Select all; no Clear until something is ticked. Clear only unticks rows (types are changed on their own rows) */
  const none=!m.sel.size;
- const vis=impVisible().filter(impPickable), allSel=vis.length>0&&vis.every(x=>m.sel.has(x.id)), anyLv=!J&&Object.keys(m.lvl).length>0;
- const bar=none?`<div class="bis-bulkbar inmodal none" role="region" aria-label="Selected ${word}"><span class="sel">Nothing selected</span><span class="grow"></span>${vis.length?'<button class="bis-btn link" type="button" data-act="iall">Select all</button>':''}${anyLv?'<button class="bis-btn secondary" type="button" data-act="iclrlv" aria-label="Clear all types">Clear</button>':''}</div>`
-  :`<div class="bis-bulkbar inmodal" role="region" aria-label="Selected ${word}"><span class="sel">${m.sel.size} selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.lv,set:v=>{m.lv=Number(v); m.lvErr=false;},ph:'Select type',compact:true,pill:true,next:m.lv===null&&!m.lvErr,invalid:!!m.lvErr&&m.lv===null,label:'Type for the selected '+word,after:()=>impRe()})}<span class="grow"></span>${allSel?'':'<button class="bis-btn link" type="button" data-act="iall">Select all</button>'}<button class="bis-btn link" type="button" data-act="idesel">Deselect all</button>${J?'':'<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="iacc" type="button" data-act="iaccept">Accept</button>'}</div>`;
+ const vis=impVisible().filter(impPickable), allSel=vis.length>0&&vis.every(x=>m.sel.has(x.id));
+ const bar=none?`<div class="bis-bulkbar inmodal none" role="region" aria-label="Selected ${word}"><span class="sel">Nothing selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>null,set:()=>{},ph:'Select type',compact:true,pill:true,disabled:true,label:'Type for the selected '+word})}<span class="grow"></span>${vis.length?'<button class="bis-btn link" type="button" data-act="iall">Select all</button>':''}${J?'':'<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" type="button" disabled>Accept</button>'}</div>`
+  :`<div class="bis-bulkbar inmodal" role="region" aria-label="Selected ${word}"><span class="sel">${m.sel.size} selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.lv,set:v=>{m.lv=Number(v); m.lvErr=false;},ph:'Select type',compact:true,pill:true,next:m.lv===null&&!m.lvErr,invalid:!!m.lvErr&&m.lv===null,label:'Type for the selected '+word,after:()=>impRe()})}<span class="grow"></span>${allSel?'':'<button class="bis-btn link" type="button" data-act="iall">Select all</button>'}<button class="bis-btn secondary" type="button" data-act="idesel">Clear</button>${J?'':'<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="iacc" type="button" data-act="iaccept">Accept</button>'}</div>`;
  box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal narrow" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid ${loc?'fa-sitemap':'fa-bis-asset'} lead" aria-hidden="true"></i><span id="mTitle">${loc?'Import from location':'Import from assets'}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
  <div class="bis-modal-b"><div class="bis-label">${loc?'Location':'Assets'} <span class="bis-counter">${tot}</span></div><p class="bis-help">Select which ${word} you want imported as ${aW(W)}.${loc?' People in deactivated accounts are not brought in.':''}</p>
  ${J?'':`<div class="imp-bar"><div class="bis-seg rect imp" role="radiogroup" aria-label="Show by type">${pills}</div><span class="grow"></span>${m.f==='all'?`<button class="bis-btn link" type="button" data-act="ihide" aria-pressed="${m.hide}"><i class="fa-regular ${m.hide?'fa-eye-slash':'fa-eye'}" aria-hidden="true"></i> ${m.hide?'Show':'Hide'} selected</button>`:''}</div>`}
@@ -1251,7 +1256,7 @@ document.addEventListener('click',e=>{
  if(a==='pkcancel') return closePk(t.dataset.k,true);
  if(a==='pick'){ const k=t.dataset.k; pick(k,id); const i=document.querySelector(`[data-pkin="${k}"]`); if(i) i.focus(); return; }
  if(a==='unpick'){ const k=t.dataset.k; unpick(k,id); const i=document.querySelector(`[data-pkin="${k}"]`); if(i) i.focus(); return; }
- if(a==='bulkall'){ LOCS.filter(r=>!crewOfLoc(r.id)).forEach(r=>S.sel.add(r.id)); render(); announce(S.sel.size+' selected'); return focusFirst('[data-act=bulkall]'); }
+ if(a==='bulkall'){ LOCS.filter(r=>!crewOfLoc(r.id)).forEach(r=>S.sel.add(r.id)); render(); announce(S.sel.size+' selected'); return focusFirst('[data-act=bulkall]','[data-act=bulkclear]'); }
  if(a==='bulkclear'){ S.sel.clear(); render(); announce('Selection cleared'); return focusFirst(`input[data-act=sel][data-id="${S.tf}"]`); }
  if(a==='bulkmake') return bulkMake();
  /* Site step */
@@ -1297,7 +1302,6 @@ document.addEventListener('click',e=>{
  if(a==='msadd'){ const p=P(), sel=p.sites.filter(x=>p.csel.has(x.id)), cr=p.targets.filter(id=>S.crews.some(x=>x.id===id)); if(!sel.length||!cr.length) return; sel.forEach(s=>cr.forEach(cid=>{ if(!s.crews.includes(cid)) s.crews.push(cid); })); p.csel.clear(); p.targets=[]; render(); autosave(); toast((cr.length===1?'1 crew':cr.length+' crews')+' added to '+(sel.length===1?sel[0].name:sel.length+' '+K().many)); return focusFirst('[data-act=msall]','[data-act=multi]'); }
  if(a==='iall'){ impVisible().filter(impPickable).forEach(x=>S.m.sel.add(x.id)); announce(S.m.sel.size+' selected'); return impRe('[data-act=iall]'); }
  if(a==='idesel'){ S.m.sel.clear(); S.m.lvErr=false; announce('Selection cleared'); return impRe('[data-act=iall]'); }
- if(a==='iclrlv'){ S.m.lvl={}; S.m.f='all'; announce('Types cleared'); return impRe('[data-act=iall]'); }
  if(a==='iaccept'){ const m=S.m; if(m.lv===null){ m.lvErr=true; announce('Choose a type first'); impRe(); const b=document.getElementById('sgb-ilv'); if(b) b.focus(); return; } const n=m.sel.size; m.sel.forEach(x=>{ m.lvl[x]=m.lv; }); m.sel.clear(); m.lv=null; announce(n+(n===1?' item':' items')+' given a type'); return impRe('#imq'); }
  if(a==='iunset'){ delete S.m.lvl[id]; return impRe(); }
 });
