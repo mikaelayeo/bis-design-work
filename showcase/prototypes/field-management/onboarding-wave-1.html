@@ -417,8 +417,12 @@ main{padding-bottom:120px}
 .home-t td{padding:11px 8px;border-bottom:1px solid #eee;font-size:12px;text-align:center}.home-t td a{color:#1a73c8}
 .home-t .st{display:inline-block;color:#fff;font-size:12px;border-radius:3px;padding:3px 12px}
 .home-t .go{background:#4cb944}.home-t .re{background:#1aa1d6}
-.home-banner{margin:12px 14px}
-.home-banner .bis-banner{padding:12px 14px;font-size:14px;line-height:20px}
+.home-banner{margin:0}
+/* Home banner follows Figma 644:17506 (Banner, info, Default): full width, bottom border only, 16px padding, 16px text.
+   DS rule (Mika, Dec 3): a banner has ONE leading item, an icon or a badge, never both. */
+.home-banner .bis-banner{padding:16px;gap:12px;font-size:16px;line-height:20px;border-radius:0;border-width:0 0 1px;border-color:var(--bis-stroke)}
+.home-banner .b-title{font-weight:700}
+.home-banner .b-lead{flex:none;border-radius:12px;padding:2px 6px}
 /* Welcome */
 .welcome{padding-top:140px}
 .wcard{grid-column:4/span 6;background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:8px;padding:28px 32px}
@@ -745,7 +749,7 @@ function home(){
  /* Mika, Nov 29 (Anita found it confusing): the admin's own banner has no close X, only "Remind me next time"; the other admins' banner keeps its X */
  const started=isStarted(), other=S.viewer==='other';
  const otherBanner=`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management setup"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body"><span class="b-title">Alex Brooks is setting up Field Management</span> You can keep using your portal as usual. This message goes away when setup is done.</div><button class="b-x" type="button" aria-label="Dismiss" data-act="dismissother"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>`;
- const banner=other?(S.done||S.otherOff?'':otherBanner):S.bannerOff||S.done?'':`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">${started?'<span class="b-title">Field Management setup</span> You’ve started setting up. Pick up where you stopped: your work is saved.':'<span class="bis-badge blue">NEW</span> <span class="b-title">Field Management</span> See which crews are where, what\'s been done today, using the locations and people you already have.'}</div><button class="bis-btn primary" type="button" data-act="goto" data-r="${started?S.resume:'welcome'}">${started?'Continue setup':'Set it up'}</button><button class="bis-btn secondary" type="button" data-act="remind">Remind me next time</button></div></div>`;
+ const banner=other?(S.done||S.otherOff?'':otherBanner):S.bannerOff||S.done?'':`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management">${started?'<span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>':'<span class="bis-badge blue b-lead">NEW</span>'}<div class="b-body">${started?'<span class="b-title">Field Management setup</span> You’ve started setting up. Pick up where you stopped: your work is saved.':'<span class="b-title">Field Management</span>&nbsp; See which crews are where, what\'s been done today, using the locations and people you already have.'}</div><button class="bis-btn secondary" type="button" data-act="remind">Remind me next time</button><button class="bis-btn primary" type="button" data-act="goto" data-r="${started?S.resume:'welcome'}">${started?'Continue setup':'Set it up'}</button></div></div>`;
  return `<div class="home-tools"><button class="bis-btn secondary-primary sm" type="button">⊕ Add Course</button><button class="bis-btn secondary-primary sm" type="button">Request Training</button><div class="home-seg"><span>All</span><span>Training</span><span>Forms</span><span>Tasks</span><span>Folders</span></div></div>${banner}
  <div class="home-bar"><span>Assigned</span><span class="o">Show Asset Forms</span></div>
  <table class="home-t"><tr><th>Training</th><th>Added</th><th>Due Date</th><th>Started</th><th>Pass Mark</th><th>Estimated Time</th><th>Segment</th><th>Materials</th><th></th></tr>${rows.map(r=>`<tr><td><a>${r[0]}</a>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]}</td><td style="text-align:right"><span class="st ${r[9]==='Start'?'go':'re'}">${r[9]}</span></td></tr>`).join('')}</table>`;
