@@ -740,6 +740,89 @@ body.att-panel-on .snk.bsn{top:auto;bottom:24px;left:50%;right:auto;transform:tr
 /* round 6: a finished crew folds itself; the badge gets a check (Mika, Dec 15) */
 .att-bdi{margin-right:4px;font-size:11px}
 
+/* ===== Responsive (Mika, Dec 15): BisGrid (TKT-22566) — 12 columns, gutter 24, margin 16, frames 1440 / 768 / 375.
+   Breakpoints used here: tablet < 1024, phone < 600.
+   Tables switch to the BisTable "stacked" layout (Figma UI Library 6533:2959: Table Row layout=stacked, Table Row Cell
+   layout=stacked) when the table itself is narrower than 560px, so a table in a narrow panel stacks too. ===== */
+
+/* ---- BisTable stacked (by the table's own width) ---- */
+.tbl,.scard:has(>.trow){container-type:inline-size;overflow-x:auto}
+/* tablet-size tables (560–1079px wide): keep the table layout at its desktop width and scroll sideways */
+@media (max-width:1023px){@container (min-width:560px) and (max-width:1079px){
+  .trow.th,.trow.tr{min-width:var(--rmin,0)}
+}}
+@media (max-width:1023px){@container (max-width:559px){
+  .trow.th{display:none}
+  .trow.tr{display:block;min-height:0;padding:4px 0}
+  .trow.tr>div{min-height:50px;padding:8px 12px;justify-content:flex-end;flex-wrap:wrap;text-align:right;overflow:visible}
+  /* Column Label: 12px, text-2, on the left; the value sits on the right (Table Row Cell · layout=stacked) */
+  .trow.tr>div::before{content:attr(data-l);margin-right:auto;padding-right:12px;font:400 12px/16px var(--font);color:var(--text-2);text-align:left;flex:none;max-width:45%}
+  .trow.tr>div[data-l=""]::before{display:none}
+  /* two-line cells (name + username, state + count): label left, both lines right */
+  .trow.tr>div.c2{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:12px;justify-items:end;align-items:center}
+  .trow.tr>div.c2::before{grid-row:1 / span 3;justify-self:start;margin:0;padding:0}
+  .trow.tr>div>.tx{max-width:100%}
+  /* actions are always shown on touch (no hover to reveal them) */
+  .racts.reveal .ib,.trow.tr .racts .ib{opacity:1!important}
+}}
+
+/* ---- Settings rows (Mika, Dec 15): when the section is narrow, the label and description sit on top
+   and the control (day picker, dropdown, toggle) goes underneath at full width ---- */
+.scard:has(>.srow),.scard:has(>*>.srow){container-type:inline-size}
+@container (max-width:639px){
+  .srow{grid-template-columns:minmax(0,1fr);gap:10px}
+  .srow .ct .bs,.srow .ct .fi{width:100%}
+  .srow .ct>.bs,.srow .ct>.fi{align-self:stretch}
+  .srow .ct>*{max-width:100%}
+  /* Types of place list: rows fit the width; the name shrinks instead of the row spilling out */
+  .cx-tl{align-self:stretch}
+  .cx-tl .trow{width:auto}
+  .cx-tl .trow .fi,.cx-tl .trow.ro .cx-tn{flex:1 1 auto;min-width:0}
+  .cx-tl .trow.ro .cx-tn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
+/* ---- tablet: < 1024 ---- */
+@media (max-width:1023px){
+  .body{position:relative}
+  /* the nav starts as the icon rail; opened, it lays over the page instead of squeezing it */
+  .nav:not(.col){position:absolute;top:0;left:0;bottom:0;z-index:60;box-shadow:var(--shadow-l1)}
+  .ovgrid{grid-template-columns:minmax(0,1fr)}
+  .oc3{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .crw-2c{grid-template-columns:minmax(0,1fr)!important}
+  .tn{overflow-x:auto;scrollbar-width:none}.tn::-webkit-scrollbar{display:none}
+  .tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none}.tabs::-webkit-scrollbar{display:none}.tab{flex:none}
+}
+
+/* ---- phone: < 600 (margin 16) ---- */
+@media (max-width:599px){
+  .area .content{padding:0 16px}
+  .bph .he{padding:0 16px;flex-wrap:wrap;gap:8px}
+  .ph .r1{padding:8px 16px}.ph .su,.ph .lo{display:none}
+  /* the nav becomes a bar above the page; opened, it covers the page */
+  .body{flex-direction:column}
+  .nav.col{width:auto;flex-direction:row;align-items:center;padding:8px 16px;border-right:0;border-bottom:1px solid var(--stroke-lt);flex:none;overflow:visible}
+  .nav.col>*:not(.chev){display:none}
+  .nav.col .chev{flex-direction:row-reverse;justify-content:flex-end;gap:8px;width:100%}
+  .nav.col .chev h2{display:block;padding-top:0}
+  .nav:not(.col){right:0;width:auto}
+  /* record header: title on its own line, buttons wrap under it */
+  .rec .he{flex-wrap:wrap}
+  .rec .he .bd-body{flex:1 1 calc(100% - 56px);min-width:0}
+  .rec .he .acts{flex:1 1 100%;justify-content:flex-end}
+  .rec h1{overflow-wrap:anywhere}
+  /* date bar, cards and search each take the full width (xs 12) */
+  .sh .lead{flex-wrap:wrap}
+  .sh .ocs{flex:1 1 100%;flex-wrap:wrap}
+  .oc3{grid-template-columns:minmax(0,1fr)}
+  .tbar{flex-wrap:wrap}
+  /* the date bar stops sticking, so the page has room to scroll */
+  .sticky{position:static;box-shadow:none}
+  /* dialogs and side panels: full width less the 16px margin */
+  .mdl{width:100%!important}
+  .mdl .mf{flex-wrap:wrap}
+  .dwr{width:100vw}
+}
+
 </style>
 </head>
 <body>
@@ -1359,7 +1442,7 @@ function crewBody(e,st){
   const AC=['minmax(0,1fr)','80px','130px','88px'];
   const arows=att.map(x=>{const t=x.type||'Job',en=ent(t,x.id),s=statusOf(en,iso);return tr(AC,[link(x.name,'detail/'+t+'/'+x.id),`<span style="display:inline-flex;align-items:center;gap:6px">${dotT(t)}${t}</span>`,statusCell(s),iconBtn('ellipsis','Row actions',{act:'ctx',attrs:`data-ctx="attach|${x.id}"`})])}).join('');
   const attSec=`<section class="scard" data-comp="Section"><div class="sh2"><span class="ld"><h3>Attached to</h3>${chip(att.length)}</span>${btn('Attach',{k:'sec',sm:1,ic:'circle-plus',act:'attach-crew',dis:past,tip:pt})}</div><div class="trow th" style="--cols:${AC.join(' ')}">${['Name','Type','Status','Actions'].map((h,i)=>`<div class="${i===3?'act':''}">${h}</div>`).join('')}</div>${arows||(q&&att0.length?emptyState({ic:'magnifying-glass',title:'No results found',sub:`Nothing here matches “${esc(S.q)}”.`,size:'base'}):emptyState({ic:'location-dot',title:'Not attached yet',sub:'Attach this crew to a site, yard or job.',size:'base'}))}</section>`;
-  return banner+`<div style="display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;align-items:start">${peopleSec}${attSec}</div>`;
+  return banner+`<div class="crw-2c" style="display:grid;grid-template-columns:minmax(0,1fr) 440px;gap:16px;align-items:start">${peopleSec}${attSec}</div>`;
 }
 function detailPage(){
   const [,t,id]=S.route.split('/');const e=ent(t,id);
@@ -2912,8 +2995,32 @@ VIEWS.push(
   ['Overview · Waiting on','Row menu open',()=>{seedAtt();return {after:()=>openCtx('wo',waitingOn(TODAY)[0].id)}},'Mark away from where you notice someone missing (custom: List Item has no trailing ⋯).'],
 );
 
+/* ===== Responsive (Mika, Dec 15) — see responsive.css.
+   1. Stacked tables need each cell's column label: copy it from the header row into data-l (BisTable stacked).
+      The checkbox column reads "Selection" and the actions column "Actions", as in Figma 6550:10067.
+   2. Below 1024px the nav starts as the icon rail (below 600 it is a bar above the page); picking a page closes it again. */
+function rspLabel(root){
+  (root||document).querySelectorAll('.trow.th').forEach(th=>{
+    const t=th.parentElement;
+    /* the width this table needs before text gets cut: its fixed columns plus 240px for each stretchy one */
+    const cols=(th.style.getPropertyValue('--cols')||'').trim().split(/\s+(?![^(]*\))/);
+    const mw=cols.reduce((s,c)=>s+(/fr/.test(c)?240:(parseFloat(c.replace(/^minmax\([^,]*,\s*/,''))||0)),0);
+    if(mw&&t.style.getPropertyValue('--rmin')!==mw+'px')t.style.setProperty('--rmin',mw+'px');
+    const ls=[...th.children].map(h=>h.querySelector('input[type=checkbox]')?'Selection':(h.textContent.trim()||(h.classList.contains('act')?'Actions':'')));
+    t.querySelectorAll('.trow.tr').forEach(r=>[...r.children].forEach((c,i)=>{const l=ls[i]??'';if(c.dataset.l!==l)c.dataset.l=l}));
+  });
+}
+let RSP_Q=0;
+new MutationObserver(()=>{if(RSP_Q)return;RSP_Q=requestAnimationFrame(()=>{RSP_Q=0;rspLabel()})}).observe(document.body,{childList:true,subtree:true});
+const RSP_NARROW=()=>innerWidth<1024;
+let RSP_WAS=null;
+function rspNav(){const n=RSP_NARROW();if(n!==RSP_WAS){RSP_WAS=n;if(S.navCol!==n){S.navCol=n;render()}}}
+addEventListener('resize',rspNav);
+document.addEventListener('click',e=>{const b=e.target.closest('.nav [data-act=nav]');if(b&&RSP_NARROW())setTimeout(()=>{if(!S.navCol){S.navCol=true;render()}},0)});
+
 buildBar();{const h=location.hash,hm=h.match(/s=(\d+)/);if(h.startsWith('#/')){applyView(0);fromUrl(h)}else applyView(hm?+hm[1]:0)}
 
+rspNav();
 </script>
 </body>
 </html>
