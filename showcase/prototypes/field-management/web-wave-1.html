@@ -2097,7 +2097,9 @@ function drawer(){
   dw.querySelector('input').id='dq';paint();dw.classList.add('on');ov.classList.add('on');dw.querySelector('input').oninput=e=>{q=e.target.value.toLowerCase();paint()};dw.querySelector('input').focus();
 }
 function closeDrawer(){$('#dwr').classList.remove('on');$('#dwr-ov').classList.remove('on')}
-$('#dwr-ov').onclick=closeDrawer;$('#dwr').addEventListener('click',e=>{if(e.target.closest('[data-dw=close]'))closeDrawer();const n=e.target.closest('[data-act=nav]');if(n){closeDrawer();go(n.dataset.to)}});
+$('#dwr-ov').onclick=closeDrawer;$('#dwr').addEventListener('click',e=>{if(e.target.closest('[data-dw=close]'))closeDrawer();const n=e.target.closest('[data-act=nav]');if(n){closeDrawer();go(n.dataset.to);goHl(n.dataset.hl)}});
+/* highlight a row on the page just opened (Waiting on rows and drawer, Mika Dec 15): fades out over 4 s */
+function goHl(hl){if(!hl)return;S.hl=hl;render();setTimeout(()=>{const r=$('#area .trow.hl');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})},30);setTimeout(()=>{if(S.hl===hl)S.hl=null},4200)}
 
 /* tooltips */
 const tipEl=$('#tip');
@@ -2121,7 +2123,7 @@ $('#app').addEventListener('click',e=>{
   if(S.cal&&act!=='pick'&&act!=='cal-m'&&act!=='cal'){S.cal=false}
   const d=t.dataset;
   switch(act){
-    case 'nav':go(d.to);if(d.hl){S.hl=d.hl;render();setTimeout(()=>{const r=$('#area .trow.hl');if(r)r.scrollIntoView({block:'center',behavior:'smooth'})},30);const hl=d.hl;setTimeout(()=>{if(S.hl===hl)S.hl=null},4200)}break;
+    case 'nav':go(d.to);goHl(d.hl);break;
     case 'navcol':S.navCol=!S.navCol;render();break;
     case 'day':{const n=addDays(S.day,+d.d);if(n>TODAY)return;S.day=n;S.view=-1;S.shown=9;render();break}
     case 'cal':S.cal=!S.cal;CALM=null;render();break;
