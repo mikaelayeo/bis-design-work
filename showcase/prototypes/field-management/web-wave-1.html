@@ -1079,8 +1079,9 @@ const NAV_IC={open:'<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden=
   col:'<svg width="16" height="12" viewBox="0 0 16 12" aria-hidden="true"><path fill="currentColor" d="M7 1V11H2C1.44687 11 1 10.5531 1 10V2C1 1.44687 1.44687 1 2 1H7ZM7.5 0H2C.896875 0 0 .896875 0 2V10C0 11.1031.896875 12 2 12H14C15.1031 12 16 11.1031 16 10V2C16 .896875 15.1031 0 14 0H7.5ZM8 1H14C14.5531 1 15 1.44687 15 2V10C15 10.5531 14.5531 11 14 11H8V1ZM2.5 3C2.5 3.275 2.725 3.5 3 3.5H5C5.275 3.5 5.5 3.275 5.5 3C5.5 2.725 5.275 2.5 5 2.5H3C2.725 2.5 2.5 2.725 2.5 3ZM2.5 5C2.5 5.275 2.725 5.5 3 5.5H5C5.275 5.5 5.5 5.275 5.5 5C5.5 4.725 5.275 4.5 5 4.5H3C2.725 4.5 2.5 4.725 2.5 5ZM2.5 7C2.5 7.275 2.725 7.5 3 7.5H5C5.275 7.5 5.5 7.275 5.5 7C5.5 6.725 5.275 6.5 5 6.5H3C2.725 6.5 2.5 6.725 2.5 7Z"/></svg>'};
 /* per-user saved sort: the browser's storage stands in for the user's settings (falls back to memory where storage is blocked) */
 let PSORT_MEM=null;
-const PSORT=()=>{try{const v=localStorage.getItem('fm.sort.crewPeople');if(v)return JSON.parse(v)}catch(x){}return PSORT_MEM||{k:null,dir:1}};
-const PSORT_SET=n=>{PSORT_MEM=n;try{localStorage.setItem('fm.sort.crewPeople',JSON.stringify(n))}catch(x){}};
+/* sort saved per user is Phase 2 (D-141, Dec 15): the sort lives only while you stay on the page */
+const PSORT=()=>PSORT_MEM||{k:null,dir:1};
+const PSORT_SET=n=>{PSORT_MEM=n};
 
 /* ===== pages.js: shell, Overview, list pages, detail pages ===== */
 const NAV_TOP=['Home','Profile','Store','Rewards','Purchases','Users','Reporting','Field','Calendar','Assets','Folders','QR','Admin'];
@@ -1426,10 +1427,10 @@ function addNewModal(kind0='Site',pre={}){
   const inside=inDiv?placeIds(here.id).slice(1).map(PL).filter(p=>p&&!p.archived):[];
   const free=()=>JOBS.filter(j=>!j.archived&&j.state!=='closed'&&!j.at).sort((x,y)=>x.name.localeCompare(y.name));
   if(here)kind0='Job';
-  let mode=here&&free().length?'ex':'new';
+  let mode='new';   /* picking existing Jobs (mode 'ex') is Phase 2 (D-141, Dec 15): kept in code, not offered */
   const atOpts=here?(inDiv?selOpts(inside.map(p=>[p.id,p.name+' ('+p.type+')']),inside[0]&&inside[0].id):selOpts(pls.map(p=>[p.id,p.name]),here.id)):selOpts(pls.map(p=>[p.id,p.name]),pre.at||'','No place');
-  openModal({title:here?'Add jobs to '+esc(here.name):'Add new',custom:here?'Add jobs to a place: existing or new (Mika, Dec 15)':'Add new pop-up (S-1.1)',body:`
-  ${here?`<div class="fld" style="margin-top:0"><b>What are you adding?</b>${segHtml('an-m',[['ex','Existing jobs'],['new','A new job']],mode)}</div>`:`<div class="fld" style="margin-top:0"><b>What are you adding?</b>${segHtml('an-k',['Division','Site','Yard','Job'].map(k=>[k,k]),kind0)}</div>`}
+  openModal({title:here?'Add job to '+esc(here.name):'Add new',custom:here?'Add job from a place (new Job only; existing = Phase 2, D-141)':'Add new pop-up (S-1.1)',body:`
+  ${here?'':`<div class="fld" style="margin-top:0"><b>What are you adding?</b>${segHtml('an-k',['Division','Site','Yard','Job'].map(k=>[k,k]),kind0)}</div>`}
   <div data-mode="ex" class="fld"><div id="an-jobs"></div><div class="fhelp">Jobs with no place yet. They take the address and working days of the place you add them to. A Job already at another place stays there.</div></div>
   <div data-mode="new">${fld('Name','<input class="fi" id="an-n" autocomplete="off" placeholder="Name">','Up to 60 characters. Names are unique.','an-e')}</div>
   <div data-for="Site,Yard">${fld('Inside',`<select class="fi" id="an-p">${selOpts(divs.map(d=>[d.id,d.name]),pre.parent||divs[0].id)}</select>`,'A Site or Yard sits inside a Division.')}</div>
@@ -1442,7 +1443,7 @@ function addNewModal(kind0='Site',pre={}){
   foot:footBtns('an-go','Add')});
   const m=$('#mdl-ov');let kind=kind0;
   const paint=()=>{$$('[data-for]',m).forEach(x=>x.hidden=!x.dataset.for.split(',').includes(kind)||!!x.dataset.off);$$('[data-mode]',m).forEach(x=>{if(!here)x.hidden=x.dataset.mode==='ex';else if(x.dataset.mode!==mode)x.hidden=true;else if(!x.dataset.for)x.hidden=false;else x.hidden=!x.dataset.for.split(',').includes(kind)});$('#an-go').textContent=here&&mode==='ex'?'Add jobs':'Add';$('#an-n').placeholder=kind+' name';const at=$('#an-at').value;$('#an-jown').hidden=!!at;$('#an-jinh').hidden=!at;if(at)$('#an-jt').textContent='Uses the address and working days of '+PL(at).name+' ('+wdText(wdOf(PL(at)))+').'};
-  if(here)segWire($('#an-m'),k=>{mode=k;js&&js.err(false);paint()});else segWire($('#an-k'),k=>{kind=k;paint()});$('#an-at').onchange=paint;
+  if(here&&$('#an-m'))segWire($('#an-m'),k=>{mode=k;js&&js.err(false);paint()});else if(!here)segWire($('#an-k'),k=>{kind=k;paint()});$('#an-at').onchange=paint;
   const js=here?bisSelect('#an-jobs',{label:'Jobs',req:true,ph:'Search jobs',multi:true,noun:'jobs',page:10,items:()=>free().map(j=>({id:j.id,label:j.name,sub:'#'+j.num+' · No place yet'})),sel:[],
     empty:{ic:'briefcase',t:'No jobs without a place',s:'Every Job already has a place. Add a new one instead.'},onChange:()=>js&&js.err(false)}):null;
   paint();
@@ -2039,7 +2040,7 @@ function go(route,o={}){
   if(route.startsWith('tab:')){S.tab=route.slice(4);S.sort={k:null,dir:1};S.shown=9;S.view=-1;render();return}
   let q='';if(route.includes('|'))[route,q]=route.split('|');
   S.route=route;const r=route.split('/');if(r[0]==='list')S.type=r[1];
-  S.q=o.q??q;S.sort={k:null,dir:1};S.shown=9;S.tab='subs';S.editMode=false;S.sel=new Set();S.cal=false;S.emptyList=false;S.loading=false;S.view=-1;S.ovRB=5;S.ovWO=10;S.showArch=false;S.dirty=false;S.editReveal=false;S.hl=null;
+  S.q=o.q??q;S.sort={k:null,dir:1};PSORT_MEM=null;S.shown=9;S.tab='subs';S.editMode=false;S.sel=new Set();S.cal=false;S.emptyList=false;S.loading=false;S.view=-1;S.ovRB=5;S.ovWO=10;S.showArch=false;S.dirty=false;S.editReveal=false;S.hl=null;
   closePop();render();const a=$('#area');if(a)a.scrollTop=0;
 }
 
@@ -2251,8 +2252,8 @@ const VIEWS=[
  ['Add and manage','Add new · Division',()=>({route:'list/Division',type:'Division',after:()=>addNewModal('Division')})],
  ['Add and manage','Add crew',()=>({route:'list/Crew',type:'Crew',after:()=>crewModal()})],
  ['Add and manage','Site · People tab (crews folded in)',()=>({route:'detail/Site/'+behindOf('Site').id,tab:'people'})],
- ['Add and manage','Site · Jobs tab › Add job: existing jobs',()=>({route:'detail/Site/'+behindOf('Site').id,tab:'jobs',after:()=>addNewModal('Job',{here:behindOf('Site').id})})],
- ['Add and manage','Division · Jobs tab › Add job: a new job',()=>{const d=PLACES.find(p=>p.type==='Division'&&!p.archived);return {route:'detail/Division/'+d.id,tab:'jobs',after:()=>{addNewModal('Job',{here:d.id});$('#an-m [data-v="new"],#an-m [data-k="new"]')?.click()}}}],
+ ['Add and manage','Site · Jobs tab › Add job (new Job; picking an existing one is Phase 2)',()=>({route:'detail/Site/'+behindOf('Site').id,tab:'jobs',after:()=>addNewModal('Job',{here:behindOf('Site').id})})],
+ ['Add and manage','Division · Jobs tab › Add job (pick which Site or Yard)',()=>{const d=PLACES.find(p=>p.type==='Division'&&!p.archived);return {route:'detail/Division/'+d.id,tab:'jobs',after:()=>addNewModal('Job',{here:d.id})}}],
  ['Add and manage','Site · add a crew (brings its members)',()=>{const id=behindOf('Site').id;return {route:'detail/Site/'+id,tab:'people',after:()=>addToPlaceModal(ent('Site',id),'crew')}}],
  ['Add and manage','Site · add people one by one',()=>{const id=behindOf('Site').id;return {route:'detail/Site/'+id,tab:'people',after:()=>addToPlaceModal(ent('Site',id),'people')}}],
  ['Add and manage','Move a person to another crew',()=>{const id=behindOf('Site').id;const pid=aggOf(ent('Site',id),TODAY).people[0];return {route:'detail/Site/'+id,tab:'people',after:()=>moveModal(pid)}}],
@@ -2489,7 +2490,7 @@ function cxPaintSet(){
   const h=$('#cx-set');if(!h)return;if(!CXD)CXD=Object.assign(cxClone(CXS),{dirty:false});
   const D=CXD,own=cxOwnLists(),ro=document.body.classList.contains('cx-sup');
   const row=(lb,sub,ct)=>`<div class="srow"><div class="lb"><b>${lb}</b><span>${sub}</span></div><div class="ct">${ct}</div></div>`;
-  const ownLine=(l,k)=>`<div class="cx-st">${l.length?`<button type="button" class="cx-lk" data-cx="own" data-k="${k}">${cxOwnText(l)} set their own</button>`:'No Site or Job sets its own.'}</div>`;
+  const ownLine=()=>'';   /* "N Sites set their own" link and list are Phase 2 (D-142, Dec 15) */
   const head=(t,s)=>`<div class="sh2"><span class="ld cx-sh"><h3>${t}</h3><small>${s}</small></span></div>`;
   /* Mika, Dec 15: rows look like the onboarding's "Set up your types of place" (colour bar by level, elbow line, round arrow buttons, bin). Names stay editable here. */
   const TCOL=['#399300','#009ACB','#5378BB'];
@@ -2600,8 +2601,7 @@ VIEWS.push(
  [ST,'Changing the word for Jobs (confirm)',cxSet(null,()=>{CXD.jobWord='Project';CXD.dirty=true;cxPaintSet();$('#cx-set [data-cx=save]').click()})],
  [ST,'Save fails',cxSet(()=>{CX_FAIL=true},()=>{CXD.end='4:00 AM';CXD.dirty=true;cxPaintSet();$('#cx-set [data-cx=save]').click()})],
  [ST,'Supervisor view (read-only)',cxSet(()=>document.body.classList.add('cx-sup'))],
- [ST,'Sites and Jobs with their own days',cxSet(null,()=>cxOwnModal('wd'))],
- [ST,'Two types of place (add one back)',cxSet(()=>{CXS.types=CXS.types.filter(x=>x.n0!=='Yard')})],
+  [ST,'Two types of place (add one back)',cxSet(()=>{CXS.types=CXS.types.filter(x=>x.n0!=='Yard')})],
  [ST,'Adding a type',cxSet(()=>{CXS.types=CXS.types.filter(x=>x.n0!=='Yard')},()=>{CXD.types.push({id:'tn1',n:'Laydown',n0:null,d:1});CXD.dirty=true;cxPaintSet()})],
  [ST,'Errors (no working days, type with no name)',cxSet(()=>{CXS.types=CXS.types.filter(x=>x.n0!=='Yard')},()=>{CXD.wd=[];CXD.types.push({id:'tn1',n:'',n0:null,d:1});CXD.dirty=true;cxPaintSet();$('#cx-set [data-cx=save]').click()})]
 );
