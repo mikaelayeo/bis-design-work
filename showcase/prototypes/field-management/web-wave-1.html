@@ -1038,7 +1038,8 @@ function ovCard(kind,a,onAct){
      Attendance adds a tertiary button to open attendance (Mika, Dec 15). The popover stays open while the pointer is on it, so the button can be reached. */
   const onList=!String(onAct).startsWith('tab:');
   const pop=(n,tot,word,tone)=>{const pc=tot?Math.round(n/tot*100):0;
-    const go=att&&!onList?`<button type="button" class="btn txt sm ocp-go" data-act="tab:people" data-custom="Open attendance (Mika, Dec 15)">View attendance${I('arrow-right')}</button>`:'';
+    const go=onList?'':att?`<button type="button" class="btn txt sm ocp-go" data-act="tab:people" data-custom="Open attendance (Mika, Dec 15)">View attendance${I('arrow-right')}</button>`
+      :`<button type="button" class="btn txt sm ocp-go" data-act="tab:reqs" data-custom="Open requirements (Mika, Dec 15)">View requirements${I('arrow-right')}</button>`;
     return `<span class="ocp" role="tooltip" data-comp="BisPopover · tooltip"><span class="ocp-h">${I(tone==='ok'?'circle-check':tone==='none'?'circle-minus':'circle-exclamation')}<b>${att?'Attendance':'Requirements'}</b></span>
       <span class="ocp-r"><span><b>${n}</b> / ${tot} ${word}</span><small>${pc}%</small></span><span class="ocp-bar ${tone||''}"><i style="flex:${n}"></i><i style="flex:${Math.max(tot-n,0)}"></i></span>${go}</span>`};
   const wrap=(cls,inner,p)=>`<span class="oc4w">${`<button class="oc4${cls}" data-act="${onAct}" data-comp="Overview Card · v4">${inner}</button>`}${p}</span>`;
@@ -2678,9 +2679,11 @@ function attCtxMenu(b,ctx){
     :at.k==='away'?['aw','Turn away off','user-check','',()=>turnAwayOff(a)]
     :at.k==='in'?['aw','Mark away…','user-clock','dis',null,'Already signed in today. Signing in turns away off.']
     :['aw','Mark away…','user-clock','',()=>awayModal(a)];
+  /* Mark present from the table row (Mika, Dec 15): today, on a place or Job page, for someone not signed in and not away */
+  const mp=!past&&!onCrew&&e&&at.k!=='in'&&at.k!=='away'&&!ELSEWHERE[a]?[['mp','Mark present','user-check','',()=>markPresent(e,[a])]]:[];
   let items;
   if(k==='wo')items=[awayItem,['crew','Open crew','arrow-up-right-from-square','',()=>go('detail/Crew/'+p.crew)]];
-  else{items=[['crew','Open crew','arrow-up-right-from-square','',()=>go('detail/Crew/'+p.crew)],['mv','Move to another crew…','right-left','',noPast(()=>moveModal(a,onCrew?id:p.crew))],awayItem,...(!past&&at.k==='in'&&at.by&&!ELSEWHERE[a]?[['unm','Mark not present','user-xmark','',()=>unmarkPresent(a)]]:[]),['rm',onCrew?'Remove from crew':'Remove from here','user-minus','dng',noPast(()=>onCrew?removeFromCrew(CR(id),a):removeFromPlace(e,a))]];if(onCrew)items.shift()}
+  else{items=[['crew','Open crew','arrow-up-right-from-square','',()=>go('detail/Crew/'+p.crew)],...mp,['mv','Move to another crew…','right-left','',noPast(()=>moveModal(a,onCrew?id:p.crew))],awayItem,...(!past&&at.k==='in'&&at.by&&!ELSEWHERE[a]?[['unm','Mark not present','user-xmark','',()=>unmarkPresent(a)]]:[]),['rm',onCrew?'Remove from crew':'Remove from here','user-minus','dng',noPast(()=>onCrew?removeFromCrew(CR(id),a):removeFromPlace(e,a))]];if(onCrew)items.shift()}
   const el=openPop(b,items.map(i=>i.slice(0,4)));
   el.setAttribute('data-custom','Menu, disabled row with reason (R-009; not in New/Updated)');
   items.forEach(i=>{if(i[3]==='dis'){const x=el.querySelector(`[data-pa="${i[0]}"]`);x.setAttribute('aria-disabled','true');x.dataset.tip=i[5]}});
