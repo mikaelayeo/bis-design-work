@@ -133,11 +133,8 @@
 .bis-banner .b-x{border:0;background:none;padding:4px;border-radius:4px;color:var(--bis-text-2);display:flex;cursor:pointer}
 .bis-banner .b-x:hover{background:rgba(0,0,0,.06)}
 /* G5 BisBulkBar (the fixed placement is the page's: .bis-bulk-fixed) */
-.bis-bulkbar{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bis-primary-lighter);border:1px solid var(--bis-stroke);border-radius:4px;flex-wrap:nowrap;min-width:0}
-/* placement: floating has Shadows/L3 and only shows with something selected; inline has no shadow (DS hand-off 2026-11-30). One line always: the slot control shrinks (100 to 200px) and the count truncates */
-.bis-bulk-fixed .bis-bulkbar{box-shadow:0 0 8px rgba(0,0,0,.15)}
-.bis-bulkbar .sel{font-weight:600;min-width:0;flex:0 .01 auto;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.bis-bulkbar>.bis-sg{flex:0 1 200px;min-width:100px;max-width:200px}.bis-bulkbar>.bis-sg .sgb{width:100%;min-width:0}.bis-bulkbar .grow{flex:1}
+.bis-bulkbar{display:flex;align-items:center;gap:12px;padding:12px;background:var(--bis-primary-lighter);border:1px solid var(--bis-stroke);border-radius:4px;box-shadow:0 0 8px rgba(0,0,0,.15);flex-wrap:wrap}
+.bis-bulkbar .sel{font-weight:600}.bis-bulkbar .grow{flex:1}
 .bis-bulkbar .bdiv{width:1px;align-self:stretch;min-height:20px;background:var(--bis-stroke)}
 /* BULK card (Mika 2026-11-29): buttons in the bar never wrap or squeeze; when the bar is too narrow the row wraps and the main action stays on the right */
 .bis-bulkbar .bis-btn{flex-shrink:0;white-space:nowrap}.bis-bulkbar .bis-btn.primary{margin-left:auto}
@@ -156,7 +153,7 @@
 .bis-created{color:var(--bis-text-success);font-weight:600;font-size:12px;display:inline-flex;align-items:center;gap:4px}
 /* STAND-IN extension (flag B3, Nov 24): a created row keeps its "Created" badge and always shows an Edit pencil to the right of it (no hover reveal, no hover "Create"; rows are created from the bulk bar). Row height is fixed so hover never changes it. */
 .bis-trow .bis-edit{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;background:none;border-radius:4px;cursor:pointer;font-size:14px;color:var(--bis-icon-default-light)}.bis-trow .bis-edit:hover,.bis-trow .bis-edit:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
-.bis-trow{height:40px;box-sizing:border-box} /* follows BisListItem, 40px (DS hand-off 2026-11-30) */
+.bis-trow{height:36px;box-sizing:border-box}
 /* G8 BisEmptyState and BisSummaryCard */
 .bis-empty{background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:8px;padding:28px 16px;display:grid;justify-items:center;gap:4px;text-align:center}
 .bis-empty.embedded{border:0;padding:56px 16px}  /* STAND-IN (flag B6): borderless variant for use inside a card */
@@ -213,7 +210,7 @@
 /* BisSegmentedButtons variant=tonal shape=pill (values read from the live Storybook, Pre_Release) */
 .bis-seg.filter{margin:2px 0 8px}
 .bis-seg{display:inline-flex;border:1px solid var(--bis-stroke);border-radius:999px;background:var(--bis-surface)}
-.bis-seg button{border:1px solid transparent;background:transparent;padding:4px 8px;min-height:24px;font:inherit;font-size:14px;font-weight:400;color:var(--bis-text);cursor:pointer}
+.bis-seg button{border:1px solid transparent;background:transparent;padding:2px 6px;min-height:24px;font:inherit;font-size:14px;font-weight:400;color:var(--bis-text);cursor:pointer}
 .bis-seg button:first-child{border-radius:999px 0 0 999px}.bis-seg button:last-child{border-radius:0 999px 999px 0}
 .bis-seg button+button{border-left-color:var(--bis-stroke)}
 /* BisSelect multi combobox, from Storybook (field 34px min, 1px #AFAFB5, blue when open; chips = BisChip dismissible primary 24px pill; menu rows 40px, selected = leading check + blue text; highlighted = #F2F2F2 + inset blue ring) */
@@ -238,9 +235,8 @@
 .bis-seg button{display:inline-flex;align-items:center;gap:4px}
 .bis-seg button:hover:not([disabled]):not([aria-checked=true]){background:var(--bis-surface-secondary-lightest)}
 .bis-seg button[disabled]{background:var(--bis-surface-secondary-lightest);color:var(--bis-text-secondary-light);cursor:not-allowed}
-/* segment badge = round BisCounterBadge, count only: outline (default) or red; shows 0 (Mika, 2026-12-01) */
-.bis-seg .bs{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:2px 4px;border:1px solid var(--bis-stroke);border-radius:12px;background:transparent;color:var(--bis-text-2);font-size:12px;line-height:16px;font-weight:600;box-sizing:border-box}
-.bis-seg .bs.err{background:var(--bis-text-error);border-color:var(--bis-text-error);color:#fff}
+.bis-seg .bs{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 4px;border:1px solid currentColor;border-radius:999px;font-size:12px;line-height:16px;font-weight:400;box-sizing:border-box}
+.bis-seg .bs.err{color:var(--bis-text-error)}
 .bis-bulkbar.none{background:var(--bis-surface-secondary-lightest);border-color:var(--bis-stroke-light);color:var(--bis-text-2)}.bis-bulkbar.none .sel{color:var(--bis-text-2)}
 .bis-seg button[aria-checked=true]{background:var(--bis-primary-lighter);color:var(--bis-text-primary);font-weight:600;border-color:transparent}
 /* BisTab default (Storybook navigation-bistab--default): tablist with a 1px #DFDFE2 bottom line; tabs 38px, padding 6px 12px, 16px/600/24px; selected #19191A with a 4px #0078B3 bar (radius 2px 2px 0 0) over the line, others #636368 */
@@ -281,7 +277,7 @@
 .bis-seg button[data-tip]:hover::after,.bis-seg button[data-tip]:hover::before,.lchip[data-tip]:hover::after,.lchip[data-tip]:hover::before,.tdel[data-tip]:hover::after,.tbtn[data-tip]:hover::after,.tdel[data-tip]:hover::before,.tbtn[data-tip]:hover::before,.tdel[data-tip]:focus-visible::after,.tbtn[data-tip]:focus-visible::after,.tdel[data-tip]:focus-visible::before,.tbtn[data-tip]:focus-visible::before{opacity:1;visibility:visible}
 
 /* bulk bar with a field: one row; the field takes the free width, chips scroll inside it instead of growing the bar */
-.bis-bulkbar .bis-sg.field{flex:0 1 200px;width:auto;min-width:100px;max-width:200px}
+.bis-bulkbar .bis-sg.field{flex:1 1 240px;width:auto;min-width:200px}
 .bis-bulkbar .bis-sg.field~.grow{display:none}
 .bis-bulkbar .bis-sg.field .selbox{max-height:72px;overflow:auto}
 
@@ -417,12 +413,8 @@ main{padding-bottom:120px}
 .home-t td{padding:11px 8px;border-bottom:1px solid #eee;font-size:12px;text-align:center}.home-t td a{color:#1a73c8}
 .home-t .st{display:inline-block;color:#fff;font-size:12px;border-radius:3px;padding:3px 12px}
 .home-t .go{background:#4cb944}.home-t .re{background:#1aa1d6}
-.home-banner{margin:0}
-/* Home banner follows Figma 644:17506 (Banner, info, Default): full width, bottom border only, 16px padding, 16px text.
-   DS rule (Mika, Dec 3): a banner has ONE leading item, an icon or a badge, never both. */
-.home-banner .bis-banner{padding:16px;gap:12px;font-size:16px;line-height:20px;border-radius:0;border-width:0 0 1px;border-color:var(--bis-stroke)}
-.home-banner .b-title{font-weight:700}
-.home-banner .b-lead{flex:none;border-radius:12px;padding:2px 6px}
+.home-banner{margin:12px 14px}
+.home-banner .bis-banner{padding:12px 14px;font-size:14px;line-height:20px}
 /* Welcome */
 .welcome{padding-top:140px}
 .wcard{grid-column:4/span 6;background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:8px;padding:28px 32px}
@@ -430,8 +422,7 @@ main{padding-bottom:120px}
 .wcard .lead{font-size:16px;color:var(--bis-text);margin-bottom:22px}
 .wlist{display:grid;grid-template-columns:1fr 1fr;gap:14px 24px;margin-bottom:26px}
 .wlist div{display:flex;align-items:center;gap:12px;font-size:14px}
-/* BisAvatar, icons kind, shape square, size base (32), tone blue (Mika, Dec 15): tint fill, glyph in the -dark text colour, 4px corners, 16px glyph */
-.bis-av{display:inline-grid;place-items:center;flex:none;border-radius:50%}.bis-av.sq{border-radius:4px}.bis-av.base{width:32px;height:32px;font-size:16px}.bis-av.blue{background:var(--bis-primary-lighter);color:var(--bis-primary-dark)}
+.wlist i{width:32px;height:32px;border-radius:6px;background:var(--bis-primary-lighter);color:var(--bis-primary-400);display:grid;place-items:center;font-size:14px;flex:none}
 .wfoot{display:flex;align-items:center;justify-content:space-between;color:var(--bis-text-2)}
 /* Setup */
 .setup{padding-top:20px;align-items:start}
@@ -464,7 +455,7 @@ main{padding-bottom:120px}
 .root .sp{flex:1}
 .bis-check[aria-disabled=true]{background:var(--bis-surface-disabled);border-color:var(--bis-stroke-light);cursor:default}
 .crew-list{display:grid;gap:8px}
-.bis-select .dd .opt .ck{order:-1;margin-left:0;align-self:center;font-size:12px;color:var(--bis-text-primary)}.bis-select .dd .opt[aria-selected=true]{color:var(--bis-text-primary)} /* BisSelect: leading check on picked rows, no checkbox (DS hand-off) */
+.bis-select .dd .opt .ck{margin-left:auto;color:var(--bis-primary-400)}
 .clist{list-style:none;margin:0;padding:0}.clist li{display:flex;align-items:center;gap:8px;padding:9px 0;border-bottom:1px solid var(--bis-stroke-light)}.clist li:last-child{border-bottom:0}.clist .n{flex:1;min-width:0}
 .clist .ed{transition:background-color .16s ease,color .16s ease;border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer}.clist .ed:hover{background:var(--bis-primary-lighter)}
 .bis-select .dd .none{padding:10px;color:var(--bis-text-2);font-size:14px}
@@ -530,7 +521,7 @@ main{padding-bottom:120px}
 .irow,.crow-h,.bis-trow{cursor:pointer}
 .irow{display:flex;align-items:center;gap:10px;padding:7px 10px;border-bottom:1px solid var(--bis-stroke-light);transition:background-color .16s ease}.irow:last-child{border-bottom:0}
 .irow:hover,.irow.sel{background:var(--bis-primary-lighter)}.irow.locked{cursor:default}.irow.locked:not(.sel):hover{background:none}.irow .tx{flex:1;min-width:0}.irow .tx small{display:block;font-size:12px;color:var(--bis-text-2)}
-.bis-bulkbar.inmodal{margin-top:8px;box-shadow:none;gap:8px}.bis-bulkbar.inmodal .bsel .bs-btn{min-width:0}.bis-bulkbar.inmodal .sel{white-space:nowrap}
+.bis-bulkbar.inmodal{margin-top:8px;box-shadow:none;gap:8px;flex-wrap:wrap}.bis-bulkbar.inmodal .bis-sg.pillsel .sgb{min-width:0}.bis-bulkbar.inmodal .sel{white-space:nowrap}
 .lvl-loc{display:flex;gap:16px;align-items:flex-start}.lvl-loc>div:first-child{flex:1;min-width:0}
 .req{color:var(--bis-text-error)}
 
@@ -538,11 +529,11 @@ main{padding-bottom:120px}
 .slist .card.invalid{border-color:var(--bis-text-error)}
 .noatt.err{border-color:var(--bis-text-error);background:var(--bis-surface-error-lighter);color:var(--bis-text-error)}
 .noatt{margin:6px 0 2px;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:4px 6px 4px 8px}
-.attk .bsel,.noatt .bsel{text-transform:none;letter-spacing:normal;font-weight:400;line-height:1.4}
-.attk .bsel{margin-right:8px}
+.attk .bis-sg,.noatt .bis-sg{text-transform:none;letter-spacing:normal;font-weight:400;line-height:1.4}
+.attk .bis-sg{margin-right:8px}
 /* BisSelect field beside the label (Mika, Nov 24) */
-.attk.fld{align-items:flex-start}.attk.fld>span:first-child{flex:0 0 auto;padding-top:10px}.attk.fld .bsel{flex:1;margin:0 0 0 12px;text-transform:none;letter-spacing:normal;font-weight:400;font-size:14px}
-.slist .noatt{justify-content:flex-start;gap:12px}.noatt .bsel.field{flex:1}
+.attk.fld{align-items:flex-start}.attk.fld>span:first-child{flex:0 0 auto;padding-top:9px}.attk.fld .bis-sg{flex:1;margin:0 0 0 12px;text-transform:none;letter-spacing:normal;font-weight:400}
+.slist .noatt{justify-content:flex-start;gap:12px}.noatt .bis-sg.field{flex:1}
 .bis-seg button{display:inline-flex}
 .bis-sg .sgf{display:flex;justify-content:flex-end;gap:8px;padding:8px;border-top:1px solid var(--bis-stroke-light);background:var(--bis-surface)}
 .clist .ed:not(.rm):hover,.clist .ed:not(.rm):focus-visible,.srow-h .ed:not(.rm):hover,.srow-h .ed:not(.rm):focus-visible{color:var(--bis-primary-400)}
@@ -561,14 +552,14 @@ main{padding-bottom:120px}
 .ritem .rin{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.ritem .rnl{display:flex;align-items:center;gap:4px;min-width:0}.rnn{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rsub{font-size:12px;color:var(--bis-text-2)}
 .rkind{font-size:12px;line-height:16px;padding:0 5px;color:var(--bis-text-2);background:var(--bis-surface-2);border:1px solid var(--bis-stroke);border-radius:4px;flex:none}
 .ritem.open{flex-direction:column;align-items:stretch;gap:6px;padding:8px;background:#FFFBF2;box-shadow:inset 3px 0 0 #F0C46A}.ritem.open .rih{display:flex;align-items:center;gap:8px}.ritem.open .rin{flex-direction:row}
-.rpick{color:#8A5300}.ritem.err .bs-f{border-color:var(--bis-text-error)}.rmsg{font-size:12px;color:var(--bis-text-error)}
+.rpick{color:#8A5300}.ritem.err .sgb{border-color:var(--bis-text-error)}.rmsg{font-size:12px;color:var(--bis-text-error)}
 .radd{margin-top:8px}.radd-row{display:flex;align-items:center;gap:8px}.rnote{font-size:12px;color:var(--bis-text-2);margin:4px 0 0}
 .rfoot{border-top:1px solid var(--bis-stroke-light);background:var(--bis-surface-2);padding:10px 12px 12px;border-radius:0 0 8px 8px}.rfh{font-weight:600;font-size:14px;margin-bottom:6px}
 .rfoot .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}.rhow{display:flex;gap:8px;margin-top:8px;font-size:14px}.rhint{font-size:12px;color:var(--bis-text-2);margin-top:6px}
 .bis-seg.sm button{padding:2px 10px;min-height:22px;font-size:12px}
-.rr-h .ed,.rhd .ed,.ritem .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;transition:background-color .16s ease,color .16s ease}
-.rr-h .ed:hover,.rr-h .ed:focus-visible,.rhd .ed:hover,.ritem .ed:hover,.rhd .ed:focus-visible,.ritem .ed:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
-.rr-h .ed.rm:hover,.rr-h .ed.rm:focus-visible,.rhd .ed.rm:hover,.ritem .ed.rm:hover,.rhd .ed.rm:focus-visible,.ritem .ed.rm:focus-visible{color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
+.rhd .ed,.ritem .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;transition:background-color .16s ease,color .16s ease}
+.rhd .ed:hover,.ritem .ed:hover,.rhd .ed:focus-visible,.ritem .ed:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
+.rhd .ed.rm:hover,.ritem .ed.rm:hover,.rhd .ed.rm:focus-visible,.ritem .ed.rm:focus-visible{color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
 .bis-sg .opt .sgt{margin-left:auto;font-size:12px;color:var(--bis-text-2)}.bis-sg .opt .sgt+.ck{margin-left:0}
 /* Nov 26 (D-117 to D-125): counters, name errors, types of place, schedule days, removal popover, Field Management stand-in */
 .bis-count{font-size:12px;line-height:16px;color:var(--bis-text-2);margin-left:auto;flex:none}.bis-count.over{color:var(--bis-text-error)}
@@ -590,18 +581,18 @@ main{padding-bottom:120px}
 .bis-chip.sec{border-color:var(--bis-stroke);color:var(--bis-text-2);background:var(--bis-surface);font-weight:400}.bis-chip.sec button{color:var(--bis-text-2)}.bis-chip.sec:hover button{color:var(--bis-text)}
 .tbox{border:1px solid var(--bis-stroke);border-radius:4px;padding:6px 8px 4px;margin:0 0 12px;background:var(--bis-surface)}.tb-h{display:flex;align-items:center;justify-content:space-between;font-size:12px;font-weight:600;margin-bottom:4px}.tb-h .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;font-size:13px;transition:background-color .16s ease,color .16s ease}.tb-h .ed:hover,.tb-h .ed:focus-visible{color:var(--bis-primary-400);background:var(--bis-primary-lighter)}
 .tb-r{display:flex;align-items:center;gap:8px;font-size:12px;line-height:16px;height:24px;box-sizing:border-box;padding:0 8px;margin-bottom:4px;border:1px solid var(--bis-stroke-light);border-left:4px solid var(--tc);border-radius:4px}.tb-r b{margin-left:auto;font-weight:600;color:var(--bis-text-2)}
-.bis-modal-b .bis-help{line-height:18px;margin:0 0 10px}.bis-modal-b .bis-label{margin-bottom:6px}.mgrid .bis-label{margin-bottom:6px}.mgrid .bis-help{margin:0 0 8px;line-height:20px}.bis-modal-b .imp-bar{margin:0 0 10px}.bis-modal-b .implist{margin-top:0}
+.bis-modal-b .bis-help{line-height:18px;margin:0 0 10px}.bis-modal-b .bis-label{margin-bottom:2px}.mgrid .bis-label{margin-bottom:6px}.mgrid .bis-help{margin:0 0 8px;line-height:20px}.bis-modal-b .imp-bar{margin:0 0 10px}.bis-modal-b .implist{margin-top:0}
 .bis-modal-h i.lead{position:relative;top:1px;margin-right:-2px}
 .irow .tx{line-height:22px}.irow .tx small{line-height:16px;margin-top:1px}.irow .tx small.inote{margin-top:2px}
 /* Nov 26 (Mika, Figma 570:14500 + 221:9208): types of place list, and the coloured bar on every hierarchy row (the look of the mobile cards) */
 .tlist{list-style:none;margin:6px 0 0;padding:0;display:flex;flex-direction:column;gap:8px}
 .trow{position:relative;display:flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;width:424px;max-width:calc(100% - 48px);margin-left:calc(var(--d)*24px);padding:0 8px 0 4px;border:1px solid var(--bis-stroke);border-left:4px solid var(--tc);border-radius:4px;background:var(--bis-surface);transition:margin-left .16s ease,border-color .16s ease,opacity .16s ease}
 .trow[data-nested]::before{content:"";position:absolute;left:-15px;bottom:50%;width:14px;height:var(--eh);border-left:1px solid var(--bis-stroke);border-bottom:1px solid var(--bis-stroke);border-bottom-left-radius:6px;pointer-events:none}
-.tlist{position:relative}.tlist.canDrag .trow{cursor:grab}.tlist .trow .bsel,.tlist .trow .tbtns{cursor:auto}.tlist .trow .tbtn,.tlist .trow .tdel,.tlist .trow .bs-btn{cursor:pointer}.tlist .trow .tbtn[aria-disabled=true],.tlist .trow .tdel[aria-disabled=true]{cursor:default}.trow.dragging{opacity:.45}.trow.dz-in{background:var(--bis-primary-lighter);border-color:var(--bis-primary-400);border-left-color:var(--tc)}
+.tlist{position:relative}.tlist.canDrag .trow{cursor:grab}.tlist .trow .bis-sg,.tlist .trow .tbtns{cursor:auto}.tlist .trow .tbtn,.tlist .trow .tdel,.tlist .trow .sgb{cursor:pointer}.tlist .trow .tbtn[aria-disabled=true],.tlist .trow .tdel[aria-disabled=true]{cursor:default}.trow.dragging{opacity:.45}.trow.dz-in{background:var(--bis-primary-lighter);border-color:var(--bis-primary-400);border-left-color:var(--tc)}
 #tline{position:absolute;height:2px;border-radius:2px;background:var(--bis-primary-400);pointer-events:none;z-index:5}#tline::before{content:"";position:absolute;left:-4px;top:-3px;width:8px;height:8px;border-radius:50%;background:var(--bis-primary-400)}#tline[hidden]{display:none}
 .tbtns .tdel{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;display:flex;cursor:pointer;font-size:14px;transition:background-color .16s ease,color .16s ease}.tbtns .tdel:hover:not([aria-disabled=true]),.tbtns .tdel:focus-visible:not([aria-disabled=true]){color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
 .tgrip{border:0;background:none;color:#9A9AA2;cursor:grab;padding:4px 3px;border-radius:4px;display:flex;font-size:12px}.tgrip:hover{color:var(--bis-text-primary)}.tgrip[aria-disabled=true],.tgrip[aria-disabled=true]:hover{color:#D3D3D8;cursor:default}.tgrip:active{cursor:grabbing}
-.trow .bsel{flex:0 0 auto}.trow .bsel .bs-btn{min-height:28px;min-width:170px}.trow .bsel .bs-ch{height:26px}
+.trow .bis-sg{flex:0 0 auto}
 .tbtns{margin-left:auto;display:flex;align-items:center;gap:6px}
 .tbtn{width:28px;height:28px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;background:#E7E7EA;color:var(--bis-text-primary);font-size:13px;cursor:pointer;position:relative;transition:background-color .16s ease,color .16s ease}
 .tbtn:hover:not([aria-disabled=true]){background:var(--bis-primary-lighter);color:var(--bis-primary-400)}
@@ -629,17 +620,9 @@ main{padding-bottom:120px}
 .fa-regular.fa-check::before{content:"";display:inline-block;width:1.25em;height:1em;vertical-align:-.125em;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020.1006%2014'%3E%3Cpath%20d%3D'M19.7844%200.316245C20.206%200.737904%2020.206%201.41974%2019.7844%201.83691L7.94201%2013.6838C7.52035%2014.1054%206.83851%2014.1054%206.42134%2013.6838L0.316245%207.58315C-0.105415%207.16149%20-0.105415%206.47965%200.316245%206.06248C0.737904%205.64531%201.41974%205.64082%201.83691%206.06248L7.17494%2011.4005L18.2592%200.316245C18.6809%20-0.105415%2019.3627%20-0.105415%2019.7799%200.316245H19.7844Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%2020.1006%2014'%3E%3Cpath%20d%3D'M19.7844%200.316245C20.206%200.737904%2020.206%201.41974%2019.7844%201.83691L7.94201%2013.6838C7.52035%2014.1054%206.83851%2014.1054%206.42134%2013.6838L0.316245%207.58315C-0.105415%207.16149%20-0.105415%206.47965%200.316245%206.06248C0.737904%205.64531%201.41974%205.64082%201.83691%206.06248L7.17494%2011.4005L18.2592%200.316245C18.6809%20-0.105415%2019.3627%20-0.105415%2019.7799%200.316245H19.7844Z'%2F%3E%3C%2Fsvg%3E") center/contain no-repeat}
 .bis-seg button[aria-disabled=true]{opacity:.5;cursor:default}
 .rwhen{flex-wrap:wrap}.rwhen .rwn{flex-basis:100%;margin:0}.rwhen .rmsg{flex-basis:100%}
-/* Day tiles (Mika, Dec 1; like Outlook / Google Calendar): 7 small square tiles, one letter each, one row. Picked = solid primary, nothing else (no check, tint or line). Full day name in the tooltip and aria-label. Concept: 4-concepts/scheduling-picker-options.html, option 1. Not a DS component yet (day picker, to propose). */
-.rdays{display:flex;gap:6px;flex-wrap:wrap}
-.dtile{width:32px;height:32px;padding:0;border:1px solid var(--bis-stroke);border-radius:4px;background:var(--bis-surface);color:var(--bis-text);font:inherit;font-size:14px;font-weight:600;line-height:1;cursor:pointer;display:inline-grid;place-items:center;transition:background-color .15s ease,border-color .15s ease,color .15s ease}
-.dtile:hover:not(:disabled){background:var(--bis-surface-2)}
-.dtile.on{background:var(--bis-primary);border-color:var(--bis-primary);color:#fff}
-.dtile.on:hover{background:var(--bis-primary-dark);border-color:var(--bis-primary-dark)}
-.dtile:disabled{cursor:default;background:var(--bis-surface-disabled);border-color:var(--bis-stroke-light);color:var(--bis-text-disabled)}
-.dtile.bad,.dtile.bad:hover{background:var(--bis-surface-error-lighter);border-color:var(--bis-text-error);color:var(--bis-text-error)}
-.rdays.err .dtile:not(.on){border-color:var(--bis-text-error)}
-.dsum{margin:6px 0 0}
-@media (prefers-reduced-motion:reduce){.dtile{transition:none}}
+.rdays{display:flex;gap:4px;flex-wrap:wrap}
+.lchip.bad{border-color:var(--bis-text-error);color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
+.lchip i.fa-circle-exclamation{color:#C77700}.lchip.bad i.fa-circle-exclamation{color:var(--bis-text-error)}
 .rnm{padding:6px 12px 0}
 .rhd .bis-count{margin-left:0}
 .fmt{width:100%;border-collapse:collapse}.fmt th{text-align:left;font-size:12px;line-height:16px;color:var(--bis-text-2);font-weight:600;padding:8px;border-bottom:1px solid var(--bis-stroke-light)}.fmt td{padding:10px 8px;border-bottom:1px solid var(--bis-stroke-light);font-size:14px;vertical-align:middle}.fmt td.act{text-align:right;width:40px}
@@ -652,167 +635,6 @@ main{padding-bottom:120px}
 .foot .back{font-size:16px;padding:0 12px;min-height:36px}
 .ph{padding:48px 24px;text-align:center;color:var(--bis-text-2)}
 .ph b{display:block;color:var(--bis-text);font-size:16px;margin-bottom:4px}
-/* ===== BisSelect (Dec 15): Mika's picker components from the DS operator (Figma UI Library 6816:38801; FM 954:17611). Same look as the web
-   prototype (4-concepts/web-w1-src/css.css, Pt.18 blocks), in this file's tokens. Replaces the older .bis-sg picker (its CSS in ds.css is no longer used). ===== */
-.bsel{position:relative;display:inline-flex;flex-direction:column;min-width:0;vertical-align:middle;font-size:14px}
-.bsel.full,.bsel.field{display:flex;width:100%}
-.bsel .sgrel{position:relative}
-.bs-f{display:flex;align-items:center;min-height:34px;width:100%;box-sizing:border-box;border:1px solid var(--bis-stroke);border-radius:var(--bis-r);background:var(--bis-surface);color:var(--bis-text);transition:border-color .2s,box-shadow .2s}
-.bs-f:hover,.bs-f.on,.bs-f:focus-within,.bs-btn:focus-visible{border-color:var(--bis-primary)}
-.bs-f.bad,.bs-f.bad:hover,.bs-f.bad:focus-within{border-color:var(--bis-text-error)}
-.bsel.next .bs-f{border-color:var(--bis-primary);box-shadow:0 0 0 3px var(--bis-primary-50)}
-.bs-f input{flex:1 1 80px;min-width:80px;height:32px;border:0;outline:0;background:transparent;padding:0 12px;font:inherit;font-size:14px;color:var(--bis-text)}
-.bs-f input::placeholder{color:var(--bis-text-2)}
-.bs-tr{display:flex;align-items:center;align-self:stretch;margin-left:auto;flex:none}
-.bs-x,.bs-ch{width:32px;align-self:stretch;display:grid;place-items:center;border:0;background:none;padding:0;color:var(--bis-text-2);cursor:pointer;font-size:14px}
-.bs-x{color:#9A9AA2}.bs-x:hover{color:var(--bis-text)}
-.bs-ch i{font-size:12px;transition:transform .2s}.bs-f.on .bs-ch i{transform:rotate(180deg)}
-.bs-dv{width:1px;height:18px;background:var(--bis-stroke-light)}
-.bs-x[hidden],.bs-dv[hidden],.bs-pop[hidden]{display:none}
-/* single, not typed: the field is a button */
-.bs-btn{cursor:pointer;font:inherit;font-size:14px;text-align:left;padding:0 0 0 12px;gap:8px}
-.bs-btn .bs-v{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bs-btn .bs-v.bs-none{color:var(--bis-text-2)}
-.bs-btn .bs-ch{height:32px;flex:none}
-.bs-btn:focus-visible{outline:3px solid var(--bis-primary-150);outline-offset:0}
-.bs-btn:disabled,.bs-btn:disabled:hover{background:var(--bis-surface-disabled);color:var(--bis-text-2);cursor:not-allowed;border-color:var(--bis-stroke)}
-.bsel.compact .bs-btn{min-width:150px}
-/* multiple, chip mode: dismissible chips in the field */
-.bsel.chipmode .bs-f{flex-wrap:wrap;gap:4px;padding:3px 0 3px 6px}
-.bsel.chipmode .bs-f input{height:24px;padding:0 6px}
-.bsel.chipmode .bs-f .bs-tr{align-self:center;height:24px}
-.bsel.chipmode .bis-chip{height:24px;box-sizing:border-box;padding:2px 6px 2px 8px;border-radius:12px;font-size:12px;line-height:16px;font-weight:600;gap:4px}
-/* popover: under the field (over the picks in list mode), or above it with .up */
-.bs-pop{position:absolute;left:0;right:0;top:100%;margin-top:4px;z-index:40;background:var(--bis-surface);border:1px solid var(--bis-stroke-light);border-radius:var(--bis-r);box-shadow:0 4px 16px rgba(0,0,0,.1);overflow:hidden}
-.bsel:not(.field) .bs-pop{right:auto;min-width:max(100%,200px);width:max-content;max-width:min(360px,90vw)}
-.bsel.up .bs-pop{top:auto;bottom:100%;margin:0 0 4px}
-.bs-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;height:32px;padding:0 4px 0 12px;border-bottom:1px solid var(--bis-stroke-light);background:var(--bis-bg);font-size:12px;line-height:16px;font-weight:600;color:var(--bis-text-2)}
-.bis-snack{width:360px;min-width:0;max-width:calc(100vw - 32px);padding:12px 12px 16px;gap:12px;overflow:hidden}
-.bis-snack .sn-h{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;width:100%}.bis-snack .sn-h b{font-weight:600;line-height:18px}.bis-snack .sn-x{font-size:12px}
-.bis-snack .sn-p{position:absolute;left:0;right:0;bottom:0;height:4px}.bis-snack .sn-p i{display:block;height:100%;background:#167B00;transform-origin:left;animation:snrun linear forwards}.bis-snack.err .sn-p i{background:var(--bis-text-error)}
-@keyframes snrun{from{transform:scaleX(1)}to{transform:scaleX(0)}}
-/* ---- Dec 15, Mika's review ---- */
-/* sticky Created panel (only when it fits the screen: see stickPanels) */
-.setup>aside.c-5.stick{position:sticky;top:16px}
-/* Section message: replaces the banners inside a step. Icon top-aligned, bold title on its own line, text wraps; dark text on a tint */
-.bis-smsg{display:flex;align-items:flex-start;gap:12px;padding:12px 16px;border:1px solid var(--bis-stroke-primary-lighter);border-radius:4px;background:var(--bis-primary-lighter);color:var(--bis-text);font-size:14px;line-height:20px}
-.bis-smsg .sm-ic{flex:none;font-size:16px;line-height:20px;color:var(--bis-primary-400)}
-.bis-smsg .sm-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}.bis-smsg .sm-b b{font-weight:600}
-.bis-smsg.success{background:var(--bis-surface-success-lightest);border-color:var(--bis-stroke-success-light)}.bis-smsg.success .sm-ic{color:var(--bis-icon-success)}
-.bis-smsg.error{background:var(--bis-surface-error-lighter);border-color:var(--bis-stroke-error-lighter)}.bis-smsg.error .sm-ic{color:var(--bis-text-error)}
-.bis-smsg.warning{background:#FFF9E6;border-color:#F3DE9C}.bis-smsg.warning .sm-ic{color:#A1851F}
-.bis-smsg+.slist,.bis-smsg+.bis-smsg{margin-top:8px}.card .bis-smsg{margin-top:8px}
-/* BisListBox in the import dialogs: search attached to the top of the list */
-.bis-lbx{border:1px solid var(--bis-stroke);border-radius:var(--bis-r);background:var(--bis-surface);overflow:hidden}
-.bis-lbx .lbx-s{display:flex;align-items:center;gap:8px;height:36px;padding:0 12px;border-bottom:1px solid var(--bis-stroke);cursor:text}
-.bis-lbx .lbx-s i{color:var(--bis-icon-default-light);font-size:13px}
-.bis-lbx .lbx-s input{flex:1;min-width:0;height:100%;border:0;outline:0;background:transparent;font:inherit;font-size:14px;color:var(--bis-text)}.bis-lbx .lbx-s input::placeholder{color:var(--bis-text-secondary-light)}
-.bis-lbx:focus-within .lbx-s{box-shadow:inset 0 -1px 0 var(--bis-primary-400)}
-.bis-lbx .implist{border:0;border-radius:0;margin:0}
-.irow{gap:12px;padding:8px 12px}.irow>.bis-check{flex:none;margin:0}
-/* Details on a row (as the record header: label, then pills) */
-.imeta{display:flex;flex-wrap:wrap;align-items:center;gap:4px 6px;margin-top:2px}
-.det{display:inline-flex;align-items:center;gap:4px}.det .lb{display:inline-flex;align-items:center;gap:3px;font-size:12px;line-height:16px;font-weight:600;color:var(--bis-text-secondary-light)}.det .lb i{font-size:9px}
-.det .vals{display:inline-flex;gap:2px}
-.pchip{display:inline-flex;align-items:center;height:18px;padding:0 6px;border:1px solid var(--bis-stroke-light);border-radius:12px;background:var(--bis-bg);color:var(--bis-text-2);font-size:11px;line-height:14px;font-weight:600;white-space:nowrap}
-.pchip.warn{background:#FFF9E6;border-color:#F3DE9C;color:#7A6418}
-.dsep{color:var(--bis-text-secondary-light);font-size:12px}
-.bis-bdg{display:inline-flex;align-items:center;height:18px;padding:0 4px;border-radius:2px;background:var(--bis-surface-secondary-lightest);color:var(--bis-text-2);font-size:11px;line-height:14px;font-weight:600}
-/* segmented filter in the import dialog: the pill BisSegmentedButtons at its updated size */
-.bis-seg.imp button{min-height:24px;padding:2px 8px}
-/* field help moved from a line under the label into a tooltip on an info icon (Mika, Dec 15: new components have no subtitle) */
-.ltip{border:0;background:none;padding:0;width:20px;height:20px;display:inline-grid;place-items:center;color:var(--bis-text-2);cursor:help;border-radius:50%;font-size:13px}.ltip:hover{color:var(--bis-primary)}.ltip:focus-visible{outline:3px solid var(--bis-primary-150)}
-.ltip{position:relative}
-/* Routine step on the routines concept (Dec 15): wide two-column modal, SelectionCards, template rows in the Required list, routine rows */
-.bis-modal.wide{max-width:900px}
-.rt-cols{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:flex-start}.rt-c1{flex:1 1 400px;min-width:0;display:flex;flex-direction:column;gap:16px}.rt-c2{flex:0 1 320px;min-width:0}
-.rt-f{margin:0;min-width:0}fieldset.rt-sch{border:0;padding:0;margin:0}fieldset.rt-sch legend{padding:0}
-.rt-help{font-size:12px;line-height:16px;color:var(--bis-text-2);margin:4px 0 0}
-.rt-lbrow{display:flex;align-items:center;gap:4px;min-height:24px;margin-bottom:4px}.rt-lbrow .grow{flex:1}.rt-lbrow .bis-btn.tertiary.sm:not(.neu),.rt-addopt{color:var(--bis-primary)}
-.rt-err{font-size:12px;line-height:16px;color:var(--bis-text-error);margin-top:4px}.rt-c1 .bis-count{display:none}.rt-c1 .nerr{font-size:12px;color:var(--bis-text-error)}.rt-c1 .nerr i{display:none}
-.rt-bdg{display:inline-flex;align-items:center;height:18px;padding:0 6px;border-radius:10px;font-size:12px;line-height:16px;font-weight:600;background:var(--bis-primary-50);color:var(--bis-primary);white-space:nowrap;flex:none}
-.rt-tw{position:relative}.rt-tw .rt-tb{position:absolute;right:40px;top:7px;z-index:1;pointer-events:none}
-/* a template form still to choose asks for attention: the focus blue, 1px thicker (Mika, Dec 15: she kept clicking the search above instead) */
-.rt-slot.open:not(.bad) .bs-f,.rt-slot.open:not(.bad) .bs-btn{border-color:var(--bis-primary);box-shadow:inset 0 0 0 1px var(--bis-primary)}
-.rt-c1 .nmeta:has(.nerr[hidden]){display:none}.rt-slot .nm{flex:1;min-width:0}
-/* dialogs keep their top edge in place and grow downward, so a list being filled doesn't move the field you're working in (Mika, Dec 15); the success dialog stays centred */
-.bis-modal:not(.svc){margin:min(8vh,64px) auto auto}
-.sm-bt{display:flex;gap:8px;margin-top:8px;align-items:center}.mwarn .bis-smsg{margin:0 0 16px}.mwarn .bis-btn.secondary{background:var(--bis-surface)}.mwarn .bis-btn.secondary:hover{background:var(--bis-surface-secondary-lightest,#F2F2F2)}.mwarn .bis-btn.link.sm{padding:2px 4px}
-.rt-reset{padding:0 2px;min-height:0;font-size:12px;line-height:16px;vertical-align:baseline}
-.tipl{position:relative;cursor:default}.tipl[data-tip]:hover::after,.tipl[data-tip]:focus-visible::after{content:attr(data-tip);position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:#19191A;color:#fff;font-weight:400;font-size:12px;line-height:16px;padding:4px 8px;border-radius:4px;white-space:nowrap;z-index:30;pointer-events:none}.rt-lbrow .bis-label{margin:0}.rt-lbrow .bis-btn.sm{min-height:24px;padding:2px 6px}.rt-lbrow .neu{color:var(--bis-text-2)}
-.rt-addopt{padding-left:0}
-.selcs{display:flex;flex-direction:column;gap:8px}
-.selc{border:1px solid var(--bis-stroke);border-radius:4px;padding:12px;cursor:pointer;background:var(--bis-surface)}.selc:hover{background:var(--bis-surface-secondary-lightest)}
-.selc.on{background:var(--bis-primary-lighter);border-color:var(--bis-primary-400)}.selc.bad{border-color:var(--bis-text-error)}.selc:focus-visible{outline:3px solid var(--bis-primary-150);outline-offset:0}
-.selc-r{display:flex;gap:8px;align-items:flex-start}.selc-rad{width:14px;height:14px;border-radius:50%;border:1.5px solid var(--bis-text-2);margin-top:2px;flex:none;background:var(--bis-surface);box-sizing:border-box}
-.selc.on .selc-rad{border-color:var(--bis-primary);background:var(--bis-primary);box-shadow:inset 0 0 0 2.5px var(--bis-surface)}
-.selc-t b{display:block;font-size:14px;line-height:18px}.selc-t small{display:block;font-size:12px;line-height:16px;color:var(--bis-text-2);margin-top:2px}
-.selc-rev{margin:10px 0 0 22px;cursor:default}.rdays.bad .dtile:not(.on){border-color:var(--bis-text-error)}
-.bs-pk:has(.bs-pop:not([hidden])){overflow:visible;max-height:none}
-.rt-slot .bis-bdg{flex:none}.rt-slot.open{align-items:flex-start;padding-top:6px;padding-bottom:6px}.rt-slot.open .bis-bdg,.rt-slot.open .bs-rm{margin-top:6px}.rt-slot.bad{background:#FFF8F8}.rt-slot .grow{flex:1;min-width:0}
-.rtlist{display:flex;flex-direction:column;gap:8px}.rtlist .rtrow{margin-top:0;gap:12px}.rtrow .tx b{display:flex;align-items:center;gap:6px}
-.rlist{list-style:none;margin:0;padding:0}.rrow{padding:10px 0;border-top:1px solid var(--bis-stroke-light)}.rrow:first-child{border-top:0;padding-top:4px}
-.rr-h{display:flex;align-items:center;gap:8px}.rr-h .grow{flex:1}.rr-n{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rrow .imeta{margin-top:4px}
-/* Create job: details on the left (Name, At a Place, Working days), Supervisors in the 2nd column (Mika, Dec 15) */
-.mgrid.jobg .jsup{grid-column:2;grid-row:1 / span 3}.mgrid.jobg .lvl-loc:empty{display:none}
-/* footer divider between Bulk add crews and the skip button (Dec 15) */
-.foot .fdiv{width:1px;align-self:stretch;margin:4px 4px;background:var(--bis-stroke-light)}
-/* Bulk add crews bar (Mika, Dec 15): wider, so picked crews sit on one line with the search; Done lives in the bar */
-.bis-bulk-fixed.wide{width:min(900px,calc(100% - 32px))}.bis-bulk-fixed.wide .bis-bulkbar>.bsel.field{flex:1 1 auto;max-width:none}
-.bis-bulkbar .chipmode .bs-f input{flex:1 1 60px;min-width:60px;width:auto}
-/* Bulk add crews: checkbox leads the row (updated convention, Dec 15), so the crews line lines up under the name */
-.slist.multi .noatt,.slist.multi .attbox{margin-left:20px}
-/* Bulk add crews: a row that already has crews gets the success tint, so done and not-done tell apart at a glance (Mika, Dec 15); ticked (sel) still wins */
-.slist.multi>li.has{background:var(--bis-success-lightest)}.slist.multi>li.has .attbox{background:var(--bis-success-lighter)}
-.slist.multi>li.has:hover,.slist.multi>li.sel{background:var(--bis-primary-lighter)}.slist.multi>li.sel .attbox{background:var(--bis-surface-secondary-lightest)}
-/* crews progress moved from the panel to the footer (Mika, Dec 15: the success message was out of sight): Section Message, small variant, one line */
-.bis-smsg.sm{margin:0;padding:4px 12px;gap:8px;font-size:14px;line-height:20px;align-items:center;min-width:0}.bis-smsg.sm .sm-ic{font-size:14px}.bis-smsg.sm .sm-b{flex-direction:row;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
-.foot .bis-smsg.sm{margin:0 8px 0 0}.foot .bis-smsg.sm.error{border-width:1.5px;border-color:var(--bis-text-error)}
-.ltip[data-tip]::after{content:attr(data-tip);position:absolute;z-index:40;top:100%;left:-6px;margin-top:8px;width:max-content;max-width:300px;padding:8px 12px;border-radius:var(--bis-r);background:var(--bis-text);color:var(--bis-surface);font-size:14px;font-weight:400;line-height:21px;text-align:left;white-space:normal;opacity:0;visibility:hidden;pointer-events:none}
-.ltip[data-tip]::before{content:"";position:absolute;z-index:41;top:100%;left:6px;margin-top:4px;width:8px;height:8px;background:var(--bis-text);transform:rotate(45deg);opacity:0;visibility:hidden;pointer-events:none}
-.ltip[data-tip]:hover::after,.ltip[data-tip]:focus-visible::after,.ltip[data-tip]:focus-visible::before,.ltip[data-tip]:hover::before{opacity:1;visibility:visible}
-/* disabled pill (Mika, Dec 15: make it more obvious): a clearly grey fill, faded label and count, no hover */
-.bis-seg.imp button[disabled]{background:var(--bis-surface-secondary-lighter);color:#9A9AA0;cursor:not-allowed}
-.irow .bis-check:disabled{background:var(--bis-surface-secondary-lighter);border-color:#C4C4C9}
-.bis-seg.imp button[disabled] .bs{background:transparent;border-color:#C4C4C9;color:#9A9AA0}
-/* Created panel options A and B */
-.tline{display:flex;align-items:center;gap:8px;padding:0 0 10px;border-bottom:1px solid var(--bis-stroke-light)}.tline .det{flex:1;flex-wrap:wrap}.tline .ed{border:0;background:none;color:var(--bis-icon-default-light);padding:4px;border-radius:4px;cursor:pointer}.tline .ed:hover{background:var(--bis-primary-lighter);color:var(--bis-primary-400)}
-.pfbar{margin-top:10px}
-.slist.lite>li{padding:10px 0}
-.slist.lite .srow-h .bis-bdg{flex:none}.slist.lite .srow-h .bis-bdg i{font-size:10px;margin-right:3px}
-.slist.lite:not(.multi) .srow-h .ed{opacity:0;transition:opacity .15s}.slist.lite>li:hover .srow-h .ed,.slist.lite .srow-h .ed:focus-visible{opacity:1}
-.lite-f{margin-top:6px}.lite-f .bsel{width:100%}
-.bis-seg.imp .bs{height:18px;min-width:18px;padding:0 4px;font-size:10px;line-height:14px;border-color:var(--bis-stroke-light);background:var(--bis-bg)}
-.bs-close{width:22px;height:22px;border:0;background:none;border-radius:var(--bis-r);display:grid;place-items:center;color:var(--bis-text-2);cursor:pointer;font-size:14px;padding:0}.bs-close:hover{background:var(--bis-surface-secondary-lightest);color:var(--bis-text)}
-.bs-pop .sgl{max-height:252px;overflow:auto}
-.bs-o{display:flex;align-items:center;gap:12px;min-height:40px;padding:8px 12px;box-sizing:border-box;border-bottom:1px solid var(--bis-stroke-light);font-size:14px;line-height:20px;color:var(--bis-text);cursor:pointer;transition:background-color .2s}
-.bs-o:hover,.bs-o.act{background:var(--bis-surface-secondary-lightest)}
-.bs-o.on{background:var(--bis-primary-lighter)}.bs-o.on.act,.bs-o.on:hover{background:#E2F2FB}
-.bs-o .nm{flex:1;min-width:0}.bs-o mark{background:none;color:inherit;font-weight:700}
-.bs-o .sgt,.bs-row .sgt{font-size:12px;line-height:16px;color:var(--bis-text-2);flex:none}
-.bs-o .tick{color:var(--bis-text-primary);font-size:12px;flex:none}
-.bs-cbx{width:14px;height:14px;flex:none;box-sizing:border-box;border:1.33px solid var(--bis-text-2);border-radius:2px;background:var(--bis-surface);display:inline-grid;place-items:center;color:#fff;font-size:9px}
-.bs-cbx.on{background:var(--bis-primary);border-color:var(--bis-primary)}
-.bs-more{display:block;width:100%;height:36px;border:0;background:var(--bis-bg);color:var(--bis-text-primary);font:inherit;font-size:14px;font-weight:600;cursor:pointer}.bs-more:hover{text-decoration:underline}
-/* multiple, list mode: picks under the field, each with a bin */
-.bsel.list .bs-f{border-radius:var(--bis-r) var(--bis-r) 0 0}
-.bs-pk{list-style:none;margin:0;padding:0;border:1px solid var(--bis-stroke);border-top:0;border-radius:0 0 var(--bis-r) var(--bis-r);background:var(--bis-surface);max-height:240px;overflow:auto}
-.bsel.invalid .bs-pk{border-color:var(--bis-text-error)}
-.bs-row{display:flex;align-items:center;gap:8px;min-height:40px;box-sizing:border-box;padding:4px 8px 4px 12px;border-bottom:1px solid var(--bis-stroke-light);font-size:14px;line-height:20px}
-.bs-row:last-child{border-bottom:0}.bs-row .nm{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.bs-row .sgt{flex:1;min-width:0}
-.bs-rm{margin-left:auto;flex:none;width:26px;height:26px;border:0;background:none;border-radius:var(--bis-r);display:grid;place-items:center;color:var(--bis-icon-default-light);cursor:pointer;font-size:14px;padding:0;transition:background-color .16s ease,color .16s ease}.bs-rm:hover,.bs-rm:focus-visible{color:var(--bis-text-error);background:var(--bis-surface-error-lighter)}
-.bs-err{display:flex;gap:4px;align-items:center;margin-top:6px;font-size:12px;line-height:16px;color:var(--bis-text-error);text-transform:none;letter-spacing:normal;font-weight:400}
-/* layouts that hold a BisSelect */
-.bis-bulkbar>.bsel{flex:0 1 220px;min-width:140px;max-width:240px}
-.bis-bulkbar>.bsel.field{flex:0 1 280px;width:auto;max-width:280px}.bis-bulkbar>.bsel.field~.grow{display:none}
-.bis-bulkbar>.bsel.field .bs-f{max-height:72px;overflow:auto}
-.bis-bulkbar.inmodal>.bsel{flex:0 1 150px;min-width:120px}.bis-bulkbar.inmodal .sel{flex:none}
-.attbox.none{background:var(--bis-surface)}
-/* Empty state, base size (DS Empty State; the web prototype's emptyState size 'base'): used in pickers, picked lists and the import list */
-.bis-es{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:8px;padding:24px 16px;color:var(--bis-text-2);text-transform:none;letter-spacing:normal;font-weight:400}
-.bis-es .es-ic{width:48px;height:48px;border-radius:50%;background:var(--bis-surface-secondary-lightest);display:grid;place-items:center;color:var(--bis-text-2);font-size:18px;margin-bottom:4px}
-.bis-es b{font-size:16px;line-height:20px;font-weight:600;color:var(--bis-text-2)}
-.bis-es>span{font-size:12px;line-height:16px;max-width:40ch}
-.bis-es .bis-btn{margin-top:8px}
 </style>
 </head>
 <body>
@@ -828,7 +650,6 @@ main{padding-bottom:120px}
     <div class="rv-row"><label class="rv-lb" for="portal">Portal</label><select id="portal" aria-label="Portal state"><option value="users">With users</option><option value="none">No users</option></select></div>
     <div class="rv-row"><label class="rv-lb" for="viewer">Home banner seen by</label><select id="viewer" aria-label="Who is looking at Home"><option value="owner">The admin setting up</option><option value="other">Another admin</option></select></div>
     <div class="rv-row"><label class="rv-lb" for="ssdemo">Save badge</label><select id="ssdemo" aria-label="Save badge state"><option value="live">Live (auto)</option><option value="saving">Saving</option><option value="min12">Saved 12 min ago</option><option value="hr3">Saved 3 hours ago</option><option value="err">Couldn’t save</option></select></div>
-    <div class="rv-row"><label class="rv-lb" for="pvar">Created panel</label><select id="pvar" aria-label="Created panel option"><option value="cur">As built</option><option value="a">A · Lighter rows</option><option value="b">B · Show what's missing</option></select></div>
     <div class="rv-chips"><button class="rv-btn" id="reset" type="button">Reset prototype</button></div>
     <p class="rv-note">Everything on this page is sample data.</p>
     <div class="rv-sec">This bar</div>
@@ -898,18 +719,11 @@ setInterval(ssDraw,5000);
 /* Setup is one state per portal (D-120): it counts as started once the first crew is saved, and "Continue setup" returns to the step where the admin stopped (each step saves). */
 const isStarted=()=>S.crews.length>0&&!S.done;
 function go(r){ S.route=r; S.m=null; if(STEPS.some(s=>s[0]===r)) S.resume=r; if(location.hash!=='#/'+r) history.replaceState(null,'','#/'+r); render(); window.scrollTo(0,0); }
-/* Section message (Mika, Dec 15: replaces the in-step banners). A message about one section: type icon at the top, optional bold title, wrapping text.
-   Figma: BIS UI Library "Section Message" (set 6751:707, added Dec 15; not readable through the connector yet, so built from the documented pattern). */
-const SMI={info:'fa-circle-info',success:'fa-circle-check',warning:'fa-triangle-exclamation',error:'fa-circle-exclamation'};
-function smsg(type,title,msg,style){ return `<div class="bis-smsg ${type}" role="${type==='error'?'alert':'status'}" data-comp="Section Message · ${type}"${style?` style="${style}"`:''}><i class="fa-solid ${SMI[type]} sm-ic" aria-hidden="true"></i><div class="sm-b">${title?`<b>${title}</b>`:''}${msg?`<span>${msg}</span>`:''}</div></div>`; }
-/* Sticky right panel (Dec 15): the Created panel stays in view while the left side scrolls, but only when it fits the screen, so nothing is ever hidden */
-function stickPanels(){ document.querySelectorAll('.setup>aside.c-5').forEach(a=>{ a.classList.remove('stick'); a.classList.toggle('stick',a.offsetHeight<innerHeight-150); }); }
-addEventListener('resize',()=>stickPanels());
 function render(){
- $('#jump').value=S.route; $('#portal').value=S.portal; $('#viewer').value=S.viewer; $('#pvar').value=S.pv||'cur';
+ $('#jump').value=S.route; $('#portal').value=S.portal; $('#viewer').value=S.viewer;
  $('#nav').innerHTML=NAV.map(n=>`<button type="button" data-act="nav" data-n="${n}" id="nav-${n}"${(n==='Field'?S.route!=='home':n==='Home'&&S.route==='home')?' class="on" aria-current="page"':''}>${n}</button>`).join('')+'<button type="button" class="pinfo" aria-label="Info"><i class="fa-solid fa-square" aria-hidden="true"></i></button>';
  const v={home,welcome,crew,site,job:site,routine,fm}[S.route];
- const sc2=$('#cl2')?$('#cl2').scrollTop:0; $('#app').innerHTML=v(); foot(); bulk(); modal(); ssDraw(); if($('#cl2')) $('#cl2').scrollTop=sc2; stickPanels();
+ const sc2=$('#cl2')?$('#cl2').scrollTop:0; $('#app').innerHTML=v(); foot(); bulk(); modal(); ssDraw(); if($('#cl2')) $('#cl2').scrollTop=sc2;
 }
 
 /* ============ Home: a banner only (BisBanner) ============ */
@@ -919,7 +733,7 @@ function home(){
  /* Mika, Nov 29 (Anita found it confusing): the admin's own banner has no close X, only "Remind me next time"; the other admins' banner keeps its X */
  const started=isStarted(), other=S.viewer==='other';
  const otherBanner=`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management setup"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body"><span class="b-title">Alex Brooks is setting up Field Management</span> You can keep using your portal as usual. This message goes away when setup is done.</div><button class="b-x" type="button" aria-label="Dismiss" data-act="dismissother"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div></div>`;
- const banner=other?(S.done||S.otherOff?'':otherBanner):S.bannerOff||S.done?'':`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management">${started?'<span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span>':'<span class="bis-badge blue b-lead">NEW</span>'}<div class="b-body">${started?'<span class="b-title">Field Management setup</span> You’ve started setting up. Pick up where you stopped: your work is saved.':'<span class="b-title">Field Management</span>&nbsp; See which crews are where, what\'s been done today, using the locations and people you already have.'}</div><button class="bis-btn secondary" type="button" data-act="remind">Remind me next time</button><button class="bis-btn primary" type="button" data-act="goto" data-r="${started?S.resume:'welcome'}">${started?'Continue setup':'Set it up'}</button></div></div>`;
+ const banner=other?(S.done||S.otherOff?'':otherBanner):S.bannerOff||S.done?'':`<div class="home-banner"><div class="bis-banner" role="region" aria-label="Field Management"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">${started?'<span class="b-title">Field Management setup</span> You’ve started setting up. Pick up where you stopped: your work is saved.':'<span class="bis-badge blue">NEW</span> <span class="b-title">Field Management</span> See which crews are where, what\'s been done today, using the locations and people you already have.'}</div><button class="bis-btn primary" type="button" data-act="goto" data-r="${started?S.resume:'welcome'}">${started?'Continue setup':'Set it up'}</button><button class="bis-btn secondary" type="button" data-act="remind">Remind me next time</button></div></div>`;
  return `<div class="home-tools"><button class="bis-btn secondary-primary sm" type="button">⊕ Add Course</button><button class="bis-btn secondary-primary sm" type="button">Request Training</button><div class="home-seg"><span>All</span><span>Training</span><span>Forms</span><span>Tasks</span><span>Folders</span></div></div>${banner}
  <div class="home-bar"><span>Assigned</span><span class="o">Show Asset Forms</span></div>
  <table class="home-t"><tr><th>Training</th><th>Added</th><th>Due Date</th><th>Started</th><th>Pass Mark</th><th>Estimated Time</th><th>Segment</th><th>Materials</th><th></th></tr>${rows.map(r=>`<tr><td><a>${r[0]}</a>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${r[5]}</td><td>${r[6]}</td><td>${r[7]}</td><td>${r[8]}</td><td style="text-align:right"><span class="st ${r[9]==='Start'?'go':'re'}">${r[9]}</span></td></tr>`).join('')}</table>`;
@@ -929,7 +743,7 @@ function home(){
 function welcome(){
  const li=[['fa-location-dot','All your places and work in one list'],['fa-chart-simple','See what’s done and what’s missing today'],['fa-user-group','Know who’s working where'],['fa-mobile-screen','Your people fill it in on their phone'],['fa-repeat','Set the checks that are due, and when']];
  return `<div class="bis-grid welcome"><div class="wcard"><span class="bis-badge blue md">NEW</span><h1>Welcome to <b>Field Management</b></h1><p class="lead">See that the work in the field gets done, every day.</p>
- <div class="wlist">${li.map(([i,t])=>`<div><span class="bis-av sq base blue" data-comp="BisAvatar · icons · square · base · blue" aria-hidden="true"><i class="fa-solid ${i}"></i></span><span>${t}</span></div>`).join('')}</div>
+ <div class="wlist">${li.map(([i,t])=>`<div><i class="fa-solid ${i}" aria-hidden="true"></i><span>${t}</span></div>`).join('')}</div>
  <div class="wfoot"><button class="bis-btn primary lg" type="button" data-act="goto" data-r="crew" id="getstarted">Get started</button><span><i class="fa-regular fa-clock" aria-hidden="true"></i> About 10 minutes</span></div></div></div>`;
 }
 
@@ -947,13 +761,7 @@ function foot(){
  const f=$('#foot'), r=S.route, i=STEPS.findIndex(s=>s[0]===r);
  if(i<0&&r!=='welcome'){ f.hidden=true; return; } f.hidden=false;
  if(r==='site'||r==='job'){ const J=r==='job', st=P().sites, full=st.length&&sitesWith()===st.length, nx=J?'routine':'job', pv=J?'site':'crew', ok=full||(J&&!st.length);
-  /* Bulk add crews sits on the right at step 3, then a divider, then the skip (Mika, Dec 15): Bulk = secondary-primary (blue text), the skip = tertiary, so Continue stays the one strong button. While Bulk is on, its Done lives in the bulk bar, so the footer button hides */
-  const canMulti=P().step>=3&&st.length>1&&S.crews.length>0, mo=multiOn();
-  const skip=!J&&!st.length?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">I don’t need ${pw().many}</button>`:st.length&&!full?`<button class="bis-btn tertiary lg" type="button" data-act="goto" data-r="${nx}">${sitesWith()?'Save and add the rest later':'Add crews later'}</button>`:'';
-  const mb=canMulti&&!mo?`<button class="bis-btn secondary-primary lg multi-t" type="button" data-act="multi" aria-pressed="false"><i class="fa-solid fa-list-check" aria-hidden="true"></i> Bulk add crews</button><span class="fdiv" role="separator" aria-orientation="vertical"></span>`:'';
-  /* crews progress, from the Created panel (Dec 15): Section Message, small variant, live so screen readers hear it change */
-  const done=sitesWith(), pk=full?'success':P().tried?'error':'info', prog=P().step>=3&&st.length?`<div class="bis-smsg sm ${pk}" role="status" data-comp="Section Message · ${pk} · small"><i class="fa-solid ${full?'fa-circle-check':pk==='error'?'fa-circle-exclamation':'fa-circle-info'} sm-ic" aria-hidden="true"></i><div class="sm-b">${full?`<b>All ${st.length} ${K().lmany} have crews</b>`:`<b>${done} of ${st.length} ${K().lmany} have crews.</b> Each one needs a crew. You can add them later.`}</div></div>`:'';
-  f.innerHTML=`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="${pv}">Back</button><span class="sp"></span>${prog}${mb}${skip}<button class="bis-btn primary lg" id="cont" type="button" data-act="scont">Continue</button>`; return; }
+  f.innerHTML=`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="${pv}">Back</button><span class="sp"></span>${!J&&!st.length?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">I don’t need ${pw().many}</button>`:st.length&&!full?`<button class="bis-btn secondary lg" type="button" data-act="goto" data-r="${nx}">${sitesWith()?'Save and add the rest later':'Add crews later'}</button>`:''}<button class="bis-btn primary lg" id="cont" type="button" data-act="scont">Continue</button>`; return; }
  if(r==='routine'){ const n=S.r.list.length; f.innerHTML=`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="job">Back</button><span class="sp"></span><button class="bis-btn secondary lg" type="button" data-act="rskip">Skip for now</button><button class="bis-btn primary lg" id="cont" type="button" data-act="rcreate">${n>1?'Create '+n+' routines':'Create routine'}</button>`; return; }
  const prev=r==='welcome'?'home':i>0?STEPS[i-1][0]:'welcome', next=i>=0&&i<STEPS.length-1?STEPS[i+1][0]:null;
  f.innerHTML=r==='welcome'?`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="home">Back</button>`:`<button class="bis-btn tertiary back" type="button" data-act="goto" data-r="${prev}">Back</button><span class="sp"></span>${r==='crew'?`<button class="bis-btn primary lg" id="cont" type="button" data-act="ccont">Continue</button>`:next?`<button class="bis-btn primary lg" type="button" data-act="goto" data-r="${next}">Continue</button>`:`<button class="bis-btn primary lg" type="button" data-act="toast" data-m="That is the end of what is built so far">Finish</button>`}`;
@@ -982,62 +790,39 @@ function makeCrews(ids){ ids.forEach(id=>{ const l=LOCS.find(x=>x.id===id); if(!
 /* BisBulkBar: N selected, Select all, Clear, divider, action */
 function bulk(){
   if(multiOn()){ const p=P(), n=p.csel.size, every=p.sites.every(x=>p.csel.has(x.id));
-   $('#bulk').innerHTML=`<div class="bis-bulk-fixed wide"><div class="bis-bulkbar" role="region" aria-label="Bulk add crews"><span class="sel">${n?n+' selected':'Nothing selected'}</span>${sg('btarget',{multi:true,opts:()=>S.crews.map(x=>({v:x.id,l:x.name,t:x.members.length+(x.members.length===1?' person':' people')})),vals:()=>P().targets,set:a=>{ bSet(a); },ph:'Search crews',up:true,field:true,what:'crews',label:'Crews to add to the selected '+K().lmany,none:'No crews yet',after:()=>bCommit()})}<span class="grow"></span>${every?'':'<button class="bis-btn link" type="button" data-act="msall">Select all</button>'}${n?'<button class="bis-btn secondary" type="button" data-act="mdesel">Clear</button>':''}<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn secondary-primary bb-done" type="button" data-act="multi" aria-pressed="true"><i class="fa-regular fa-check" aria-hidden="true"></i> Done</button></div></div>`; return; } /* in Bulk add crews the bar shows even with nothing ticked, so Select all is right there (Mika, Dec 15); elsewhere it stays hidden until something is ticked */
+   $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected ${K().lmany}"><span class="sel">${n} selected</span>${sg('btarget',{multi:true,opts:()=>S.crews.map(x=>({v:x.id,l:x.name})),vals:()=>P().targets,set:a=>{ P().targets=a; },ph:'Search crews',up:true,field:true,what:'crews',label:'Crews to add to the selected '+K().lmany,none:'No crews found',after:()=>bulk()})}<span class="grow"></span>${every?'':'<button class="bis-btn link" type="button" data-act="msall">Select all</button>'}<button class="bis-btn link" type="button" data-act="mdesel">Deselect all</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="satt" type="button" data-act="msadd"${p.targets.length?'':' disabled'}>Add crews</button></div></div>`
+    :`<div class="bis-bulk-fixed"><div class="bis-bulkbar none" role="region" aria-label="Selected ${K().lmany}"><span class="sel">Nothing selected</span><span class="grow"></span><button class="bis-btn link" type="button" data-act="msall">Select all</button></div></div>`; return; }
   const n=S.route==='crew'?S.sel.size:0;
- const allOn=LOCS.filter(r=>!crewOfLoc(r.id)).every(r=>S.sel.has(r.id));
- $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected locations"><span class="sel">${n} selected</span><span class="grow"></span>${allOn?'':'<button class="bis-btn link" type="button" data-act="bulkall">Select all</button>'}<button class="bis-btn secondary" type="button" data-act="bulkclear">Clear</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" type="button" data-act="bulkmake">Create</button></div></div>`:'';
+ $('#bulk').innerHTML=n?`<div class="bis-bulk-fixed"><div class="bis-bulkbar" role="region" aria-label="Selected locations"><span class="sel">${n} selected</span><span class="grow"></span><button class="bis-btn link" type="button" data-act="bulkall">Select all</button><button class="bis-btn secondary" type="button" data-act="bulkclear">Clear</button><span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" type="button" data-act="bulkmake">Create</button></div></div>`:'';
 }
-/* Bulk add crews applies as you pick (Mika, Dec 15): a crew picked in the bar goes onto every ticked place right away; taking it out of the bar takes it
-   off again (only where this batch put it). When the crews list closes, the batch is done: one snackbar with Undo, and the ticks and the bar
-   clear, so the next places you tick start fresh and never pick up the last crews (Mika: 'anytime I let go of a selection, it shouldn't stick'). */
-function bApply(st,ids){ const p=P(); ids.forEach(c=>{ if(!st.crews.includes(c)){ st.crews.push(c); (p.badd[st.id]=p.badd[st.id]||new Set).add(c); } }); }
-function bUnapply(st,ids){ const p=P(), b=p.badd[st.id]; if(!b) return; ids.forEach(c=>{ if(b.has(c)){ st.crews=st.crews.filter(x=>x!==c); b.delete(c); } }); }
-function bSet(a){ const p=P(); if(!p.bbatch){ p.bbatch=p.sites.map(x=>[x.id,x.crews.slice()]); p.bsel=new Set(p.csel); } const prev=p.targets, add=a.filter(x=>!prev.includes(x)), rem=prev.filter(x=>!a.includes(x)); p.targets=a; const sel=p.sites.filter(x=>p.csel.has(x.id)); sel.forEach(st=>{ bApply(st,add); bUnapply(st,rem); }); bRows(); autosave(); if(sel.length&&(add.length||rem.length)){ const nm=id=>(S.crews.find(x=>x.id===id)||{}).name; announce((add.length?nm(add[0])+' added to ':nm(rem[0])+' removed from ')+sel.length+' '+(sel.length===1?K().one:K().many)); } }
-/* redraw the Created list rows only, so the bar's open list keeps its place and focus */
-function bRows(){ const old=$('#slist'); if(!old) return; const sy=(old.closest('.stick-body')||old.parentElement).scrollTop; keepFocus(()=>{ const t=document.createElement('div'); t.innerHTML=sPanel(); const nl=t.querySelector('#slist'); if(nl) old.replaceWith(nl); }); const nw=$('#slist'); if(nw){ (nw.closest('.stick-body')||nw.parentElement).scrollTop=sy; } if(typeof foot==='function') foot(); }
-function bStart(p){ p.badd={}; p.bbatch=null; p.bsel=null; }
-/* the crews list closed: finish this batch. Ticks made while it was open (the click that closed it) stay ticked for the next batch */
-function bCommit(quiet){ const p=P(), snap=p.bbatch; if(!snap){ if(!quiet) bulk(); return; } const ch=snap.filter(([id,c])=>{ const st=p.sites.find(x=>x.id===id); return st&&st.crews.join()!==c.join(); }); const names=p.targets.map(id=>(S.crews.find(x=>x.id===id)||{}).name).filter(Boolean); (p.bsel||new Set()).forEach(id=>p.csel.delete(id)); p.targets=[]; p.badd={}; p.bbatch=null; p.bsel=null; autosave(); if(!quiet) setTimeout(()=>keepFocus(render),0); /* after the click that closed the list has ticked its row */ if(ch.length) toast((names.length===1?names[0]:names.length?names.length+' crews':'Crews')+' added to '+(ch.length===1?(p.sites.find(x=>x.id===ch[0][0])||{}).name:ch.length+' '+K().many),()=>{ snap.forEach(([id,c])=>{ const st=p.sites.find(x=>x.id===id); if(st) st.crews=c; }); render(); autosave(); }); }
-function bEnd(){ const p=P(); bCommit(true); p.multi=false; p.csel.clear(); p.targets=[]; p.badd={}; SG.open=null; render(); announce('Bulk add crews closed'); }
 function bulkMake(){ const n=S.sel.size; if(!n) return; makeCrews([...S.sel]); render(); focusFirst(`input[data-act=sel][data-id="${S.tf}"]`,'#tree input'); autosave(); toast(n+(n===1?' crew created':' crews created')); }
 
 /* ============ Crew modals (create from location, create from scratch, edit) ============ */
 function openModal(m,ret){ S.ret=ret||[]; S.m=Object.assign({members:[],sup:[],membersq:'',supq:'',open:null,hl:{members:0,sup:0},name:''},m); modal(); const n=$('#mName'); if(n){ n.focus(); n.select(); } }
 function closeModal(){ S.m=null; SG.open=null; modal(); focusFirst(S.ret); }
 const chipHtml=(id,key)=>`<span class="bis-chip pill">${esc(user(id).n)}<button type="button" aria-label="Remove ${esc(user(id).n)}" data-act="unpick" data-k="${key}" data-id="${id}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`;
-/* BisSelect (multiple, list mode): crew members and supervisors. Full keyboard, see KEYBOARD */
-const pickerHtml=(m,key,label)=>sg('pk-'+key,{multi:true,field:true,list:true,opts:()=>USERS.map(u=>({v:u.id,l:u.n,t:u.l})),vals:()=>m[key],set:a=>{ m[key]=a.slice(); const c=$('#mcount'); if(c&&key==='members') c.textContent=m.members.length; },ph:'Search people',what:'people',label,listLabel:key==='members'?'Picked crew members':'Picked supervisors',listEmpty:key==='members'?'No crew members added yet':'No supervisors added yet',listSub:key==='members'?'Search for the people who work in this crew.':'Search for the people responsible for it.',listIcon:key==='members'?'fa-user-plus':'fa-user-shield',none:'No people in your portal yet',after:()=>{ const c=$('#mcount'); if(c) c.textContent=m.members.length; sgRedraw('pk-'+key); }});
-/* Unsaved changes in any dialog (Mika, Dec 15; same pattern as the main chat's Assign Form): with changes, a click outside, Esc or × doesn't close.
-   A warning Section Message at the top of the body offers the dialog's own save button (secondary) and "Close without saving" (link). Cancel stays the plain way out.
-   The first draw of a dialog keeps a snapshot; "changed" = the dialog's data differs from it (open lists, search text and the like don't count). */
-const MVOL=new Set(['open','hl','membersq','supq','q','warn','snap','err','nameErr','f','hide','ctf','lvErr','cat','lv','sel','showOpt','tried','ret']);
-function mSnapOf(m){ if(!m||m.kind==='done') return ''; if(m.kind==='rt') return rtSnap(m); if(m.kind==='imp') return JSON.stringify(m.lvl); const o={}; Object.keys(m).sort().forEach(k=>{ if(!MVOL.has(k)){ const v=m[k]; o[k]=v instanceof Set?[...v]:v; } }); return JSON.stringify(o); }
-const mDirty=()=>!!S.m&&S.m.snap!==undefined&&mSnapOf(S.m)!==S.m.snap;
-function modal(){ modalRaw(); if(S.m&&S.m.snap===undefined) S.m.snap=mSnapOf(S.m); mWarnPaint(); }
-function mWarnPaint(){ const b=$('#modal .bis-modal-b'); if(!b) return; const old=b.querySelector(':scope>.mwarn'); if(old) old.remove(); if(!S.m||!S.m.warn||!mDirty()) return; const p=$('#modal .bis-modal-f .bis-btn.primary'), lb=p?p.textContent.trim():'Save';
- b.insertAdjacentHTML('afterbegin',`<div class="mwarn">${smsg('warning','Your changes aren’t saved yet',`Choose ${esc(lb)} to keep them. If you close now, they’ll be lost.<span class="sm-bt"><button class="bis-btn secondary sm" id="mWarnSave" type="button" data-act="mwsave">${esc(lb)}</button><button class="bis-btn link sm" type="button" data-act="mwdiscard">Close without saving</button></span>`)}</div>`); }
-function mGuard(){ if(!mDirty()) return false; S.m.warn=true; mWarnPaint(); const b=$('#modal .bis-modal-b'); if(b) b.scrollTop=0; focusFirst('#mWarnSave'); announce('Your changes aren’t saved yet'); return true; }
-function modalRaw(){
+/* BisSelect (multiple, combobox, chips): full keyboard, see KEYBOARD */
+const pickerHtml=(m,key,label)=>sg('pk-'+key,{multi:true,field:true,opts:()=>USERS.map(u=>({v:u.id,l:u.n,t:u.l})),vals:()=>m[key],set:a=>{ m[key]=a.slice(); const c=$('#mcount'); if(c&&key==='members') c.textContent=m.members.length; },ph:'Search users to add…',what:'users',label,list:true,listLabel:key==='members'?'Selected crew members':'Selected supervisors',listEmpty:key==='members'?'No crew members added yet':'No supervisors added yet',listIcon:key==='members'?'fa-user-plus':'fa-user-shield',none:'No people found',after:()=>{ const c=$('#mcount'); if(c) c.textContent=m.members.length; sgRedraw('pk-'+key); }});
+function modal(){
  const m=S.m, box=$('#modal'); if(!m){ box.innerHTML=''; return; }
  if(m.kind==='done') return doneModal();
  if(m.kind==='imp') return impModal();
  if(m.kind==='site') return siteModal();
- if(m.kind==='rt') return rtModal();
  const loc=m.locId&&LOCS.find(l=>l.id===m.locId), linked=!!loc;
  const title=m.type==='edit'?'Edit crew':linked?'Create crew from location':'Create crew';
  const picker=(k,l)=>pickerHtml(m,k,l);
  /* D-130: members of a crew made from a location start as a one-time copy of that location; add or remove like any crew, and it never changes the location */
- const members=linked?`<div class="bis-label">Crew members <span class="bis-counter" id="mcount">${m.members.length}</span><button type="button" class="ltip" data-tip="Starts with the people in ${esc(loc.n)}. Adding or removing people here does not change ${esc(loc.n)}. Deactivated users are not included." aria-label="Starts with the people in ${esc(loc.n)}. Adding or removing people here does not change ${esc(loc.n)}. Deactivated users are not included."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>${picker("members","Search users to add as crew members")}`
-  :`<div class="bis-label">Crew members <span class="bis-counter" id="mcount">${m.members.length}</span><button type="button" class="ltip" data-tip="Anyone in your portal. One person can join many crews." aria-label="Anyone in your portal. One person can join many crews."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>${picker('members','Search users to add as crew members')}`;
+ const members=linked?`<div class="bis-label">Crew members <span class="bis-counter" id="mcount">${m.members.length}</span></div><p class="bis-help">Starts with the people in ${esc(loc.n)}. Adding or removing people here does not change ${esc(loc.n)}. Deactivated users are not included.</p>${picker("members","Search users to add as crew members")}`
+  :`<div class="bis-label">Crew members <span class="bis-counter" id="mcount">${m.members.length}</span></div><p class="bis-help">Anyone in your portal. One person can join many crews.</p>${picker('members','Search users to add as crew members')}`;
  box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid fa-helmet-safety lead" aria-hidden="true"></i><span id="mTitle">${title}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
  <div class="bis-modal-b"><div class="mgrid"><div class="bis-field"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input"><input id="mName" value="${esc(m.name)}" maxlength="${NMAX}" aria-required="true" aria-describedby="mNameErr" autocomplete="off"></div>${nameMeta()}</div><div>${linked?`<div class="bis-label">Location</div><span class="hint"><span class="loc-chip" tabindex="0" aria-describedby="loc-tip"><span class="dot" style="background:${LC[Math.min(loc.d,4)]}"></span>${esc(loc.n)}</span><span class="bis-tip" id="loc-tip" role="tooltip">From your location hierarchy: ${esc(loc.path)}</span></span>`:''}</div>
- <div>${members}</div><div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span><button type="button" class="ltip" data-tip="Who is responsible for this crew" aria-label="Who is responsible for this crew"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>${picker('sup','Search users to add as supervisors')}</div></div></div>
+ <div>${members}</div><div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span></div><p class="bis-help">Who is responsible for this crew</p>${picker('sup','Search users to add as supervisors')}</div></div></div>
  <div class="bis-modal-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${m.name.trim()?'':' disabled'}>${m.type==='edit'?'Save':'Create'}</button></div></div></div>`;
  nameUi();
 }
 /* Names (D-124): unique ignoring capitals and trailing spaces, up to 60 characters, with a counter. The Create/Save button waits until the name is fine. */
 const nameMeta=()=>`<div class="nmeta"><span class="nerr" id="mNameErr" role="alert" hidden><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <span></span></span><span class="bis-count" id="mCount" aria-hidden="true">0/${NMAX}</span></div>`;
-function nameInfo(){ const m=S.m; if(!m||m.kind==='imp'||m.kind==='done') return null; if(m.kind==='site') return {list:m.job?S.j.sites:S.s.sites,id:m.siteId,noun:m.job?'job':pw().lone}; if(m.kind==='rt') return {list:S.r.list,id:m.rid,noun:'routine'}; return {list:S.crews,id:m.crewId,noun:'crew'}; }
+function nameInfo(){ const m=S.m; if(!m||m.kind==='imp'||m.kind==='done') return null; if(m.kind==='site') return {list:m.job?S.j.sites:S.s.sites,id:m.siteId,noun:m.job?'job':pw().lone}; return {list:S.crews,id:m.crewId,noun:'crew'}; }
 function nameMsg(){ const i=nameInfo(); if(!i) return ''; const v=S.m.name.trim(); if(v.length>NMAX) return 'A name can be up to '+NMAX+' characters. This one has '+v.length+'.'; if(v&&nameCount(i.list,v,i.id)) return 'A '+i.noun+' named “'+v+'” already exists.'; return ''; }
 function nameUi(){ if(!S.m) return; const msg=nameMsg(), b=$('#mSave'); if(b) b.disabled=!saveOk(); const e=$('#mNameErr'); if(e){ e.hidden=!msg; e.querySelector('span').textContent=msg; } const inp=$('#mName'); if(inp){ inp.parentElement.classList.toggle('invalid',!!msg); inp.setAttribute('aria-invalid',!!msg); } const c=$('#mCount'); if(c){ c.textContent=S.m.name.length+'/'+NMAX; c.classList.toggle('over',S.m.name.trim().length>=NMAX); } }
 const mrowsOld=q=>{ const l=S.m.members.filter(id=>user(id).n.toLowerCase().includes(q)||user(id).l.includes(q)); return l.length?l.map(id=>`<div><span>${esc(user(id).n)}</span><span class="bis-login">${esc(user(id).l)}</span></div>`).join(''):`<div class="bis-empty embedded compact"><span class="e-ic"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="e-t">No people found</div><div class="e-d">Nothing matches “${esc(q)}”.</div></div>`; };
@@ -1062,7 +847,6 @@ function unpick(key,id){ const m=S.m; m[key]=m[key].filter(x=>x!==id); announce(
 function saveModal(){
  if(S.m.kind==='imp') return impCreate();
  if(S.m.kind==='site') return siteSave();
- if(S.m.kind==='rt') return rtSave();
  const m=S.m, name=m.name.trim(); if(!name||nameMsg()) return;
  let fallback;
  if(m.type==='edit'){ const c=S.crews.find(x=>x.id===m.crewId); c.name=name; c.sup=m.sup.slice(); c.members=m.members.slice(); toast('Crew saved'); }
@@ -1071,8 +855,7 @@ function saveModal(){
 }
 /* toast with an optional Undo (BisSnackbar action); Ctrl/Cmd+Z does the same while it shows */
 let tt, UNDO=null;
-/* Dec 15 (round 3, from the pre-release Storybook BisSnackbar, surface style): optional bold title, the X on the title row, and a 4px countdown bar along the bottom */
-function toast(msg,undo,kind,title){ UNDO=undo||null; const ms=kind==='err'?6000:undo?7000:5000, x='<button class="sn-x" type="button" data-act="toastx" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button>'; $('#toast').innerHTML=`<div class="bis-snack${kind==='err'?' err':''}" role="status" data-comp="BisSnackbar · surface"><i class="${kind==='err'?'fa-solid fa-circle-exclamation':'fa-regular fa-circle-check'} sn-i" aria-hidden="true"></i><div class="sn-b"><div class="sn-h">${title?`<b>${esc(title)}</b>`:`<span>${esc(msg)}</span>`}${x}</div>${title?`<span>${esc(msg)}</span>`:''}${undo?'<button class="bis-btn link" type="button" data-act="undo">Undo</button>':''}</div><div class="sn-p" aria-hidden="true"><i style="animation-duration:${ms}ms"></i></div></div>`; announce((title?title+'. ':'')+msg+(undo?'. Press Control Z to undo':'')); clearTimeout(tt); tt=setTimeout(()=>{ $('#toast').innerHTML=''; UNDO=null; },ms); }
+function toast(msg,undo,kind){ UNDO=undo||null; $('#toast').innerHTML=`<div class="bis-snack${kind==='err'?' err':''}" role="status"><i class="${kind==='err'?'fa-solid fa-circle-exclamation':'fa-regular fa-circle-check'} sn-i" aria-hidden="true"></i><div class="sn-b"><span>${esc(msg)}</span>${undo?'<button class="bis-btn link" type="button" data-act="undo">Undo</button>':''}</div><button class="sn-x" type="button" data-act="toastx" aria-label="Close"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>`; announce(msg+(undo?'. Press Control Z to undo':'')); clearTimeout(tt); tt=setTimeout(()=>{ $('#toast').innerHTML=''; UNDO=null; },kind==='err'?6000:undo?7000:3000); }
 function runUndo(){ if(!UNDO) return; const u=UNDO; UNDO=null; $('#toast').innerHTML=''; u(); }
 /* Remove a crew or a Site (Mika, Nov 22): gone at once, Undo in the snackbar */
 /* D-119 and D-125: every removal is held 7 seconds with Undo (button or Ctrl/Cmd+Z); the prototype hides it at once and Undo puts it back. Removing a crew, Site or Job also takes it out of every routine's "Applies to" (the stale chip bug); Undo puts the chip back. */
@@ -1152,55 +935,26 @@ const sitesWith=()=>P().sites.filter(x=>x.crews.length).length;
 const attachedTo=cid=>P().sites.filter(x=>x.crews.includes(cid));
 const sChip=(label,attrs,aria)=>`<span class="bis-chip sm pill">${esc(label)}<button type="button" ${attrs} aria-label="${aria}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`;
 
-/* BisSelect (Dec 15, the DS operator's hand-off of Mika's picker components; Figma UI Library 6816:38801, FM 954:17611). Same look and behaviour as
-   the web prototype (4-concepts/web-w1-src/pickers.js, FM - Prototype Pt.18), drawn with this file's markup. One open list at a time; keyboard in the KEYBOARD section.
-   - Chevron on every select, no magnifier. Typed text, or chips, show a clear (circled x) + divider + chevron.
-   - single: plain (the field is a button) or typed (search:true); the picked option has a check on the right.
-   - multiple, chip mode (field:true): picks are dismissible chips in the field. Used for crews and "Applies to".
-   - multiple, list mode (field:true, list:true): picks sit under the field as rows with a bin; nothing picked = an empty state. Used for people.
-   - multiple: checkbox on the left; picks pinned to the top when the list opens (never reordered while open); a close x in the popover header;
-     no footer: picks are live. Load more at the end of the scrolling list, 10 at a time. Esc, Tab or a click elsewhere closes.
-   c: {opts:()=>[{v,l,t}], multi, val|vals, set, after, ph, label, what, none, noneSub, field, search, list, listLabel, listEmpty, listSub, listIcon,
-       up, full, compact, disabled, invalid, next, err (one message under the field)} */
-const SG={open:null,hl:-1,q:'',shown:10,order:null}, SGD={}, SG_PAGE=10;
-const sgCbx=on=>`<span class="bs-cbx${on?' on':''}" aria-hidden="true">${on?'<i class="fa-solid fa-check"></i>':''}</span>`;
-const sgHl=(s,q)=>{ s=esc(s); if(!q) return s; const e=esc(q), i=s.toLowerCase().indexOf(e.toLowerCase()); return i<0?s:s.slice(0,i)+'<mark>'+s.slice(i,i+e.length)+'</mark>'+s.slice(i+e.length); };
-/* Empty state, base size (DS Empty State; the web prototype's emptyState size 'base') */
-const bisEs=(ic,t,s,btn)=>`<div class="bis-es" role="status"><span class="es-ic"><i class="fa-solid ${ic}" aria-hidden="true"></i></span><b>${t}</b>${s?`<span>${s}</span>`:''}${btn||''}</div>`;
-const sgFiltered=id=>{ const c=SGD[id], q=SG.q.trim().toLowerCase(); let o=c.opts(); if(SG.open===id&&SG.order){ const ix=new Map(SG.order.map((v,i)=>[v,i])), at=x=>ix.has(String(x.v))?ix.get(String(x.v)):1e9; o=o.slice().sort((a,b)=>at(a)-at(b)); } return o.filter(x=>!q||(x.l+' '+(x.t||'')).toLowerCase().includes(q)); };
-function sgList(id){ const c=SGD[id], o=sgFiltered(id), vis=o.slice(0,SG.shown), q=SG.q.trim(); SG.hl=Math.max(-1,Math.min(SG.hl,vis.length-1));
- if(!o.length) return q?bisEs('fa-magnifying-glass',`No ${esc(c.what||'results')} match “${esc(q)}”`,'Check the spelling or try another name.'):bisEs('fa-circle-info',esc(c.none||'Nothing to choose yet'),esc(c.noneSub||''));
- const on=x=>c.multi?c.vals().map(String).includes(String(x.v)):String(x.v)===String(c.val());
- return vis.map((x,i)=>`<div class="bs-o${on(x)?' on':''}${i===SG.hl?' act':''}" role="option" id="sgo-${id}-${i}" aria-selected="${on(x)}" data-act="sgpick" data-id="${id}" data-v="${esc(String(x.v))}">${c.multi?sgCbx(on(x)):''}<span class="nm">${sgHl(x.l,q)}</span>${x.t?`<small class="sgt">${esc(x.t)}</small>`:''}${!c.multi&&on(x)?'<i class="fa-solid fa-check tick" aria-hidden="true"></i>':''}</div>`).join('')
-  +(o.length>vis.length?`<button type="button" class="bs-more" data-act="sgmore" data-id="${id}" tabindex="-1">Load more</button>`:''); }
+/* BisSelect (single, with optional search): one open list at a time; keyboard in the KEYBOARD section */
+const SG={open:null,hl:0,q:''}, SGD={};
+const sgFiltered=id=>{ const c=SGD[id], q=SG.q.toLowerCase(); return c.opts().filter(o=>!q||o.l.toLowerCase().includes(q)); };
+function sgList(id){ const c=SGD[id], o=sgFiltered(id); SG.hl=Math.max(0,Math.min(SG.hl,o.length-1));
+ return o.length?o.map((x,i)=>{ const cur=c.multi?c.vals().map(String).includes(String(x.v)):String(x.v)===String(c.val()); return `<div class="opt${i===SG.hl?' hl':''}" role="option" id="sgo-${id}-${i}" aria-selected="${cur}" data-act="sgpick" data-id="${id}" data-v="${esc(String(x.v))}"><span>${esc(x.l)}</span>${x.t?`<span class="sgt">${esc(x.t)}</span>`:''}${cur?'<i class="fa-solid fa-check ck" aria-hidden="true"></i>':''}</div>`; }).join(''):`<div class="none" role="option" aria-disabled="true"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><span>${c.none||'Nothing found'}</span></div>`; }
 /* People list (Mika, Nov 24, photos 1-2): the shared pattern for crew members and supervisors. Search field adds people; the picks sit below as a list, name + username + trash. Locked = same list, no trash, muted (crews made from a location). Stand-in for BisListBox + the proposed List item (B28). */
 const peopleList=(ids,o)=>{ const n=ids.length; return `<ul class="plist${o.rm?'':' locked'}" id="pl-${o.key}" aria-label="${esc(o.label||'People')}"${o.rm?'':' tabindex="0"'}>${n?ids.map(id=>`<li class="pli"><span class="pn">${esc(user(id).n)}</span><span class="bis-login">${esc(user(id).l)}</span>${o.rm?`<button type="button" class="pdel" data-act="sgrm" data-id="${o.key}" data-v="${id}" aria-label="Remove ${esc(user(id).n)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>`:''}</li>`).join(''):`<li class="pempty"><i class="fa-solid ${o.icon||'fa-user-plus'}" aria-hidden="true"></i><span>${esc(o.empty||'No one added yet')}</span></li>`}</ul>`; };
-/* typed BisSelect: multiple (chips or list mode), or single with search */
-function sgField(id,c){ const o=c.opts(), open=SG.open===id, mv=c.multi?c.vals():[], chipMode=c.multi&&!c.list, find=v=>o.find(y=>String(y.v)===String(v));
- const cur=c.multi?null:find(c.val()), q=open?SG.q:'', filled=!!q.trim()||(chipMode&&mv.length>0);
- const chips=chipMode?mv.map(v=>{ const x=find(v); return x?sChip(x.l,`data-act="sgrm" data-id="${id}" data-v="${esc(String(v))}"`,`Remove ${esc(x.l)}`):''; }).join(''):'';
- const field=`<div class="bs-f${open?' on':''}${c.invalid?' bad':''}" data-act="sgfopen" data-id="${id}">${chips}<input class="sgq" id="sgb-${id}" type="text" role="combobox" aria-haspopup="listbox" aria-expanded="${open}" aria-controls="sgl-${id}" aria-autocomplete="list" aria-label="${esc(c.label||'')}" placeholder="${chipMode&&mv.length?'':esc(c.ph||'Search')}" value="${esc(open?q:(cur?cur.l:''))}" data-sgq="${id}" data-act="sgfopen" data-id="${id}" autocomplete="off"${c.invalid?' aria-invalid="true"':''}><span class="bs-tr"><button type="button" class="bs-x" data-act="sgclear" data-id="${id}" tabindex="-1" aria-label="Clear"${filled?'':' hidden'}><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button><span class="bs-dv"${filled?'':' hidden'}></span><button type="button" class="bs-ch" data-act="sgchev" data-id="${id}" tabindex="-1" aria-label="${open?'Close':'Open'} list"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button></span></div>`;
- const head=c.multi?`<div class="bs-ph" data-custom="Popover header with close (Mika, Dec 15)"><span>${mv.length?mv.length+' selected':'Choose '+(c.what||'items')}</span><button type="button" class="bs-close" data-act="sgdone" data-id="${id}" tabindex="-1" aria-label="Close list" title="Close (Esc)"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></div>`:'';
- const pop=`<div class="bs-pop"${open?'':' hidden'}>${head}<div class="sgl" id="sgl-${id}" role="listbox"${c.multi?' aria-multiselectable="true"':''} aria-label="${esc(c.label||'Options')}">${open?sgList(id):''}</div></div>`;
- const pre=c.pre?c.pre():'';
- const picks=c.list?`<ul class="bs-pk" id="pl-${id}" aria-label="${esc(c.listLabel||c.label||'Picked')}">${pre}${mv.length?mv.map(v=>{ const x=find(v); return x?`<li class="bs-row"><span class="nm">${esc(x.l)}</span>${x.t?`<small class="sgt">${esc(x.t)}</small>`:''}<button type="button" class="bs-rm" data-act="sgrm" data-id="${id}" data-v="${esc(String(v))}" aria-label="Remove ${esc(x.l)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></li>`:''; }).join(''):pre?'':`<li class="bs-pk-e">${bisEs(c.listIcon||'fa-user-plus',esc(c.listEmpty||'Nothing added yet'),esc(c.listSub||''))}</li>`}</ul>`:'';
- const comp=c.multi?(c.list?'BisSelect · multiple, list mode':'BisSelect · multiple, chips'):'BisSelect · single, search';
- return `<div class="bsel field${c.list?' list':''}${chipMode?' chipmode':''}${c.up?' up':''}${c.invalid?' invalid':''}" data-sg="${id}" data-comp="${comp}"><div class="sgrel">${field}${pop}</div>${picks}${c.err?`<div class="bs-err" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> ${esc(c.err)}</div>`:''}</div>`; }
-function sg(id,c){ SGD[id]=c; if(c.field||c.search) return sgField(id,c);
- const o=c.opts(), open=SG.open===id, cur=o.find(x=>String(x.v)===String(c.val()));
- return `<div class="bsel${c.full?' full':''}${c.compact?' compact':''}${c.up?' up':''}${c.next?' next':''}${c.invalid?' invalid':''}" data-sg="${id}" data-comp="BisSelect · single"><div class="sgrel"><button type="button" class="bs-f bs-btn${open?' on':''}${c.invalid?' bad':''}" id="sgb-${id}" role="combobox" aria-haspopup="listbox" aria-expanded="${open}" aria-controls="sgl-${id}"${c.label?` aria-label="${esc(c.label)}${cur?': '+esc(cur.l):''}"`:''} data-act="sgopen" data-id="${id}"${c.disabled?' disabled':''}><span class="bs-v${cur?'':' bs-none'}">${esc(cur?cur.l:(c.ph||'Select'))}</span><span class="bs-ch"><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></span></button><div class="bs-pop"${open?'':' hidden'}><div class="sgl" id="sgl-${id}" role="listbox" aria-label="${esc(c.label||'Options')}">${open?sgList(id):''}</div></div></div>${c.err?`<div class="bs-err" role="alert"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i> ${esc(c.err)}</div>`:''}</div>`; }
-function sgRedraw(id){ const w=document.querySelector(`[data-sg="${id}"]`); if(!w) return; const had=document.activeElement&&document.activeElement.id, sl=w.querySelector('.sgl'), st=sl?sl.scrollTop:0; w.outerHTML=sg(id,SGD[id]); const nl=document.querySelector(`[data-sg="${id}"] .sgl`); if(nl) nl.scrollTop=st; if(had){ const n=document.getElementById(had); if(n){ n.focus(); if(n.setSelectionRange&&n.type==='text') n.setSelectionRange(n.value.length,n.value.length); } } }
-function sgListRedraw(id){ const l=$('#sgl-'+id); if(l) l.innerHTML=sgList(id); const a=document.getElementById(`sgo-${id}-${SG.hl}`), f=document.getElementById('sgb-'+id); if(f){ if(a) f.setAttribute('aria-activedescendant',a.id); else f.removeAttribute('aria-activedescendant'); } if(a&&a.scrollIntoView) a.scrollIntoView({block:'nearest'}); }
-/* on open: picks pinned to the top (multiple), the list shows 10, nothing highlighted until you type or press an arrow (single: the picked one) */
-function sgOpen(id){ if(SG.open&&SG.open!==id){ const p=SG.open; SG.open=null; sgRedraw(p); } const c=SGD[id]; if(!c||c.disabled) return; SG.open=id; SG.q=''; SG.shown=SG_PAGE; SG.dirty=false;
- if(c.multi){ const on=c.vals().map(String), o=c.opts(); SG.order=[...o.filter(x=>on.includes(String(x.v))),...o.filter(x=>!on.includes(String(x.v)))].map(x=>String(x.v)); SG.hl=-1; }
- else { SG.order=null; SG.hl=c.opts().findIndex(x=>String(x.v)===String(c.val())); if(SG.hl>=SG.shown) SG.shown=(Math.floor(SG.hl/SG_PAGE)+1)*SG_PAGE; }
- sgRedraw(id); const f=document.getElementById('sgb-'+id); if(f) f.focus(); sgListRedraw(id); }
-/* multiple: picks are live; the page catches up when the list closes (x, Esc, Tab, click elsewhere). c.after(refocus) */
-function sgClose(id,refocus){ if(SG.open!==id) return; const c=SGD[id]; SG.open=null; SG.q=''; SG.order=null; SG.hl=-1; const dirty=SG.dirty; SG.dirty=false; if(c.multi&&dirty&&c.after) c.after(!!refocus); else sgRedraw(id); if(refocus){ const b=document.getElementById('sgb-'+id); if(b) b.focus(); } }
-function sgPick(id,v){ const c=SGD[id]; if(c.multi){ const cur=c.vals().slice(), i=cur.map(String).indexOf(String(v)); if(i>=0) cur.splice(i,1); else { const o=c.opts().find(x=>String(x.v)===String(v)); cur.push(o?o.v:v); } c.set(cur); SG.dirty=true; SG.hl=sgFiltered(id).slice(0,SG.shown).findIndex(x=>String(x.v)===String(v)); sgRedraw(id); sgListRedraw(id); return; }
- SG.open=null; SG.q=''; SG.order=null; SG.hl=-1; c.set(v); if(c.after) c.after(); else sgRedraw(id); const b=document.getElementById('sgb-'+id); if(b) b.focus(); }
-function sgPickHl(id){ if(SG.hl<0) return; const o=sgFiltered(id)[SG.hl]; if(o) sgPick(id,o.v); }
+/* BisSelect multi combobox (Mika, Nov 24, from Storybook input-selection-bisselect-select--multi-combobox): picks are BisChip dismissible INSIDE the field, you type in the same field, Enter or click toggles and the list stays open (query kept), no Cancel/Done, Backspace on an empty query removes the last chip, Esc, Tab or a click elsewhere closes, clear-all icon when there are picks. Stand-in until the DS has it: nothing new, it follows BisSelect. */
+function sgField(id,c){ const o=c.opts(), open=SG.open===id, mv=c.vals();
+ const chips=c.list?'':mv.map(v=>{ const x=o.find(y=>String(y.v)===String(v)); return x?sChip(x.l,`data-act="sgrm" data-id="${id}" data-v="${esc(String(v))}"`,`Remove ${esc(x.l)}`):''; }).join('');
+ return `<div class="bis-sg field${c.up?' up':''}${c.list?' withlist':''}" data-sg="${id}">${c.list?'<div class="plbox">':''}<div class="sgrel"><div class="selbox${open?' open':''}" data-act="sgfopen" data-id="${id}">${chips}<input class="sgq" id="sgb-${id}" type="text" role="combobox" aria-haspopup="listbox" aria-expanded="${open}" aria-controls="sgl-${id}" aria-autocomplete="list" aria-label="${esc(c.label||'')}" placeholder="${mv.length&&!c.list?'':esc(c.ph||'Search')}" value="${open?esc(SG.q):''}" data-sgq="${id}" data-act="sgfopen" data-id="${id}" autocomplete="off">${mv.length&&!c.list?`<button type="button" class="sgclr" data-act="sgclear" data-id="${id}" aria-label="Clear all"><i class="fa-regular fa-circle-xmark" aria-hidden="true"></i></button>`:'<i class="fa-solid fa-magnifying-glass sgchev" aria-hidden="true"></i>'}</div><div class="sgp"${open?'':' hidden'}><div class="sgl" id="sgl-${id}" role="listbox" aria-multiselectable="true" aria-label="${esc(c.label||'Options')}">${open?sgList(id):''}</div>${open?`<div class="sgf"><button class="bis-btn tertiary sm" type="button" data-act="sgcancel" data-id="${id}">Cancel</button><button class="bis-btn primary sm" type="button" data-act="sgdone" data-id="${id}">Accept</button></div>`:''}</div></div>${c.list?peopleList(mv,{key:id,label:c.listLabel||c.label,rm:true,empty:c.listEmpty,icon:c.listIcon})+'</div>':''}</div>`; }
+function sg(id,c){ SGD[id]=c; if(c.field) return sgField(id,c); const o=c.opts(), open=SG.open===id, mv=c.multi?(open&&SG.draft?SG.draft:c.vals()):null, cur=c.multi?(mv.length?{l:c.sum?c.sum(mv):mv.length+' selected'}:null):o.find(x=>String(x.v)===String(c.val()));
+ return `<div class="bis-sg${c.up?' up':''}${c.full?' full':''}${c.compact?' compact':''}${c.pill?' pillsel':''}${c.next?' next':''}${c.invalid?' invalid':''}" data-sg="${id}"><button type="button" class="sgb" id="sgb-${id}" role="combobox" aria-haspopup="listbox" aria-expanded="${open}" aria-controls="sgl-${id}"${c.label?` aria-label="${esc(c.label)}${cur?': '+esc(cur.l):''}"`:''} data-act="sgopen" data-id="${id}"${c.disabled?' disabled':''}><span class="${cur?'':'sgph'}">${esc(cur?cur.l:(c.ph||'Select'))}</span><i class="fa-solid fa-chevron-down" aria-hidden="true"></i></button><div class="sgp"${open?'':' hidden'}>${c.search?`<div class="bis-input"><input class="sgq" id="sgq-${id}" type="text" role="combobox" aria-expanded="true" aria-controls="sgl-${id}" aria-autocomplete="list" aria-label="Search ${esc(c.what||'')}" placeholder="Search ${esc(c.what||'')}" value="${esc(SG.q)}" data-sgq="${id}" autocomplete="off"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>`:''}<div class="sgl" id="sgl-${id}" role="listbox" aria-label="${esc(c.label||'Options')}">${open?sgList(id):''}</div>${c.multi?`<div class="sgf"><button class="bis-btn tertiary sm" type="button" data-act="sgcancel" data-id="${id}">Cancel</button><button class="bis-btn primary sm" type="button" data-act="sgdone" data-id="${id}">Done</button></div>`:''}</div></div>`; }
+function sgRedraw(id){ const w=document.querySelector(`[data-sg="${id}"]`); if(!w) return; const had=document.activeElement&&document.activeElement.id, sl=w.querySelector('.sgl'), st=sl?sl.scrollTop:0; w.outerHTML=sg(id,SGD[id]); const nl=document.querySelector(`[data-sg="${id}"] .sgl`); if(nl) nl.scrollTop=st; if(had){ const n=document.getElementById(had); if(n) n.focus(); } }
+function sgListRedraw(id){ const l=$('#sgl-'+id); if(l) l.innerHTML=sgList(id); const a=document.getElementById(`sgo-${id}-${SG.hl}`), f=document.getElementById('sgq-'+id)||document.getElementById('sgb-'+id); if(f){ if(a) f.setAttribute('aria-activedescendant',a.id); else f.removeAttribute('aria-activedescendant'); } if(a&&a.scrollIntoView) a.scrollIntoView({block:'nearest'}); }
+function sgOpen(id){ if(SG.open&&SG.open!==id){ const p=SG.open; SG.open=null; sgRedraw(p); } SG.open=id; SG.q=''; const c=SGD[id]; SG.dirty=false; if(c.multi) SG.snap=c.vals().slice(); SG.hl=c.multi?0:Math.max(0,c.opts().findIndex(x=>String(x.v)===String(c.val()))); sgRedraw(id); const f=document.getElementById('sgq-'+id)||document.getElementById('sgb-'+id); if(f) f.focus(); sgListRedraw(id); }
+/* multiple: picks are live (like BisSelect); the page catches up when the list closes (Esc, Tab, click elsewhere). c.after(refocus) */
+function sgClose(id,refocus,revert){ if(SG.open!==id) return; const c=SGD[id]; if(revert&&SG.snap){ c.set(SG.snap.slice()); SG.dirty=true; } SG.open=null; SG.q=''; const dirty=SG.dirty; SG.dirty=false; if(c.multi&&dirty&&c.after) c.after(!!refocus); else sgRedraw(id); if(refocus){ const b=document.getElementById('sgb-'+id); if(b) b.focus(); } }
+function sgPick(id,v){ const c=SGD[id]; if(c.multi){ const cur=c.vals().slice(), i=cur.map(String).indexOf(String(v)); if(i>=0) cur.splice(i,1); else { const o=c.opts().find(x=>String(x.v)===String(v)); cur.push(o?o.v:v); } c.set(cur); SG.dirty=true; sgRedraw(id); sgListRedraw(id); return; } SG.open=null; c.set(v); if(c.after) c.after(); const b=document.getElementById('sgb-'+id); if(b) b.focus(); }
+function sgPickHl(id){ const o=sgFiltered(id)[SG.hl]; if(o) sgPick(id,o.v); }
 
 /* Collapse type="step": done (check + Change), active (open), locked */
 function acc(n,title,status,body,inv){
@@ -1220,7 +974,7 @@ function sLevels(){
   return `<li class="trow" data-i="${i}" style="--d:${d};--tc:${tCol(d)};--eh:${par>=0?(i-par)*44-18:0}px"${par>=0?' data-nested="1"':''}>${lv>1?`<button type="button" class="tgrip" id="tg-${i}" data-act="tgrip" aria-label="Move ${esc(nm)}. Press the up or down arrow key to move it, or drag." tabindex="0"><i class="fa-solid fa-grip-vertical" aria-hidden="true"></i></button>`:''}${sel}<span class="tbtns">${tb('tout','fa-outdent',d>0,'Move '+esc(nm)+' out','It is already on its own.')}${tb('tin','fa-indent',canIn(i),'Nest '+esc(nm)+' inside the type above',inWhy(i))}<button type="button" class="ed rm tdel" data-act="stype-rm" data-i="${i}" id="trm-${i}" aria-label="Remove ${esc(nm)}${rmWhy?'. '+esc(rmWhy):''}"${rmWhy?` aria-disabled="true" data-tip="${esc(rmWhy)}"`:''}><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></span></li>`; });
  return `<p class="ssub">Add up to 3 types. Indent a type to nest it inside the one above.</p>
  <ul class="tlist${lv>1?' canDrag':''}" id="tlist" aria-label="Types of place">${rows.join('')}</ul>
- ${lv<3&&p.sites.length?smsg('info','',`You have room for ${3-lv} more ${3-lv===1?'type':'types'} of place (up to 3 in all). Add ${3-lv===1?'it':'them'} here, or later in Settings.`,'margin-top:12px'):''}
+ ${lv<3&&p.sites.length?`<div class="bis-banner" role="status" style="margin-top:12px"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">You have room for ${3-lv} more ${3-lv===1?'type':'types'} of place (up to 3 in all). Add ${3-lv===1?'it':'them'} here, or later in Settings.</div></div>`:''}
  <div class="tfoot"><span class="tcount">${lv}/3 created</span><button class="bis-btn secondary" id="stype-add" type="button" data-act="stype-add"${lv>=3?' disabled':''}><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Add</button><button class="bis-btn primary" id="s1go" type="button" data-act="sgo" data-n="1"${lvDone()?'':' disabled'}>Continue</button></div>`;
 }
 function jWord(){
@@ -1239,39 +993,28 @@ function sCreate(){
  <div class="step-foot"><button class="bis-btn primary" id="s2go" type="button" data-act="sgo" data-n="2"${P().sites.length?'':' disabled'}>Continue</button></div>`;
 }
 function sAttach(){
- if(!S.crews.length) return bisEs('fa-helmet-safety',`No crews to put in ${K().many} yet`,'Create crews in the Crew step first.','<button class="bis-btn secondary" type="button" data-act="goto" data-r="crew">Go to Crew</button>');
+ if(!S.crews.length) return `<div class="bis-empty embedded compact"><span class="e-ic"><i class="fa-solid fa-helmet-safety" aria-hidden="true"></i></span><div class="e-t">No crews to put in ${K().many} yet</div><div class="e-d">Create crews in the Crew step first.</div><button class="bis-btn secondary" type="button" data-act="goto" data-r="crew">Go to Crew</button></div>`;
  return `<div class="nextcue"><p class="ssub">Add crews to each ${K().one} in the Created ${K().lmany} panel${P().sites.length>1?', or choose Bulk add crews to add the same crews to several at once':''}.</p><i class="fa-solid fa-arrow-right nc-r" aria-hidden="true"></i><i class="fa-solid fa-arrow-down nc-d" aria-hidden="true"></i></div>`;
 }
 /* Created sites panel: plain list, banner and crew boxes appear once crews are being attached (step 3) */
 const multiOn=()=>{ if(S.route!=='site'&&S.route!=='job') return false; const p=P(); return !!(p.multi&&p.step>=3&&p.sites.length>1&&S.crews.length); };
 /* the chosen types of place (or the word for Jobs), kept in view on the right; the pencil reopens that step */
-const PKEEP=new Set(), PF={f:'need'};
 function tBox(){
  const J=JOB(); if(P().step<2||(!J&&!lvDone())) return '';
- /* options A and B: one Details line in place of the box */
- if((S.pv||'cur')!=='cur'){ const p=S.s, vals=J?pchip(esc(S.j.word)):Array.from({length:p.lv},(_,i)=>pchip(`${esc(p.words[i])} · ${p.sites.filter(x=>x.level===i).length}`)).join(''); return `<div class="tline">${det(J?'Word for Jobs':'Types of place',J?'briefcase':'layer-group',vals)}<button class="ed" type="button" data-act="sstep" data-n="1" aria-label="Change ${J?'your word for Jobs':'your types of place'}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></div>`; }
  const p=S.s, rows=J?`<div class="tb-r" style="--tc:${LC[0]}"><span>${esc(S.j.word)}</span></div>`:Array.from({length:p.lv},(_,i)=>`<div class="tb-r" style="--tc:${tCol(tDep(i))};margin-left:${tDep(i)*12}px"><span>${esc(p.words[i])}</span><b>${p.sites.filter(x=>x.level===i).length}</b></div>`).join('');
  return `<div class="tbox"><div class="tb-h"><span>${J?'Your word for Jobs':'Your types of place'}</span><button class="ed" type="button" data-act="sstep" data-n="1" aria-label="Change ${J?'your word for Jobs':'your types of place'}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></div>${rows}</div>`;
 }
 function sPanel(){
  const sites=P().sites, three=P().step>=3, full=sitesWith(), all=sites.length&&full===sites.length; if(all) P().tried=false;
  const canMulti=three&&sites.length>1&&S.crews.length>0, multi=multiOn();
- /* Section messages, not banners (Dec 15): the number goes in the title, no counter */
- const banner=three&&sites.length?(all?smsg('success',`All ${sites.length} ${K().lmany} have crews`,''):smsg('info',`${full} of ${sites.length} ${K().lmany} have crews`,`Each ${K().lone} needs a crew to be valid. You can add them later.`)):'';
- /* each Place's (or Job's) crews: BisSelect multiple, chip mode; error = red border + one message (Dec 15) */
- const pick=s=>{ const bad=!!(P().tried&&!s.crews.length); return sg('sc-'+s.id,{multi:true,opts:()=>S.crews.map(c=>({v:c.id,l:c.name,t:c.members.length+(c.members.length===1?' person':' people')})),vals:()=>s.crews,set:a=>{ s.crews=a.slice(); if(a.length) PKEEP.add(s.id); },ph:'Search crews',field:true,what:'crews',label:'Crews for '+s.name,none:'No crews yet',noneSub:'Create crews in the Crew step first.',invalid:bad,err:bad?'Add at least one crew.':'',after:(rf)=>{ render(); autosave(); if(rf!==false) focusFirst('#sgb-sc-'+s.id); }}); };
- const box=s=>`<div class="attbox${s.crews.length?'':' none'}"><div class="attk fld"><span>Crews</span>${pick(s)}</div></div>`;
+ const banner=three&&sites.length?(all?`<div class="bis-banner success" role="status"><span class="b-icon"><i class="fa-regular fa-circle-check" aria-hidden="true"></i></span><div class="b-body">All ${K().lmany} have crews!</div><span class="b-counter">${full}/${sites.length}</span></div>`:`<div class="bis-banner" role="status"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">${K().many} need to have crews to be valid. You can add them later.</div><span class="b-counter">${full}/${sites.length}</span></div>`):'';
+ const pick=(s,ph)=>sg('sc-'+s.id,{multi:true,opts:()=>S.crews.map(c=>({v:c.id,l:c.name})),vals:()=>s.crews,set:a=>{ s.crews=a.slice(); },ph:ph||'Search crews',field:true,what:'crews',label:'Crews for '+s.name,none:'No crews found',after:(rf)=>{ render(); autosave(); if(rf!==false) focusFirst('#sgb-sc-'+s.id); }});
+ const box=s=>s.crews.length?`<div class="attbox"><div class="attk fld"><span>Crews</span>${pick(s)}</div></div>`:`<div class="noatt${P().tried?' err':''}">${pick(s,P().tried?'Add at least one crew. Search to add.':'No crews yet. Search to add one.')}</div>`;
  const mbox=s=>{ const cs=s.crews.map(id=>S.crews.find(x=>x.id===id)).filter(Boolean); return cs.length?`<div class="attbox"><div class="attk"><span>Crews</span><button class="bis-btn link" type="button" data-act="sclear" data-id="${s.id}" aria-label="Clear the crews of ${esc(s.name)}">Clear</button></div><div class="chips">${cs.map(x=>sChip(x.name,`data-act="detach" data-c="${x.id}" data-s="${s.id}"`,`Remove ${esc(x.name)} from ${esc(s.name)}`)).join('')}</div></div>`:`<div class="noatt muted"><span>No crews yet</span></div>`; };
- const nb=sites.filter(x=>nameProb(sites,x)).length, nbanner=nb?smsg('error',`${nb} ${nb===1?'name needs':'names need'} fixing before you finish`,`Names are up to ${NMAX} characters, and each ${K().lone} needs its own name. Use the pencil to rename.`):'';
- /* Panel options for Mika (Dec 15, Controls > Created panel). cur = as built. A "Lighter rows": types as one Details line, one message at a time, source as a badge, row actions on hover, the crews field straight under the name (no grey box). B "Show what's missing": A + a pill filter Needs crews / Has crews / All in place of the info message (rows you just finished stay until you change the filter) */
- const pv=S.pv||'cur', lite=pv!=='cur', pf=PF.f;
- const shown=pv==='b'&&three&&!all?sites.filter(s=>pf==='all'||(pf==='need'?(!s.crews.length||PKEEP.has(s.id)):s.crews.length)):sites;
- const fpill=(k,l,c)=>`<button type="button" role="radio" id="pf-${k}" aria-checked="${pf===k}" tabindex="${pf===k?0:-1}" data-act="pfilt" data-f="${k}">${l}<span class="bs">${c}</span></button>`;
- /* the crews progress (banner) now sits in the footer, where it stays in view (Mika, Dec 15); the panel keeps only the name errors */
- const msgs=pv==='cur'?nbanner:pv==='a'?nbanner:nbanner+(three&&!all&&sites.length?`<div class="pfbar"><div class="bis-seg imp filter" role="radiogroup" aria-label="Show ${K().lmany}" data-comp="BisSegmentedButtons · pill">${fpill('need','Needs crews',sites.length-full)}${fpill('has','Has crews',full)}${fpill('all','All',sites.length)}</div></div>`:'');
- const body=sites.length?`${msgs}${!shown.length?bisEs('fa-filter',`No ${K().lmany} have crews yet`,'Add crews in Needs crews.'):''}<ul class="slist${multi?' multi':''}${lite?' lite':''}" id="slist" aria-label="Created ${K().lmany}">${shown.map(s=>`<li${multi?` class="${[P().csel.has(s.id)?'sel':'',s.crews.length?'has':''].join(' ').trim()}"`:''}><div class="srow-h">${multi?`<input class="bis-check" type="checkbox" data-act="csel" data-id="${s.id}" aria-label="Select ${K().one} ${esc(s.name)}"${P().csel.has(s.id)?' checked':''}>`:''}<span class="n">${esc(s.name)}</span><span class="${lite?'bis-bdg':'src'}">${SRCI[s.src]||''}${SRC[s.src]}${s.atSite&&S.s.sites.some(x=>x.id===s.atSite)?' · At '+esc(S.s.sites.find(x=>x.id===s.atSite).name):''}</span>${multi?`<span class="bis-counter" title="${s.crews.length} ${s.crews.length===1?'crew':'crews'}">${s.crews.length}</span>`:`<button class="ed rm" type="button" data-act="siterm" data-id="${s.id}" aria-label="Remove ${esc(s.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button><button class="ed" type="button" data-act="sedit" data-id="${s.id}" aria-label="Edit ${esc(s.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>`}</div>${nameNote(sites,s,K().lone)}${three?(multi?mbox(s):lite?`<div class="lite-f">${pick(s)}</div>`:box(s)):''}</li>`).join('')}</ul>`
+ const nb=sites.filter(x=>nameProb(sites,x)).length, nbanner=nb?`<div class="bis-banner error" role="alert"><span class="b-icon"><i class="fa-solid fa-circle-exclamation" aria-hidden="true"></i></span><div class="b-body">${nb} ${nb===1?'name needs':'names need'} fixing before you finish. Names are up to ${NMAX} characters, and each ${K().lone} needs its own name. Use the pencil to rename.</div></div>`:'';
+ const body=sites.length?`${nbanner}${banner}<ul class="slist${multi?' multi':''}" id="slist" aria-label="Created ${K().lmany}">${sites.map(s=>`<li${multi&&P().csel.has(s.id)?' class="sel"':''}><div class="srow-h"><span class="n">${esc(s.name)}</span><span class="src">${SRCI[s.src]||''}${SRC[s.src]}${s.atSite&&S.s.sites.some(x=>x.id===s.atSite)?' · At '+esc(S.s.sites.find(x=>x.id===s.atSite).name):''}</span>${multi?`<span class="bis-counter" title="${s.crews.length} ${s.crews.length===1?'crew':'crews'}">${s.crews.length}</span><input class="bis-check" type="checkbox" data-act="csel" data-id="${s.id}" aria-label="Select ${K().one} ${esc(s.name)}"${P().csel.has(s.id)?' checked':''}>`:`<button class="ed rm" type="button" data-act="siterm" data-id="${s.id}" aria-label="Remove ${esc(s.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button><button class="ed" type="button" data-act="sedit" data-id="${s.id}" aria-label="Edit ${esc(s.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button>`}</div>${nameNote(sites,s,K().lone)}${three?(multi?mbox(s):box(s)):''}</li>`).join('')}</ul>`
   :`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid ${JOB()?'fa-briefcase':'fa-location-dot'}" aria-hidden="true"></i></span><div class="e-t">No ${K().lmany} yet</div><div class="e-d">Create them in Step 2: Create ${K().many}</div></div>`;
- return `<aside class="c-5 card${P().blk===2&&!sites.length?' invalid':''}${three&&sites.length&&!all&&S.crews.length&&!P().tried&&!multi?' next':''}"><div class="card-h2"><span>Created ${K().lmany}</span><span class="bis-counter">${sites.length}</span></div>${tBox()}${body}</aside>`;
+ return `<aside class="c-5 card${P().blk===2&&!sites.length?' invalid':''}${three&&sites.length&&!all&&S.crews.length&&!P().tried&&!multi?' next':''}"><div class="card-h2"><span>Created ${K().lmany}</span><span class="bis-counter">${sites.length}</span>${canMulti?`<button class="bis-btn secondary sm multi-t" type="button" data-act="multi" aria-pressed="${multi}">${multi?'<i class="fa-regular fa-check" aria-hidden="true"></i> Done':'<i class="fa-solid fa-list-check" aria-hidden="true"></i> Bulk add crews'}</button>`:''}</div>${tBox()}${body}</aside>`;
 }
 function site(){
  const J=JOB(), s=P(), st=i=>i<s.step?'done':i===s.step?'active':'locked', tip=J?JOB_TIP():SITE_TIP(), k=K();
@@ -1286,30 +1029,16 @@ const impItems=()=>S.m.src==='loc'?LOCS:ASSETS;
 const impImported=id=>P().sites.some(x=>x.locId===id||x.assetId===id);
 /* notes on an import row (D-123, D-124): never block; the name problems are fixed after importing */
 const wdText=wd=>{ if(!wd||wd.join()==='1,2,3,4,5') return ''; const c=wd.every((d,i)=>!i||d===wd[i-1]+1); return ' · Works '+(c?DAYS[wd[0]-1][1]+' to '+DAYS[wd[wd.length-1]-1][1]:wd.map(d=>DAYS[d-1][1]).join(', ')); };
-/* Dec 15 (Mika): no helper lines under the name. The second line follows the record header's Details ("People: [10 users]"): a category badge, then label + pills; the rename hint is the pill's tooltip */
-const det=(lb,ic,inner,tip)=>`<span class="det" data-comp="Detail"${tip?` title="${esc(tip)}"`:''}><span class="lb">${ic?`<i class="fa-solid fa-${ic}" aria-hidden="true"></i>`:''}${lb}:</span><span class="vals">${inner}</span></span>`;
-const pchip=(t,k)=>`<span class="pchip${k?' '+k:''}" data-comp="BisBadge · pill">${t}</span>`;
-const wdShort=wd=>{ if(!wd||wd.join()==='1,2,3,4,5') return ''; const c=wd.every((d,i)=>!i||d===wd[i-1]+1); return c?DAYS[wd[0]-1][1]+' to '+DAYS[wd[wd.length-1]-1][1]:wd.map(d=>DAYS[d-1][1]).join(', '); };
-const impMeta=(x,done)=>{ const out=[], loc=S.m.src==='loc';
- /* a single count is just a badge; Details (label + pills) only where a row has several facts (Mika, Dec 15) */
- out.push(loc?pchip(x.c+(x.c===1?' user':' users')):`<span class="bis-bdg" data-comp="BisBadge">${esc(x.c)}</span>`);
- if(!loc&&wdShort(x.wd)) out.push(det('Works','calendar',pchip(wdShort(x.wd))));
- if(!done){
-  if(JOB()&&S.s.sites.some(s=>s.locId===x.id||s.assetId===x.id)) out.push(det('Imported as','link',pchip(pw().one)));
-  if(x.n.trim().length>NMAX) out.push(det('Name','pen',pchip('Over '+NMAX+' characters','warn'),'You can shorten it after importing.'));
-  else if(impItems().some(y=>y.id!==x.id&&normN(y.n)===normN(x.n))||P().sites.some(s=>normN(s.name)===normN(x.n))) out.push(det('Name','pen',pchip('Same as another','warn'),'Another one has this name. You can rename it after importing.'));
- }
- return `<span class="imeta">${out.join('<span class="dsep" aria-hidden="true">·</span>')}</span>`; };
+const impNote=(x,done)=>{ if(done) return ''; const out=[]; if(JOB()&&S.s.sites.some(s=>s.locId===x.id||s.assetId===x.id)) out.push('Already imported as a '+pw().one+'.'); if(x.n.trim().length>NMAX) out.push('Name is over '+NMAX+' characters. You can shorten it after importing.'); else if(impItems().some(y=>y.id!==x.id&&normN(y.n)===normN(x.n))||P().sites.some(s=>normN(s.name)===normN(x.n))) out.push('Another one has this name. You can rename it after importing.'); return out.map(t=>'<small class="inote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> '+t+'</small>').join(''); };
 const impPickable=x=>!impImported(x.id)&&S.m.lvl[x.id]===undefined;
 function impVisible(){ const m=S.m, q=m.q.toLowerCase(); return impItems().filter(x=>x.n.toLowerCase().includes(q)&&(m.src!=='asset'||!m.cat||x.c===m.cat)&&(m.f==='all'||m.lvl[x.id]===m.f)&&!(m.hide&&m.lvl[x.id]!==undefined)); }
 function impRows(){
  const m=S.m, v=impVisible(), W=lvW(), word=m.src==='loc'?'locations':'assets';
- if(!v.length) return `<li role="presentation">${m.q?bisEs('fa-magnifying-glass',`No ${word} match “${esc(m.q)}”`,'Check the spelling or try another name.'):bisEs('fa-filter',`No ${word} in this view yet`,'')}</li>`;
+ if(!v.length) return `<li class="bis-empty embedded compact" role="presentation"><span class="e-ic"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></span><div class="e-t">No ${word} found</div><div class="e-d">${m.q?'Nothing matches “'+esc(m.q)+'”.':'Nothing in this view yet.'}</div></li>`;
  const en=v.filter(impPickable), cur=en.some(x=>x.id===m.ctf)?m.ctf:(en[0]&&en[0].id);
  return v.map(x=>{ const done=impImported(x.id), lv=m.lvl[x.id], sel=m.sel.has(x.id);
-  /* BisListBox row (Dec 15): checkbox on the left, no leading dot */
-  const cb=`<input class="bis-check" type="checkbox" data-act="isel" data-id="${x.id}" data-rove="implist" aria-label="Select ${esc(x.n)}" tabindex="${x.id===cur?0:-1}"${done||lv!==undefined?' disabled':''}${sel?' checked':''}>`;
-  return `<li class="irow${sel?' sel':''}${(done||lv!==undefined)?' locked':''}">${cb}<div class="tx"><span>${esc(x.n)}</span>${impMeta(x,done)}</div>${done?'<span class="bis-created"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Imported</span>':lv!==undefined?`<span class="bis-chip sm pill sec"><span class="bis-dot round" style="background:${JOB()?LC[0]:tCol(tDep(lv))}"></span>${esc(W[lv])}<button type="button" data-act="iunset" data-id="${x.id}" aria-label="Remove ${esc(W[lv])} from ${esc(x.n)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`:''}</li>`; }).join('');
+  const dot=m.src==='loc'?`<span class="bis-dot" style="background:${LC[Math.min(x.d,4)]}"></span>`:'';
+  return `<li class="irow${sel?' sel':''}${(done||lv!==undefined)?' locked':''}">${dot}<div class="tx"><span>${esc(x.n)}</span><small>${m.src==='loc'?x.c+' users':esc(x.c)+wdText(x.wd)}</small>${impNote(x,done)}</div>${done?'<span class="bis-created"><i class="fa-regular fa-circle-check" aria-hidden="true"></i> Imported</span>':lv!==undefined?`<span class="bis-chip sm pill sec"><span class="bis-dot round" style="background:${JOB()?LC[0]:tCol(tDep(lv))}"></span>${esc(W[lv])}<button type="button" data-act="iunset" data-id="${x.id}" aria-label="Remove ${esc(W[lv])} from ${esc(x.n)}"><i class="fa-solid fa-xmark" aria-hidden="true"></i></button></span>`:''}<input class="bis-check" type="checkbox" data-act="isel" data-id="${x.id}" data-rove="implist" aria-label="Select ${esc(x.n)}" tabindex="${x.id===cur?0:-1}"${done||lv!==undefined?' disabled':''}${sel?' checked':''}></li>`; }).join('');
 }
 function impModal(){
  const m=S.m, box=$('#modal'), J=JOB(), W=lvW(), loc=m.src==='loc', tot=impItems().length, word=loc?'locations':'assets', assigned=J?m.sel.size:Object.keys(m.lvl).length;
@@ -1317,21 +1046,19 @@ function impModal(){
  const pill=(k,l,c)=>`<button type="button" role="radio" id="imf-${k}" aria-checked="${m.f===k}" tabindex="${m.f===k?0:-1}" data-act="ifilter" data-f="${k}"${k!=='all'&&!c?` disabled data-tip="Nothing is set as ${l} yet. Select a ${loc?'location':'asset'} in the list, then choose ${l} as its type."`:''}>${l}<span class="bs">${c}</span></button>`;
  const pills=pill('all','All',tot)+W.map((w,i)=>pill(i,w,Object.values(m.lvl).filter(v=>v===i).length)).join('');
  const cat=loc?'':sg('icat',{opts:()=>[{v:'',l:'All categories'},...CATS.map(c=>({v:c,l:c}))],val:()=>m.cat,set:v=>{m.cat=v;},label:'Category',compact:true,after:()=>impRe()});
- /* inline BisBulkBar with showWhenEmpty (Mika, Nov 24; DS hand-off 2026-11-30): grey "Nothing selected", type select and Accept disabled, Select all; no Clear until something is ticked. Clear only unticks rows (types are changed on their own rows) */
+ /* the selection bar stays in place (Mika, Nov 24): grey and "Nothing selected" until something is ticked; Select all is always there */
  const none=!m.sel.size;
- const vis=impVisible().filter(impPickable), allSel=vis.length>0&&vis.every(x=>m.sel.has(x.id));
- const bar=none?`<div class="bis-bulkbar inmodal none" role="region" aria-label="Selected ${word}"><span class="sel">Nothing selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>null,set:()=>{},ph:'Select type',compact:true,pill:true,disabled:true,label:'Type for the selected '+word})}<span class="grow"></span>${vis.length?'<button class="bis-btn link" type="button" data-act="iall">Select all</button>':''}</div>`
-  :`<div class="bis-bulkbar inmodal" role="region" aria-label="Selected ${word}"><span class="sel">${m.sel.size} selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.lv,set:v=>impApply(Number(v)),ph:'Select type',compact:true,pill:true,next:true,label:'Type for the selected '+word,after:()=>impRe('#imq')})}<span class="grow"></span>${allSel?'':'<button class="bis-btn link" type="button" data-act="iall">Select all</button>'}<button class="bis-btn secondary" type="button" data-act="idesel">Clear</button></div>`;
+ const vis=impVisible().filter(impPickable), allSel=vis.length>0&&vis.every(x=>m.sel.has(x.id)), anyLv=!J&&Object.keys(m.lvl).length>0;
+ const bar=none?`<div class="bis-bulkbar inmodal none" role="region" aria-label="Selected ${word}"><span class="sel">Nothing selected</span><span class="grow"></span>${vis.length?'<button class="bis-btn link" type="button" data-act="iall">Select all</button>':''}${anyLv?'<button class="bis-btn secondary" type="button" data-act="iclrlv" aria-label="Clear all types">Clear</button>':''}</div>`
+  :`<div class="bis-bulkbar inmodal" role="region" aria-label="Selected ${word}"><span class="sel">${m.sel.size} selected</span>${J?'':sg('ilv',{opts:()=>W.map((w,i)=>({v:i,l:w})),val:()=>m.lv,set:v=>{m.lv=Number(v); m.lvErr=false;},ph:'Select type',compact:true,pill:true,next:m.lv===null&&!m.lvErr,invalid:!!m.lvErr&&m.lv===null,label:'Type for the selected '+word,after:()=>impRe()})}<span class="grow"></span>${allSel?'':'<button class="bis-btn link" type="button" data-act="iall">Select all</button>'}<button class="bis-btn link" type="button" data-act="idesel">Deselect all</button>${J?'':'<span class="bdiv" role="separator" aria-orientation="vertical"></span><button class="bis-btn primary" id="iacc" type="button" data-act="iaccept">Accept</button>'}</div>`;
  box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal narrow" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid ${loc?'fa-sitemap':'fa-bis-asset'} lead" aria-hidden="true"></i><span id="mTitle">${loc?'Import from location':'Import from assets'}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
- <div class="bis-modal-b"><div class="bis-label">${loc?'Location':'Assets'} <span class="bis-counter">${tot}</span><button type="button" class="ltip" data-tip="Select which ${word} you want imported as ${aW(W)}.${loc?' People in deactivated accounts are not brought in.':''}" aria-label="Select which ${word} you want imported as ${aW(W)}.${loc?' People in deactivated accounts are not brought in.':''}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>
- ${J&&loc?'':`<div class="imp-bar">${J?'':`<div class="bis-seg imp" role="radiogroup" aria-label="Show by type" data-comp="BisSegmentedButtons · pill">${pills}</div>`}${cat}<span class="grow"></span>${!J&&m.f==='all'?`<button class="bis-btn link" type="button" data-act="ihide" aria-pressed="${m.hide}"><i class="fa-regular ${m.hide?'fa-eye-slash':'fa-eye'}" aria-hidden="true"></i> ${m.hide?'Show':'Hide'} selected</button>`:''}</div>`}
- <div class="bis-lbx" data-comp="BisListBox"><label class="lbx-s"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i><input id="imq" type="search" placeholder="Search ${word}" aria-label="Search ${word}" value="${esc(m.q)}" data-act="iq" autocomplete="off"></label>
- <ul class="implist" id="implist" aria-label="${loc?'Locations':'Assets'}">${impRows()}</ul></div>${bar}</div>
+ <div class="bis-modal-b"><div class="bis-label">${loc?'Location':'Assets'} <span class="bis-counter">${tot}</span></div><p class="bis-help">Select which ${word} you want imported as ${aW(W)}.${loc?' People in deactivated accounts are not brought in.':''}</p>
+ ${J?'':`<div class="imp-bar"><div class="bis-seg rect imp" role="radiogroup" aria-label="Show by type">${pills}</div><span class="grow"></span>${m.f==='all'?`<button class="bis-btn link" type="button" data-act="ihide" aria-pressed="${m.hide}"><i class="fa-regular ${m.hide?'fa-eye-slash':'fa-eye'}" aria-hidden="true"></i> ${m.hide?'Show':'Hide'} selected</button>`:''}</div>`}
+ <div class="imp-bar"><div class="bis-input" style="flex:1"><input id="imq" type="search" placeholder="Search" aria-label="Search ${word}" value="${esc(m.q)}" data-act="iq" autocomplete="off"><i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i></div>${cat}</div>
+ <ul class="implist" id="implist" aria-label="${loc?'Locations':'Assets'}">${impRows()}</ul>${bar}</div>
  <div class="bis-modal-f">${(assigned||m.sel.size)?`<button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${assigned?'':' disabled'}>Create</button>`:`<button class="bis-btn secondary" type="button" data-act="mclose">Close</button>`}</div></div></div>`;
 }
 /* re-draw the import modal and keep the list scroll and the focused row */
-/* Import bulk bar applies on pick, like Bulk add crews (Mika, Dec 15): choosing a type gives it to the ticked rows at once and clears the ticks; no Accept. Snackbar with Undo */
-function impApply(v){ const m=S.m; if(!m||!m.sel.size) return; const ids=[...m.sel], was=ids.map(x=>[x,m.lvl[x]]), w=(lvW()[v]||'type'), one=m.src==='loc'?'location':'asset'; ids.forEach(x=>{ m.lvl[x]=v; }); m.sel.clear(); m.lv=null; m.lvErr=false; announce(ids.length+(ids.length===1?' item':' items')+' set to '+w); toast(ids.length+' '+one+(ids.length===1?'':'s')+' set to '+w,()=>{ if(S.m!==m) return; was.forEach(([x,o])=>{ if(o===undefined) delete m.lvl[x]; else m.lvl[x]=o; }); impRe(); }); }
 function impRe(focusSel){ const sc=$('#implist')?$('#implist').scrollTop:0, a=document.activeElement, sel=focusSel||(a&&a.dataset&&a.dataset.act&&a.dataset.id?`[data-act="${a.dataset.act}"][data-id="${a.dataset.id}"]`:a&&a.id?'#'+a.id:null); modal(); const l=$('#implist'); if(l) l.scrollTop=sc; if(sel) focusFirst(sel); }
 function impCreate(){
  const m=S.m, J=JOB(), items=impItems().filter(x=>J?(m.sel.has(x.id)&&impPickable(x)):m.lvl[x.id]!==undefined); if(!items.length) return;
@@ -1348,8 +1075,8 @@ const saveOk=()=>{ const m=S.m; return !!m.name.trim()&&!nameMsg()&&(m.kind!=='s
 /* D-132: a Job with no Place has its own working days (Mon to Fri by default, set here); a Job at a Place uses the Place's days */
 const wdSpan=wd=>{ const c=wd.every((d,i)=>!i||d===wd[i-1]+1); return c&&wd.length>1?DAYS[wd[0]-1][1]+' to '+DAYS[wd[wd.length-1]-1][1]:wd.map(d=>DAYS[d-1][1]).join(', '); };
 function jobDays(m){ const pl=m.atSite&&S.s.sites.find(x=>x.id===m.atSite);
- if(pl) return `<div><div class="bis-label">Working days<button type="button" class="ltip" data-tip="Uses the working days of ${esc(pl.name)} (${wdSpan(pl.wd||[1,2,3,4,5])})." aria-label="Uses the working days of ${esc(pl.name)} (${wdSpan(pl.wd||[1,2,3,4,5])})."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div></div>`;
- return `<div><div class="bis-label" id="swdL">Working days<button type="button" class="ltip" data-tip="The days this ${K().lone} is worked. Its routines are only due on these days." aria-label="The days this ${K().lone} is worked. Its routines are only due on these days."><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div><div class="rdays${m.wd.length?'':' err'}" role="group" aria-labelledby="swdL">${DAYS.map(([n,sh,l])=>{ const on=m.wd.includes(n); return `<button type="button" class="dtile${on?' on':''}" id="swd-${n}" aria-pressed="${on}" aria-label="${l}" data-tip="${l}" data-act="swday" data-id="${n}">${l[0]}</button>`; }).join('')}</div>${m.wd.length?`<p class="bis-help dsum">${wdSpan(m.wd)} · ${m.wd.length} day${m.wd.length>1?'s':''} a week</p>`:'<p class="nerr" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Choose at least one day.</p>'}</div>`; }
+ if(pl) return `<div><div class="bis-label">Working days</div><p class="bis-help">Uses the working days of ${esc(pl.name)} (${wdSpan(pl.wd||[1,2,3,4,5])}).</p></div>`;
+ return `<div><div class="bis-label" id="swdL">Working days</div><p class="bis-help">The days this ${K().lone} is worked. Its routines are only due on these days.</p><div class="rdays" role="group" aria-labelledby="swdL">${DAYS.map(([n,sh,l])=>{ const on=m.wd.includes(n); return `<button type="button" class="lchip${on?' on':''}" id="swd-${n}" aria-pressed="${on}" aria-label="${l}" data-act="swday" data-id="${n}">${on?'<i class="fa-regular fa-check" aria-hidden="true"></i>':''}${sh}</button>`; }).join('')}</div>${m.wd.length?'':'<p class="nerr" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Choose at least one day.</p>'}</div>`; }
 function siteModal(){
  const m=S.m, box=$('#modal'), J=!!m.job, W=lvW(), edit=m.type==='edit', st=edit&&siteById(m.siteId), loc=st&&st.locId&&LOCS.find(l=>l.id===st.locId);
  const again=()=>{ modal(); };
@@ -1358,10 +1085,10 @@ function siteModal(){
  const parents=[{v:'',l:'None'},...P().sites.filter(x=>x.id!==m.siteId&&m.level!==null&&tpar(m.level)>=0&&x.level===tpar(m.level)).map(x=>({v:x.id,l:x.name}))];
  const par=sg('sparent',{opts:()=>parents,val:()=>m.parentId,set:v=>{ m.parentId=v; },ph:'None',full:true,label:'Inside another '+pw().lone,disabled:m.level===null||tpar(m.level)<0,after:again});
  box.innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><i class="fa-solid ${J?'fa-briefcase':'fa-location-dot'} lead" aria-hidden="true"></i><span id="mTitle">${edit?'Edit ':'Create '}${K().lone}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
- <div class="bis-modal-b"><div class="mgrid${J?' jobg':''}"><div class="bis-field"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input"><input id="mName" value="${esc(m.name)}" placeholder="Type ${K().lone} name" maxlength="${NMAX}" aria-required="true" aria-describedby="mNameErr" autocomplete="off"></div>${nameMeta()}</div>
+ <div class="bis-modal-b"><div class="mgrid"><div class="bis-field"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input"><input id="mName" value="${esc(m.name)}" placeholder="Type ${K().lone} name" maxlength="${NMAX}" aria-required="true" aria-describedby="mNameErr" autocomplete="off"></div>${nameMeta()}</div>
  <div class="lvl-loc">${J?'':`<div><div class="bis-label">Type of place</div>${lvl}</div>`}${loc?`<div><div class="bis-label">Location</div><span class="hint"><span class="loc-chip" tabindex="0" aria-describedby="loc-tip"><span class="dot" style="background:${LC[Math.min(loc.d,4)]}"></span>${esc(loc.n)}</span><span class="bis-tip" id="loc-tip" role="tooltip">From your location hierarchy: ${esc(loc.path)}</span></span></div>`:''}</div>
- ${J?`<div><div class="bis-label">At a ${pw().one} <span class="bis-opt">optional</span><button type="button" class="ltip" data-tip="Is this ${K().lone} done at one of your ${pw().many}?" aria-label="Is this ${K().lone} done at one of your ${pw().many}?"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>${at}</div>${jobDays(m)}`:isNest()?`<div><div class="bis-label">Inside another ${pw().lone}<button type="button" class="ltip" data-tip="Is this ${pw().lone} nested under another ${pw().lone}?" aria-label="Is this ${pw().lone} nested under another ${pw().lone}?"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>${par}</div>`:''}
- <div class="jsup"><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span><button type="button" class="ltip" data-tip="Who is responsible for this ${K().lone}" aria-label="Who is responsible for this ${K().lone}"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></button></div>${pickerHtml(m,'sup','Search users to add as supervisors')}</div></div></div>
+ ${J?`<div><div class="bis-label">At a ${pw().one} <span class="bis-opt">optional</span></div><p class="bis-help">Is this ${K().lone} done at one of your ${pw().many}?</p>${at}</div>${jobDays(m)}`:isNest()?`<div><div class="bis-label">Inside another ${pw().lone}</div><p class="bis-help">Is this ${pw().lone} nested under another ${pw().lone}?</p>${par}</div>`:''}
+ <div><div class="bis-label">Supervisor(s) <span class="bis-opt">optional</span></div><p class="bis-help">Who is responsible for this ${K().lone}</p>${pickerHtml(m,'sup','Search users to add as supervisors')}</div></div></div>
  <div class="bis-modal-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="mSave" type="button" data-act="msave"${saveOk()?'':' disabled'}>${edit?'Save':'Create '+(J?'job':pw().lone)}</button></div></div></div>`;
  pkRefresh('sup'); nameUi();
 }
@@ -1373,121 +1100,102 @@ function siteSave(){
  S.m=null; render(); focusFirst(S.ret,'#btn-new-site'); autosave();
 }
 
-/* ============ Routine (step 4), rebuilt on the routines concept (Mika, Dec 15: 4-concepts\w1-routines-concept.html, "not super final") ============
-   Left: where to start (a BIS template or a blank routine). Both open the concept's Create routine modal (wide, two columns):
-   Start from (BisSelect single) + Name + Required forms (BisSelect multiple, list mode; template kinds of form sit in the same list with a
-   "From template" badge and a select in the row until chosen, S-3.6) + "Add optional forms" (a second list-mode select, with Remove) on the left;
-   Schedule on the right: 2 SelectionCards, Weekly reveals the day tiles. Create is always on; errors show on Create.
-   Right: Your routines as list rows with Details (Schedule, Forms), edit and remove (Undo, D-125).
-   Concept choice followed here: the modal does not attach a routine to Places, Jobs or crews ("Applies to" is gone); who owes it is set on each
-   Place or Job after setup (concept: Add routine on a Site's Requirements tab). Open question for Mika. */
-const FORMS=['Confined Space Entry Permit','Crane Pre-Lift Checklist','Equipment Pre-Use Inspection','Field Level Hazard Assessment (FLHA)','Foreman Daily Sign-Off','Hot Work Permit','Lift Plan','Near Miss Report','Site Inspection Checklist','Spill Report','Toolbox Talk Record','Traffic Control Plan'];
-const RTPL=[{k:'sod',name:'Start of Day',sub:'Every working day · FLHA, Equipment pre-use check',when:'Every working day',days:[],slots:['FLHA','Equipment pre-use check']}];
+/* ============ Routine (step 4): the first routine, forms only (S-3.1, S-3.6) ============
+   Source: the "First routine" step of the earlier onboarding prototype (no Figma frame yet). Out of Wave 1 (D-100): the phone preview and "From a folder". */
+const FORMS=['Field Level Hazard Assessment (FLHA)','Foreman Daily Sign-Off','Toolbox Talk','Equipment Pre-Use Check','Traffic Control Plan','Spill Kit Check'];
+/* Schedule (D-121): "Every working day" or "Weekly" (one or more days, Monday to Sunday); "Every day" is gone. A day is disabled, marked "!", with a tooltip when an attached Site or Job does not work it (a Job at a Site uses the Site's days; default Monday to Friday). */
 const RWHEN=['Every working day','Weekly'];
+const wdOf=x=>{ const base=String(x.id)[0]==='j'&&x.atSite?S.s.sites.find(s=>s.id===x.atSite):x; return (base&&base.wd)||[1,2,3,4,5]; };
+const placesOf=r=>rApply(r).map(v=>S.s.sites.find(x=>x.id===v)||S.j.sites.find(x=>x.id===v)).filter(Boolean);
+const dayOff=(r,d)=>{ const off=placesOf(r).filter(p=>!wdOf(p).includes(d)); return off.length?off:null; };
+const dayTip=off=>'Not a working day at '+off[0].name+(off.length>1?' and '+(off.length-1)+' other'+(off.length>2?'s':''):'');
+const rDayBad=r=>r.when==='Weekly'&&(!r.days.length||r.days.some(d=>dayOff(r,d)));
+const rTplBody=()=>({tpl:'sod',name:'Start of Day',when:'Every working day',days:[1],dirty:false,items:[{id:'i'+(++S.r.seq),slot:'FLHA',n:null,req:true},{id:'i'+(++S.r.seq),slot:'Equipment pre-use check',n:null,req:true}]});
 const rById=id=>S.r.list.find(r=>r.id===id);
-const rDayBad=r=>r.when==='Weekly'&&!r.days.length;
-const rSched=r=>r.when==='Weekly'?'Weekly · '+r.days.map(d=>DAYS[d-1][1]).join(', '):'Every working day';
-/* the modal's working copy (S.m, kind 'rt') */
-function rtFill(m,k){ const t=RTPL.find(x=>x.k===k), was=RTPL.find(x=>x.k===m.start);
- m.start=k; m.tpl=t?k:null; m.slots=t?t.slots.map(s=>({kind:s,f:null})):[];
- if(t){ m.when=t.when; m.days=t.days.slice(); }
- if(!m.name.trim()||(was&&m.name===uniqueName(S.r.list.filter(x=>x.id!==m.rid),was.name))) m.name=t?uniqueName(S.r.list.filter(x=>x.id!==m.rid),t.name):'';
- return m; }
-function rOpen(id,start,ret){ const r=id&&rById(id);
- S.ret=ret||[]; SG.open=null;
- S.m=r?{kind:'rt',rid:r.id,start:r.tpl||'blank',tpl:r.tpl,name:r.name,slots:r.items.filter(i=>i.slot).map(i=>({kind:i.slot,f:i.n})),req:r.items.filter(i=>i.req&&!i.slot).map(i=>i.n),opt:r.items.filter(i=>!i.req).map(i=>i.n),showOpt:r.items.some(i=>!i.req),when:r.when,days:r.days.slice(),err:false}
-  :rtFill({kind:'rt',rid:null,start:'blank',tpl:null,name:'',slots:[],req:[],opt:[],showOpt:false,when:'Every working day',days:[],err:false},start||'blank');
- S.m.snap=rtSnap(S.m); modal(); const n=$('#mName'); if(n){ n.focus(); n.select(); } }
-/* unsaved changes (Mika, Dec 15): a click outside, Esc or × with changes doesn't drop them; a warning Section Message at the top asks to
-   create (or save) the routine, or close without saving. Cancel stays the plain way out. */
-const rtSnap=m=>JSON.stringify([m.start,m.name.trim(),m.slots,m.req,m.opt,m.when,m.days]);
-
-const rtUsed=m=>[...m.req,...m.opt,...m.slots.map(s=>s.f).filter(Boolean)];
-const rtErrs=m=>{ const v=m.name.trim(), e={};
- if(!v) e.name='Enter a name for the routine.'; else if(nameCount(S.r.list,v,m.rid)) e.name='A routine named “'+v+'” already exists.';
- if(!m.req.length&&!m.opt.length&&!m.slots.length) e.forms='Choose at least one form.';
- m.slots.forEach((s,i)=>{ if(!s.f) e['slot'+i]='Choose one of your forms for '+s.kind+', or remove it.'; });
- if(m.when==='Weekly'&&!m.days.length) e.days='Choose at least one day.';
- return e; };
-/* SelectionCard (radio): the whole card is one target; the picked card can reveal more under it */
-const selCard=(grp,v,on,title,desc,reveal,bad)=>`<div class="selc${on?' on':''}${bad?' bad':''}" role="radio" aria-checked="${on}" tabindex="${on?0:-1}" id="sc-${grp}-${v.replace(/\W/g,'')}" data-act="selc" data-g="${grp}" data-v="${esc(v)}" data-comp="SelectionCard · radio"><div class="selc-r"><span class="selc-rad" aria-hidden="true"></span><div class="selc-t"><b>${title}</b><small>${desc}</small></div></div>${on&&reveal?`<div class="selc-rev" data-stop>${reveal}</div>`:''}</div>`;
-function rtModal(){
- const m=S.m, isNew=!m.rid, tpl=RTPL.find(t=>t.k===m.start), e=m.err?rtErrs(m):{}, used=rtUsed(m);
- const formOpts=(own)=>()=>FORMS.filter(f=>own.includes(f)||!used.includes(f)).map(f=>({v:f,l:f}));
- const fieldErr=(id,msg)=>msg?`<div class="rt-err" role="alert" id="${id}">${esc(msg)}</div>`:'';
- /* concept 1:1 (Mika, Dec 15): blue "Template" / "From template" badges, Reset link in the helper, plain red error text */
- const tn=tpl?tpl.name:'', reset='<button type="button" class="bis-btn link rt-reset" data-act="rtreset">Reset</button>';
- /* Start from (new only) */
- const start=isNew?`<div class="rt-f"><div class="bis-label">Start from</div><div class="rt-tw${tpl?' hasb':''}">${tpl?'<span class="rt-bdg rt-tb" data-comp="BisBadge (in a BisSelect value)">Template</span>':''}${sg('rtstart',{opts:()=>[{v:'blank',l:'Blank routine',t:'Name it, add forms, choose a schedule'},...RTPL.map(t=>({v:t.k,l:t.name,t:'Template · '+t.sub}))],val:()=>m.start,set:v=>{ rtFill(m,v); },ph:'Blank routine',full:true,label:'Start from',after:()=>{ modal(); focusFirst('#sgb-rtstart'); }})}</div><p class="rt-help">${tpl?`Started from a BIS template. You choose one of your own forms for each kind. ${reset}`:'A BIS template names the kind of each form. You choose one of your own forms for each.'}</p></div>`:'';
- const name=`<div class="bis-field rt-f"><label class="bis-label" for="mName">Name <span class="req" aria-hidden="true">*</span></label><div class="bis-input${e.name?' invalid':''}"><input id="mName" value="${esc(m.name)}" placeholder="Enter a routine name" maxlength="${NMAX}" aria-required="true" aria-describedby="mNameErr" autocomplete="off"${e.name?' aria-invalid="true"':''}></div>${e.name&&!m.name.trim()?fieldErr('rtNameErr',e.name):!isNew&&tpl?`<p class="rt-help">From the ${esc(tn)} template. ${reset}</p>`:''}${nameMeta()}</div>`;
- /* template rows: a kind of form from a BIS template sits in the Required list with a "From template" badge; until chosen, a select in its row */
- const slotRows=()=>m.slots.map((s,i)=>{ const badge=`<span class="rt-bdg tipl" tabindex="0" data-tip="From the ${esc(tn||'Start of Day')} template: ${esc(s.kind)}" data-comp="BisBadge + tooltip">From template</span>`, del=`<button type="button" class="bs-rm" data-act="rtslotrm" data-i="${i}" aria-label="Remove ${esc(s.kind)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>`;
-  if(s.f) return `<li class="bs-row rt-slot"><span class="nm">${esc(s.f)}</span>${badge}${del}</li>`;
-  return `<li class="bs-row rt-slot open${e['slot'+i]?' bad':''}" data-custom="List row holding a select (template form not chosen yet)"><div class="grow">${sg('rtslot'+i,{opts:formOpts([]),val:()=>'',set:v=>{ s.f=v; },ph:'Search for your '+s.kind+' form',full:true,search:true,what:'forms',label:'Your form for '+s.kind,none:'All your forms are in this routine',invalid:!!e['slot'+i],after:()=>{ modal(); focusFirst('#sgb-rtreq'); }})}${fieldErr('rtSlotErr'+i,e['slot'+i])}</div>${badge}${del}</li>`; }).join('');
- const lbRow=(lb,req,k)=>`<div class="rt-lbrow"><span class="bis-label">${lb}${req?' <span class="req" aria-hidden="true">*</span>':''}</span><span class="grow"></span><button type="button" class="bis-btn tertiary sm" data-act="rtaddf" data-sgopen data-k="${k}"><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Add form</button>${k==='opt'?'<button type="button" class="bis-btn tertiary sm neu" data-act="rtoptrm">Remove</button>':''}</div>`;
- const req=`<div class="rt-f">${lbRow('Required forms',true,'req')}${sg('rtreq',{multi:true,list:true,field:true,opts:formOpts(m.req),vals:()=>m.req,set:a=>{ m.req=a.slice(); },ph:'Search forms',what:'forms',label:'Required forms',listLabel:'Required forms',listEmpty:'No required forms',listSub:'Search for the forms people must fill in.',listIcon:'fa-file-lines',none:'All your forms are in this routine',pre:slotRows,invalid:!!e.forms,after:()=>{ modal(); focusFirst('#sgb-rtreq'); }})}${fieldErr('rtFormsErr',e.forms)}</div>`;
- const opt=m.showOpt||m.opt.length?`<div class="rt-f">${lbRow('Optional forms',false,'opt')}${sg('rtopt',{multi:true,list:true,field:true,opts:formOpts(m.opt),vals:()=>m.opt,set:a=>{ m.opt=a.slice(); },ph:'Search forms',what:'forms',label:'Optional forms',listLabel:'Optional forms',listEmpty:'No optional forms',listSub:'Search for forms people can fill in when needed.',listIcon:'fa-file-lines',none:'All your forms are in this routine',after:()=>{ modal(); focusFirst('#sgb-rtopt'); }})}<p class="rt-help">Show under “Also available” and never count as missing.</p></div>`
-  :`<div class="rt-f"><button type="button" class="bis-btn link rt-addopt" data-act="rtshowopt"><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Add optional forms</button></div>`;
- /* Schedule: two SelectionCards; Weekly reveals the day tiles */
- const tiles=`<div class="rdays${e.days?' bad':''}" role="group" aria-label="Days of the week">${DAYS.map(([n,s,l])=>{ const on=m.days.includes(n); return `<button type="button" class="dtile${on?' on':''}" id="rtd-${n}" aria-pressed="${on}" aria-label="${l}" data-act="rtday" data-id="${n}" data-tip="${l}">${l[0]}</button>`; }).join('')}</div>${e.days?fieldErr('rtDaysErr',e.days):`<p class="rt-help">${m.days.length?'Owed every '+m.days.map(d=>DAYS[d-1][2]).join(' and ')+'.':'Choose one or more days.'}</p>`}`;
- const sch=`<fieldset class="rt-f rt-sch"><legend class="bis-label">Schedule <span class="req" aria-hidden="true">*</span></legend><div class="selcs" role="radiogroup" aria-label="Schedule">${selCard('when','Every working day',m.when==='Every working day','Every working day','Owed on each working day of the '+pw().one+' or '+jw().one+' it’s on.')}${selCard('when','Weekly',m.when==='Weekly','Weekly','Owed on the days you choose. Days a '+pw().lone+' or '+jw().lone+' doesn’t work are skipped there.',tiles,!!e.days)}</div></fieldset>`;
- $('#modal').innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal wide" role="dialog" aria-modal="true" aria-labelledby="mTitle"><div class="bis-modal-h"><span id="mTitle">${isNew?'Create routine':'Edit routine'}</span><button class="x" type="button" data-act="mclose" aria-label="Close">×</button></div>
- <div class="bis-modal-b"><div class="rt-cols"><div class="rt-c1">${start}${name}${req}${opt}</div><div class="rt-c2">${sch}</div></div></div>
- <div class="bis-modal-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Cancel</button><button class="bis-btn primary" id="rtSave" type="button" data-act="rtsave">${isNew?'Create routine':'Save'}</button></div></div></div>`;
- nameUi(); mWarnPaint();
+const rFormsLeft=r=>FORMS.filter(f=>!r.items.some(i=>i.n===f));
+const rTargets=()=>[{v:'alljobs',l:'Every new '+jw().one,t:jw().one},...S.s.sites.map(x=>({v:x.id,l:x.name,t:pw().one})),...S.j.sites.map(x=>({v:x.id,l:x.name,t:jw().one})),...S.crews.map(x=>({v:x.id,l:x.name,t:'Crew'}))];
+const rApply=r=>{ const ok=rTargets().map(x=>x.v); return r.apply.filter(v=>ok.includes(v)); };
+const rChanged=(r,focus)=>{ r.dirty=true; render(); autosave(); if(focus) focusFirst(focus); };
+function rSeg(r,it){ const nm=esc(it.n||it.slot||'this item');
+ return `<div class="bis-seg sm" role="radiogroup" aria-label="Required or optional: ${nm}">${[['req','Required',it.req],['opt','Optional',!it.req]].map(([v,l,on])=>`<button type="button" role="radio" aria-checked="${on}" tabindex="${on?0:-1}" id="rq-${r.id}-${it.id}-${v}" data-act="ritemreq" data-r="${r.id}" data-id="${it.id}" data-v="${v}">${l}</button>`).join('')}</div>`; }
+function rItem(r,it){
+ const k=r.id+'-'+it.id, open=!it.n, ed=S.r.editing===k, miss=S.r.err&&open&&it.req, nm=esc(it.n||it.slot||'item');
+ const del=`<button class="ed rm" type="button" data-act="ritemrm" data-r="${r.id}" data-id="${it.id}" aria-label="Remove ${nm}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button>`;
+ if(open||ed){
+  const pickr=sg('rp-'+k,{opts:()=>rFormsLeft(r).map(f=>({v:f,l:f})),val:()=>'',set:v=>{ it.n=v; it.open=false; S.r.editing=null; r.dirty=true; },ph:'Search your forms'+(it.slot?' for '+it.slot:''),full:true,search:true,what:'forms',label:'Pick your form'+(it.slot?' for '+it.slot:''),none:'No forms match. Try another word.',after:()=>{ render(); autosave(); focusFirst(`[data-act=ritemed][data-r="${r.id}"][data-id="${it.id}"]`); }});
+  return `<div class="ritem open${miss?' err':''}"><div class="rih"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span class="rin">${open?`<b>${esc(it.slot)}</b> <span class="rpick">· pick your form</span>`:`<span class="mut">Change ${esc(it.n)}</span>`}</span>${!open?`<button class="bis-btn link" type="button" data-act="ritemcancel">Cancel</button>`:''}${rSeg(r,it)}${del}</div>${pickr}${miss?`<div class="rmsg" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Pick one of your forms for ${esc(it.slot)}, or make it Optional.</div>`:''}</div>`; }
+ return `<div class="ritem"><i class="fa-regular fa-file-lines" aria-hidden="true"></i><span class="rin"><span class="rnl"><span class="rnn" title="${nm}">${esc(it.n)}</span><button class="ed" type="button" data-act="ritemed" data-r="${r.id}" data-id="${it.id}" aria-label="Change ${nm}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></span>${it.slot&&!it.n.toLowerCase().includes(it.slot.toLowerCase())?`<span class="rsub">for ${esc(it.slot)}</span>`:''}</span><span class="rkind">Form</span>${rSeg(r,it)}${del}</div>`;
 }
-function rtSave(){
- const m=S.m, e=rtErrs(m);
- if(Object.keys(e).length){ m.err=true; rtModal(); const f=e.name?'#mName':e.forms?'#sgb-rtreq':Object.keys(e).find(k=>k.startsWith('slot'))?'#sgb-rt'+Object.keys(e).find(k=>k.startsWith('slot')):'#rtd-1'; focusFirst(f); announce(Object.values(e)[0]); return; }
- const items=[...m.slots.map(s=>({id:'i'+(++S.r.seq),slot:s.kind,n:s.f,req:true})),...m.req.map(f=>({id:'i'+(++S.r.seq),slot:'',n:f,req:true})),...m.opt.map(f=>({id:'i'+(++S.r.seq),slot:'',n:f,req:false}))];
- const data={tpl:m.tpl,name:m.name.trim(),when:m.when,days:m.when==='Weekly'?m.days.slice().sort((a,b)=>a-b):[],items};
- let id=m.rid;
- if(id) Object.assign(rById(id),data); else { id='r'+(++S.r.n); S.r.list.push(Object.assign({id,apply:[]},data)); }
- const isNew=!m.rid; S.m=null; SG.open=null; modal(); render(); autosave();
- toast(isNew?data.name+' created':data.name+' saved'); focusFirst(`[data-act=rtedit][data-id="${id}"]`);
+function rAdd(r){
+ if(S.r.adding!==r.id) return `<div class="radd"><button class="bis-btn secondary sm" type="button" id="radd-${r.id}" data-act="raddopen" data-r="${r.id}"><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Add item</button></div>`;
+ const pk=sg('ra-'+r.id,{opts:()=>rFormsLeft(r).map(f=>({v:f,l:f})),val:()=>'',set:v=>{ r.items.push({id:'i'+(++S.r.seq),slot:'',n:v,req:true}); S.r.adding=null; r.dirty=true; },ph:'Search forms',full:true,search:true,what:'forms',label:'Add a form',none:'No forms match. Try another word.',after:()=>{ render(); autosave(); focusFirst('#radd-'+r.id); }});
+ return `<div class="radd"><div class="radd-row"><span class="rkind">Form</span><span class="grow">${pk}</span><button class="bis-btn link" type="button" data-act="raddcancel" data-r="${r.id}">Cancel</button></div><p class="rnote"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> <b>Optional</b> items show as “Also available”: on demand, like an incident form. They never count as missing.</p></div>`;
 }
-/* Your routines: one list row per routine, with Details (Schedule, Forms) */
-function rRow(r){ const nr=r.items.filter(i=>i.req).length, no=r.items.length-nr;
- const forms=pchip(nr+' required')+(no?pchip(no+' optional'):'');
- return `<li class="rrow"><div class="rr-h"><b class="rr-n" title="${esc(r.name)}">${esc(r.name)}</b>${r.tpl?'<span class="rt-bdg">Template</span>':''}<span class="grow"></span><button class="ed" type="button" data-act="rtedit" data-id="${r.id}" aria-label="Edit ${esc(r.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button><button class="ed rm" type="button" data-act="rrm" data-id="${r.id}" aria-label="Remove ${esc(r.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></div>
- <div class="imeta">${det('Schedule','calendar',pchip(rSched(r)))}<span class="dsep">·</span>${det('Forms','file-lines',forms)}</div></li>`; }
+function rApplyHtml(r){
+ const ap=rApply(r), tg=rTargets(), name=v=>(tg.find(x=>x.v===v)||{l:v}).l;
+ const pk=sg('rap-'+r.id,{multi:true,opts:()=>tg,vals:()=>rApply(r),set:a=>{ r.apply=a.slice(); },ph:'Search '+pw().many+', '+jw().many+' and crews',field:true,up:true,what:pw().many+', '+jw().many+' and crews',label:'Where '+r.name+' applies',none:'No matches',after:(rf)=>{ render(); autosave(); if(rf!==false) focusFirst('#sgb-rap-'+r.id); }});
+ return `<div class="rfoot"><div class="rfh">Applies to <span class="bis-opt">optional</span></div>${pk}
+  ${ap.length?`
+  <div class="rhow"><span class="mut">How many are needed at each one</span> <b>Each person</b></div><p class="rnote">You can change it for each place on its Requirements.</p>`
+  :`<div class="rhint"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Won’t run until it’s on a ${pw().one} or ${jw().one}.</div>`}</div>`;
+}
+function rCard(r){
+ const ren=S.r.rename===r.id, tpl=!!r.tpl;
+ const name=ren?`<input class="radin" id="rn-${r.id}" value="${esc(r.name)}" placeholder="Name it, e.g. End of day" aria-label="Routine name" maxlength="60" data-act="rname" data-id="${r.id}" autocomplete="off"${S.r.nameErr?' aria-invalid="true"':''}><span class="bis-count" id="rncount" aria-hidden="true">${r.name.length}/${NMAX}</span>`
+  :`<span class="rhn"><b title="${esc(r.name)}">${esc(r.name)}</b><button class="ed" type="button" data-act="rren" data-id="${r.id}" aria-label="Rename ${esc(r.name)}"><i class="fa-regular fa-pen-to-square" aria-hidden="true"></i></button></span>`;
+ const when=sg('rw-'+r.id,{opts:()=>RWHEN.map(w=>({v:w,l:w})),val:()=>r.when,set:v=>{ r.when=v; r.dirty=true; },label:'When',compact:true,after:()=>{ render(); autosave(); focusFirst('#sgb-rw-'+r.id); }});
+ const conflict=r.when==='Weekly'?r.days.filter(d=>dayOff(r,d)):[];
+ const day=r.when==='Weekly'?`<div class="rdays" role="group" aria-label="Days of the week">${DAYS.map(([n,s,l])=>{ const on=r.days.includes(n), off=dayOff(r,n); return `<button type="button" class="lchip${on?' on':''}${off&&on?' bad':''}" id="rd-${r.id}-${n}" aria-pressed="${on}" aria-label="${l}${off?'. '+esc(dayTip(off)):''}" data-act="rday" data-r="${r.id}" data-id="${n}"${off?` data-tip="${esc(dayTip(off))}"`:''}${off&&!on?' disabled':''}>${off?'<i class="fa-regular fa-circle-exclamation" aria-hidden="true"></i>':on?'<i class="fa-regular fa-check" aria-hidden="true"></i>':''}${s}</button>`; }).join('')}</div>${conflict.length?`<div class="rmsg" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${conflict.map(d=>DAYS[d-1][2]).join(', ')} ${conflict.length>1?'are':'is'} not a working day at ${esc(dayOff(r,conflict[0])[0].name)}. Choose another day, or add ${conflict.length>1?'those days':DAYS[conflict[0]-1][2]} to its working days.</div>`:S.r.err&&!r.days.length?`<div class="rmsg" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> Choose at least one day.</div>`:''}`:'';
+ return `<section class="rcard" aria-label="${esc(r.name)}"><div class="rhd">${name}${tpl?`<span class="bis-badge gray" title="From a template">Template</span><button class="bis-btn link" type="button" data-act="rreset" data-id="${r.id}"${r.dirty?'':' disabled'}>Reset</button>`:''}<span class="grow"></span><button class="ed rm" type="button" data-act="rrm" data-id="${r.id}" aria-label="Remove ${esc(r.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></div>${ren&&S.r.nameErr?`<div class="rmsg rnm" role="alert"><i class="fa-solid fa-circle-info" aria-hidden="true"></i> ${esc(S.r.nameErr)}</div>`:''}
+  <div class="rwhen"><span class="mut">When</span>${when}${day}<p class="rnote rwn">Days come from the working days of the ${pw().many} and ${jw().many} it applies to (Monday to Friday unless changed).</p></div>
+  <div class="ritems">${r.items.map(it=>rItem(r,it)).join('')||'<div class="rnote" style="padding:8px 0">Nothing in it yet.</div>'}${rAdd(r)}</div>${rApplyHtml(r)}</section>`;
+}
 function routine(){
- const R=S.r;
- const opts=[...RTPL.map(t=>`<div class="rtrow"><span class="bis-av sq base blue" aria-hidden="true" data-comp="BisAvatar · icons · square · base · blue"><i class="fa-solid fa-repeat"></i></span><div class="tx"><b>${esc(t.name)} <span class="rt-bdg">Template</span></b><span>${esc(t.sub)}</span></div><button class="bis-btn secondary sm" type="button" id="btn-rt-${t.k}" data-act="rtnew" data-k="${t.k}">Use template</button></div>`),
-  `<div class="rtrow"><span class="bis-av sq base blue" aria-hidden="true" data-comp="BisAvatar · icons · square · base · blue"><i class="fa-solid fa-file-circle-plus"></i></span><div class="tx"><b>Blank routine</b><span>Name it, add your forms, choose a schedule.</span></div><button class="bis-btn secondary sm" type="button" id="btn-rt-blank" data-act="rtnew" data-k="blank">Create</button></div>`].join('');
- const left=`<section class="c-5 card"><div class="card-h"><div class="grow"><h2>Add routines</h2><p class="sub">A routine is what’s expected on a schedule: which forms, and when. Add as many as you like.</p></div><span class="hint r"><button class="bis-btn secondary sm" type="button"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Help</button>${helpPop('How to set up a routine',['Start from a <b>template</b> or a <b>blank routine</b>.','Name it, add the forms people must fill in, and choose a schedule: <b>Every working day</b> or <b>Weekly</b>. Optional forms are there when needed and never count as missing.','After setup, add each routine to your '+pw().many+' and '+jw().many+' and choose who owes it.'],'Choose Create routine when you’re done, or Skip for now. You can add more routines later.')}</span></div><p class="ssub">Start from</p><div class="rtlist">${opts}</div></section>`;
- const right=`<aside class="c-7 card${S.tried&&S.tried.routine&&!R.list.length?' invalid':''}"><div class="card-h2"><span>Your routines</span><span class="bis-counter">${R.list.length}</span></div>${R.list.length?smsg('info','',`After setup, add each routine to your ${pw().many} and ${jw().many} and choose who owes it.`,'margin-bottom:12px')+`<ul class="rlist" aria-label="Your routines">${R.list.map(rRow).join('')}</ul>`:`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid fa-repeat" aria-hidden="true"></i></span><div class="e-t">No routines yet</div><div class="e-d">Start from a template, or create a blank routine.</div><button class="bis-btn secondary" type="button" data-act="rtnew" data-k="blank"><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Create routine</button></div>`}</aside>`;
+ const R=S.r, tab=R.tab, has=R.list.some(r=>r.tpl==='sod');
+ const tabs=`<div class="bis-tabs" role="tablist" aria-label="Where to add a routine from">${[['tpl','Templates'],['scratch','From scratch']].map(([k,l])=>`<button type="button" role="tab" id="rt-${k}" aria-selected="${tab===k}" tabindex="${tab===k?0:-1}" data-act="rtab" data-t="${k}">${l}</button>`).join('')}</div>`;
+ const body=tab==='tpl'?`<p class="ssub">Our routine templates</p><div class="rtrow"><div class="tx"><b>Start of Day</b><span>Every working day, before work starts</span></div><span class="mut">2 items</span><button class="bis-btn secondary sm" id="btn-radd" type="button" data-act="radd" aria-pressed="${has}">${has?'<i class="fa-regular fa-check" aria-hidden="true"></i> Added':'<i class="fa-solid fa-circle-plus" aria-hidden="true"></i> Add'}</button></div>`
+  :`<p class="ssub">Start an empty routine. You’ll name it and add forms in Your routines.</p><button class="bis-btn secondary sm" id="btn-rnew" type="button" data-act="rnew"><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Create</button>`;
+ const left=`<section class="c-5 card"><div class="card-h"><div class="grow"><h2>Add routines</h2><p class="sub">A routine is what’s expected on a schedule. Add as many as you like, from any of these.</p></div><span class="hint r"><button class="bis-btn secondary sm" type="button"><i class="fa-regular fa-lightbulb" aria-hidden="true"></i> Help</button>${helpPop('How to set up a routine',['Add one from <b>Templates</b>, or choose <b>Create</b> under <b>From scratch</b>.','In <b>Your routines</b>, choose when it runs, then add the forms your crews fill in. Mark each one <b>Required</b> or <b>Optional</b>.','Under <b>Applies to</b>, choose the '+pw().many+', '+jw().many+' or crews it covers. It won’t run until it’s on one.'],'Choose Create routine when you’re done, or Skip for now. You can add more routines later.')}</span></div>${tabs}<div class="rbody">${body}</div></section>`;
+ const right=`<aside class="c-7 card${S.tried&&S.tried.routine&&!R.list.length?' invalid':''}"><div class="card-h2"><span>Your routines</span><span class="bis-counter">${R.list.length}</span></div>${R.list.length?R.list.map(rCard).join(''):`<div class="bis-empty embedded"><span class="e-ic"><i class="fa-solid fa-repeat" aria-hidden="true"></i></span><div class="e-t">No routines yet</div><div class="e-d">Add a template, or start from scratch.</div><button class="bis-btn secondary" type="button" data-act="rnew"><i class="fa-regular fa-circle-plus" aria-hidden="true"></i> Create from scratch</button></div>`}</aside>`;
  return `<div class="bis-grid setup">${setHead('routine')}${left}${right}</div>`;
 }
 /* a free name: "Untitled routine", "Untitled routine 2", … (names are unique, D-124) */
 function uniqueName(list,base){ let n=base, k=1; while(nameCount(list,n)){ k++; n=(base.slice(0,NMAX-String(k).length-1)+' '+k); } return n; }
+function rNameSave(id,v,refocus){ const r=rById(id); if(!r||S.r.rename!==id) return; v=(v||'').trim().slice(0,NMAX); if(!v&&!r.tpl) v=uniqueName(S.r.list.filter(x=>x.id!==id),'Untitled routine');
+ if(v&&nameCount(S.r.list,v,id)){ const msg='A routine named “'+v+'” already exists.'; if(refocus){ S.r.nameErr=msg; render(); const el=$('#rn-'+id); if(el){ el.focus(); el.select(); } return; } S.r.rename=null; S.r.nameErr=null; render(); return toast(msg+' It keeps its old name.',null,'err'); }
+ S.r.nameErr=null; S.r.rename=null; if(v&&v!==r.name){ r.name=v; r.dirty=true; autosave(); } render(); if(refocus) focusFirst(`[data-act=rren][data-id="${id}"]`); }
 function rFinish(msg,done,undo){ S.bannerOff=true; S.done=true; go('home'); if(done){ S.ret=[]; S.m={kind:'done'}; modal(); focusFirst('#fmGo'); announce('Field Management is set up'); } else toast(msg,undo); }
 /* success modal on Home after Create routine (Mika, Nov 24): BisModal success variant, icon in the title, tertiary Close + primary Go to Field Management */
 function doneModal(){ $('#modal').innerHTML=`<div class="bis-overlay" data-act="overlay"><div class="bis-modal svc" role="dialog" aria-modal="true" aria-labelledby="mTitle" aria-describedby="mDesc"><button class="x" type="button" data-act="mclose" aria-label="Close dialog">×</button><div class="svc-ic"><i class="fa-solid fa-check" aria-hidden="true"></i></div><h2 id="mTitle">Field Management is set up</h2><p id="mDesc">Your crews, ${pw().many} and routines are ready. You can change any of them later in Field Management.</p><div class="svc-f"><button class="bis-btn tertiary" type="button" data-act="mclose">Close</button><button class="bis-btn primary" id="fmGo" type="button" data-act="gofm">Go to Field Management</button></div></div></div>`; }
 function rCreate(){
  if(!S.r.list.length){ (S.tried=S.tried||{}).routine=true; render(); toast('Add a routine first, or choose Skip for now.',null,'err'); return; }
  const bn=badNames(); if(bn.length){ const f=bn[0]; go(f.route); toast(bn.length+(bn.length===1?' name needs':' names need')+' fixing before you finish. Each name is used once and is up to '+NMAX+' characters.',null,'err'); return; }
- const n=S.r.list.length; rFinish(n===1?'Routine created':n+' routines created',true);
+ const bad=S.r.list.some(r=>r.items.some(i=>!i.n&&i.req));
+ if(bad){ S.r.err=true; render(); const el=document.querySelector('.ritem.err'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const b=el.querySelector('.sgb'); if(b) b.focus(); } announce('Pick one of your forms for each required item, or make it optional'); return; }
+ const bd=S.r.list.find(rDayBad);
+ if(bd){ S.r.err=true; render(); const f=document.getElementById('rd-'+bd.id+'-'+((bd.days.find(d=>dayOff(bd,d)))||bd.days[0]||1)); if(f){ f.scrollIntoView({block:'center',behavior:'smooth'}); f.focus({preventScroll:true}); } toast('Fix the days of the week on '+(bd.name||'your routine')+' before you create it.',null,'err'); return; }
+ S.r.err=false; const n=S.r.list.length; rFinish(n===1?'Routine created':n+' routines created',true);
 }
 function rClick(a,t,id){
+ const r=t.dataset.r?rById(t.dataset.r):rById(id);
+ if(a==='rtab'){ S.r.tab=t.dataset.t; render(); return focusFirst('#rt-'+S.r.tab); }
  /* every removal has Undo (D-125) */
- if(a==='rtnew') return rOpen(null,t.dataset.k,['#btn-rt-'+t.dataset.k]);
- if(a==='rtedit') return rOpen(id,null,[`[data-act=rtedit][data-id="${id}"]`]);
- if(a==='rrm'){ const i=S.r.list.findIndex(x=>x.id===id), x=S.r.list[i]; if(!x) return; S.r.list.splice(i,1); render(); autosave(); toast((x.name||'Routine')+' removed',()=>{ S.r.list.splice(Math.min(i,S.r.list.length),0,x); render(); autosave(); }); return focusFirst('#btn-rt-blank'); }
+ const rUndoRm=(x,i,label)=>toast(label+' removed',()=>{ S.r.list.splice(Math.min(i,S.r.list.length),0,x); render(); autosave(); focusFirst('#btn-radd','#btn-rnew'); });
+ if(a==='radd'){ const i=S.r.list.findIndex(x=>x.tpl==='sod'); if(i>=0){ const x=S.r.list.splice(i,1)[0]; render(); autosave(); rUndoRm(x,i,x.name||'Template'); return focusFirst('#btn-radd'); } else { const b=Object.assign({id:'r'+(++S.r.n),apply:[]},rTplBody()); if(nameCount(S.r.list,b.name)) b.name=uniqueName(S.r.list,b.name); S.r.list.push(b); announce('Template added'); } render(); autosave(); return focusFirst('#btn-radd'); }
+ if(a==='rnew'){ const id2='r'+(++S.r.n); S.r.list.push({id:id2,tpl:null,name:'',when:'Every working day',days:[1],dirty:false,items:[],apply:[]}); S.r.rename=id2; S.r.nameErr=null; render(); autosave(); const el=$('#rn-'+id2); if(el) { el.focus(); el.scrollIntoView({block:'center'}); } return; }
+ if(a==='rrm'){ const i=S.r.list.findIndex(x=>x.id===id), x=S.r.list[i]; if(!x) return; S.r.list.splice(i,1); render(); autosave(); rUndoRm(x,i,x.name||'Routine'); return focusFirst('#btn-radd','#btn-rnew'); }
+ if(a==='rday'){ const d=+id, on=r.days.includes(d); if(!on&&dayOff(r,d)) return; r.days=on?r.days.filter(x=>x!==d):[...r.days,d].sort((p,q)=>p-q); return rChanged(r,'#rd-'+r.id+'-'+d); }
+ if(a==='rren'){ S.r.rename=id; render(); const el=$('#rn-'+id); if(el){ el.focus(); el.select(); } return; }
+ if(a==='rreset'){ const keep={id:r.id,apply:r.apply}; Object.assign(r,rTplBody(),keep); S.r.rename=null; S.r.editing=null; render(); autosave(); return focusFirst(`[data-act=rren][data-id="${id}"]`); }
+ if(a==='ritemreq'){ const it=r.items.find(x=>x.id===id); it.req=t.dataset.v==='req'; return rChanged(r,`#rq-${r.id}-${id}-${t.dataset.v}`); }
+ if(a==='ritemrm'){ const i=r.items.findIndex(x=>x.id===id), it=r.items[i]; if(!it) return; r.items.splice(i,1); rChanged(r,`#radd-${r.id}`); return toast((it.n||it.slot||'Item')+' removed',()=>{ const rr=rById(r.id); if(!rr) return; rr.items.splice(Math.min(i,rr.items.length),0,it); rr.dirty=true; render(); autosave(); }); }
+ if(a==='ritemed'){ S.r.editing=r.id+'-'+id; render(); return sgOpen('rp-'+r.id+'-'+id); }
+ if(a==='ritemcancel'){ const k=S.r.editing; S.r.editing=null; render(); return focusFirst(k?`[data-act=ritemed][data-r="${k.split('-')[0]}"][data-id="${k.split('-')[1]}"]`:''); }
+ if(a==='raddopen'){ S.r.adding=r.id; render(); return sgOpen('ra-'+r.id); }
+ if(a==='raddcancel'){ S.r.adding=null; render(); return focusFirst('#radd-'+r.id); }
+ if(a==='rdetach'){ r.apply=r.apply.filter(x=>x!==id); render(); autosave(); return focusFirst('#sgb-rap-'+r.id); }
  if(a==='rcreate') return rCreate();
- if(a==='rskip'){ /* Wave 1 has no drafts: Skip for now discards what was started (D-124), with Undo */ const had=S.r.list; S.r.list=[]; return rFinish(had.length?'Skipped for now. The routines you started weren’t saved.':'Skipped for now',false,had.length?()=>{ S.r.list=had; S.done=false; S.bannerOff=false; go('routine'); autosave(); }:null); }
- /* inside the Create / Edit routine modal */
- const m=S.m; if(!m||m.kind!=='rt') return;
- if(a==='rtsave') return rtSave();
-
-
- if(a==='rtreset'){ const was=JSON.parse(JSON.stringify(m)); rtFill(m,m.start); m.req=[]; m.opt=[]; m.showOpt=false; m.err=false; rtModal(); focusFirst('#mName'); return toast('Reset to the '+(RTPL.find(t=>t.k===m.start)||{}).name+' template',()=>{ if(S.m!==m) return; Object.assign(m,was); rtModal(); }); }
- if(a==='rtaddf'){ return sgOpen(t.dataset.k==='opt'?'rtopt':'rtreq'); }
- if(a==='rtshowopt'){ m.showOpt=true; rtModal(); return sgOpen('rtopt'); }
- if(a==='rtoptrm'){ const had=m.opt.slice(); m.opt=[]; m.showOpt=false; rtModal(); focusFirst('.rt-addopt'); if(had.length) toast(had.length===1?had[0]+' removed':had.length+' optional forms removed',()=>{ if(S.m!==m) return; m.opt=had; m.showOpt=true; rtModal(); }); return; }
- if(a==='rtslotrm'){ const i=+t.dataset.i, s=m.slots[i]; m.slots.splice(i,1); rtModal(); focusFirst('#sgb-rtreq'); return toast((s.f||s.kind)+' removed',()=>{ if(S.m!==m) return; m.slots.splice(Math.min(i,m.slots.length),0,s); rtModal(); }); }
- if(a==='selc'){ m.when=t.dataset.v; rtModal(); return focusFirst('#sc-when-'+m.when.replace(/\W/g,'')); }
- if(a==='rtday'){ const d=+id; m.days=m.days.includes(d)?m.days.filter(x=>x!==d):[...m.days,d].sort((p,q)=>p-q); rtModal(); return focusFirst('#rtd-'+d); }
+ if(a==='rskip'){ /* Wave 1 has no drafts: Skip for now discards what was started (D-124), with Undo */ const had=S.r.list; S.r.list=[]; S.r.err=false; return rFinish(had.length?'Skipped for now. The routines you started weren’t saved.':'Skipped for now',false,had.length?()=>{ S.r.list=had; S.done=false; S.bannerOff=false; go('routine'); autosave(); }:null); }
 }
 
 /* ============ Field Management after setup (D-122): empty states and "Needs crews" ============
@@ -1508,7 +1216,7 @@ function fm(){
   else body=`<div class="fm-stats"><div class="fm-stat"><b>${SS.filter(x=>x.crews.length).length}/${SS.length}</b><span>${pw().many} with crews</span></div><div class="fm-stat"><b>${JJ.filter(x=>x.crews.length).length}/${JJ.length}</b><span>${jw().many} with crews</span></div><div class="fm-stat"><b>${S.r.list.length}</b><span>Routines</span></div></div><p class="rnote" style="margin-top:12px">What’s done and what’s missing today shows here once your routines start running.</p>`;
  } else if(tab==='sites') body=SS.length?table(SS,false):empty('fa-location-dot','No '+pw().many+' yet','Create a '+pw().one+', then put your crews in it.',setupBtn);
  else if(tab==='jobs') body=JJ.length?table(JJ,true):empty('fa-briefcase','No '+jw().lmany+' yet',jw().many+' are optional. Create one when you have work with a start and an end.',setupBtn);
- else body=(cr.length&&!SS.length&&!JJ.length?smsg('info','',`Your crews aren’t in a ${pw().one} or ${jw().one} yet. Create a ${pw().one} or ${jw().one}, then put your crews in it.`,'margin-bottom:12px'):'')+(cr.length?`<ul class="clist" aria-label="Crews">${cr.map(c=>`<li><span class="n">${esc(c.name)}</span><span class="bis-counter" title="${c.members.length} people">${c.members.length}</span><button class="ed rm" type="button" data-act="fmcrewrm" data-id="${c.id}" aria-label="Remove ${esc(c.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></li>`).join('')}</ul>`:empty('fa-helmet-safety','No crews yet','Crews are the groups of people who work together.',setupBtn));
+ else body=(cr.length&&!SS.length&&!JJ.length?`<div class="bis-banner" role="status" style="margin-bottom:12px"><span class="b-icon"><i class="fa-solid fa-circle-info" aria-hidden="true"></i></span><div class="b-body">Your crews aren’t in a ${pw().one} or ${jw().one} yet. Create a ${pw().one} or ${jw().one}, then put your crews in it.</div></div>`:'')+(cr.length?`<ul class="clist" aria-label="Crews">${cr.map(c=>`<li><span class="n">${esc(c.name)}</span><span class="bis-counter" title="${c.members.length} people">${c.members.length}</span><button class="ed rm" type="button" data-act="fmcrewrm" data-id="${c.id}" aria-label="Remove ${esc(c.name)}"><i class="fa-regular fa-trash-can" aria-hidden="true"></i></button></li>`).join('')}</ul>`:empty('fa-helmet-safety','No crews yet','Crews are the groups of people who work together.',setupBtn));
  return `<div class="bis-grid setup"><div class="settitle"><i class="fa-solid fa-location-dot" aria-hidden="true"></i><h1 style="font-size:18px;font-weight:500">Field Management</h1></div><div style="grid-column:span 12">${nav}</div><section class="c-12 card" aria-label="${tabs.find(x=>x[0]===tab)[1]}">${body}</section></div>`;
 }
 
@@ -1516,7 +1224,7 @@ function fm(){
 document.addEventListener('click',e=>{
  const t=e.target.closest('[data-act]'); if(!t) return; const a=t.dataset.act, id=t.dataset.id;
  if(t.type==='checkbox'){ if(t.getAttribute('aria-disabled')==='true'){ e.preventDefault(); } return; }
- if(a==='overlay'){ if(e.target===t&&!mGuard()) closeModal(); return; }
+ if(a==='overlay'){ if(e.target===t) closeModal(); return; }
  if(a==='nav'){ const n=t.dataset.n; if(n==='Home') go('home'); else if(n==='Field') go(S.route==='home'?(S.done?'fm':isStarted()?S.resume:'welcome'):S.route); return; }
  if(a==='goto') return go(t.dataset.r);
  if(a==='remind'){ S.bannerOff=true; render(); return toast('We’ll remind you in 3 days'); }
@@ -1529,15 +1237,13 @@ document.addEventListener('click',e=>{
  if(a==='scratch') return openModal({type:'create',name:''},['[data-act=scratch]','#crewlist .ed']);
  if(a==='edit'){ const c=S.crews.find(x=>x.id===id); return openModal({type:'edit',crewId:id,locId:c.locId,name:c.name,members:c.members.slice(),sup:c.sup.slice()},[c.locId?`input[data-act=sel][data-id="${c.locId}"]`:'',`[data-act=edit][data-id="${id}"].ed`]); }
  if(a==='swday'){ const m=S.m, d=+id; m.wd=m.wd.includes(d)?m.wd.filter(x=>x!==d):[...m.wd,d].sort((p,q)=>p-q); modal(); const b=document.getElementById('swd-'+d); if(b) b.focus(); return; }
- if(a==='mclose'){ if(t.classList.contains('x')&&mGuard()) return; return closeModal(); }  /* × asks first when there are changes; Cancel just closes */
- if(a==='mwdiscard') return closeModal();
- if(a==='mwsave'){ const p=$('#modal .bis-modal-f .bis-btn.primary'); if(p&&!p.disabled) return p.click(); announce('Fix the fields marked in red first'); return focusFirst('#modal [aria-invalid=true]','#mName'); }
+ if(a==='mclose') return closeModal();
  if(a==='msave') return saveModal();
  if(a==='pkdone') return closePk(t.dataset.k,false);
  if(a==='pkcancel') return closePk(t.dataset.k,true);
  if(a==='pick'){ const k=t.dataset.k; pick(k,id); const i=document.querySelector(`[data-pkin="${k}"]`); if(i) i.focus(); return; }
  if(a==='unpick'){ const k=t.dataset.k; unpick(k,id); const i=document.querySelector(`[data-pkin="${k}"]`); if(i) i.focus(); return; }
- if(a==='bulkall'){ LOCS.filter(r=>!crewOfLoc(r.id)).forEach(r=>S.sel.add(r.id)); render(); announce(S.sel.size+' selected'); return focusFirst('[data-act=bulkall]','[data-act=bulkclear]'); }
+ if(a==='bulkall'){ LOCS.filter(r=>!crewOfLoc(r.id)).forEach(r=>S.sel.add(r.id)); render(); announce(S.sel.size+' selected'); return focusFirst('[data-act=bulkall]'); }
  if(a==='bulkclear'){ S.sel.clear(); render(); announce('Selection cleared'); return focusFirst(`input[data-act=sel][data-id="${S.tf}"]`); }
  if(a==='bulkmake') return bulkMake();
  /* Site step */
@@ -1558,36 +1264,32 @@ document.addEventListener('click',e=>{
  if(a==='detach'){ const st=siteById(t.dataset.s), c=t.dataset.c, prev=st.crews.slice(), cn=S.crews.find(x=>x.id===c); st.crews=st.crews.filter(x=>x!==c); render(); focusFirst(`input[data-act=csel][data-id="${t.dataset.s}"]`,`[data-act=sedit][data-id="${t.dataset.s}"]`); autosave(); return toast((cn?cn.name:'Crew')+' removed from '+st.name,()=>{ st.crews=prev; render(); autosave(); }); }
  if(a==='sgopen') return SG.open===id?sgClose(id,true):sgOpen(id);
  if(a==='sgfopen'){ if(SG.open!==id) return sgOpen(id); const f=document.getElementById('sgb-'+id); return f&&f.focus(); }
- if(a==='sgchev') return SG.open===id?sgClose(id,true):sgOpen(id);
- if(a==='sgmore'){ SG.shown+=SG_PAGE; sgRedraw(id); return sgListRedraw(id); }
- /* clear: the typed text first; with nothing typed, every chip (with Undo, D-125) */
- if(a==='sgclear'){ const c=SGD[id]; if(SG.open===id&&SG.q){ SG.q=''; SG.shown=SG_PAGE; SG.hl=-1; sgRedraw(id); sgListRedraw(id); return focusFirst('#sgb-'+id); }
-  if(!c.multi) return; const prev=c.vals().slice(), mm=S.m; if(!prev.length) return; c.set([]); SG.dirty=true; if(SG.open===id){ sgRedraw(id); sgListRedraw(id); } else if(c.after) c.after(); else sgRedraw(id);
-  const one=prev.length===1&&c.opts().find(x=>String(x.v)===String(prev[0])); return toast((one?one.l:prev.length+' '+(c.what||'items'))+' removed',()=>{ if(S.m!==mm) return; c.set(prev); SG.dirty=true; if(SG.open===id){ sgRedraw(id); sgListRedraw(id); } else if(c.after) c.after(false); else sgRedraw(id); }); }
+ if(a==='sgclear'){ const c=SGD[id]; c.set([]); SG.dirty=true; if(SG.open===id){ sgRedraw(id); return sgListRedraw(id); } return c.after?c.after():sgRedraw(id); }
  if(a==='sgrm'){ /* chip X or bin: removed with Undo (D-125); a removal inside a dialog can only be undone while that dialog is open */ const c=SGD[id], prev=c.vals().slice(), v=t.dataset.v, o=c.opts().find(x=>String(x.v)===String(v)), mm=S.m; c.set(prev.filter(x=>String(x)!==String(v))); if(c.after) c.after(); else sgRedraw(id); return toast(((o&&o.l)||'Item')+' removed',()=>{ if(S.m!==mm) return; c.set(prev); SG.dirty=true; if(c.after) c.after(false); else sgRedraw(id); }); }
- if(a==='sgdone') return sgClose(id,true);
+ if(a==='sgdone') return sgClose(id,true,false);
+ if(a==='sgcancel') return sgClose(id,true,true);
  if(a==='crewrm') return removeCrew(id);
  if(a==='siterm') return askRemoveSite(id,t);
  if(a==='rmcancel'){ const f=$('#rmpop').dataset.for; closePop(); return focusFirst(`[data-act=siterm][data-id="${f}"]`); }
  if(a==='rmgo'){ closePop(); return removeSite(id); }
  if(a==='fmcrewrm') return removeCrew(id);
  if(a==='undo'){ runUndo(); return; }
- if(a==='pfilt'){ PF.f=t.dataset.f; PKEEP.clear(); render(); return focusFirst('#pf-'+PF.f); }
  if(a==='ccont'){ const bc=S.crews.filter(c=>nameProb(S.crews,c)); if(bc.length){ render(); toast(bc.length+(bc.length===1?' crew name needs':' crew names need')+' fixing. Each crew needs its own name, up to '+NMAX+' characters.',null,'err'); return; } if(S.crews.length) return go('site'); (S.tried=S.tried||{}).crew=true; render(); toast('Create at least one crew to continue.',null,'err'); return; }
  if(a==='scont'){ const J=JOB(), st=P().sites, nx=J?'routine':'job'; if(J&&!st.length) return go(nx); const bn=st.filter(x=>nameProb(st,x)); if(bn.length){ render(); toast(bn.length+(bn.length===1?' name needs':' names need')+' fixing. Each '+K().lone+' needs its own name, up to '+NMAX+' characters. Use the pencil to rename.',null,'err'); setTimeout(()=>{ const el=document.querySelector('[data-act=sedit][data-id="'+bn[0].id+'"]'); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus({preventScroll:true}); } },60); return; } const need=st.filter(x=>!x.crews.length); if(st.length&&!need.length) return go(nx); if(!st.length){ const lv=!J&&P().step===1; P().blk=lv?1:2; render(); toast(lv?`Set up your types of place first, then create your ${K().many}.`:`Create a ${K().one} first, or choose “I don’t need ${K().many}”.`,null,'err'); setTimeout(()=>{ const el=document.getElementById('acc'+P().blk); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); const f=el.querySelector('button,input,select,[tabindex="0"]'); if(f) f.focus({preventScroll:true}); } },60); return; } P().tried=true; if(P().step<3) P().step=3; render(); const first=need[0]; toast(`${need.length} ${need.length===1?K().one:K().many} still ${need.length===1?'needs':'need'} crews. Add crews, or choose “${sitesWith()?'Save and add the rest later':'Add crews later'}”.`,null,'err'); setTimeout(()=>{ const el=$('#sgb-sc-'+first.id); if(el){ el.scrollIntoView({block:'center',behavior:'smooth'}); el.focus({preventScroll:true}); } },60); return; }
  if(a==='gofm'){ S.m=null; modal(); return go('fm'); }
  if(a==='toastx'){ $('#toast').innerHTML=''; UNDO=null; return; }
  if(a==='sgpick') return sgPick(id,t.dataset.v);
- if(/^(rt[a-z]+|rrm|rcreate|rskip|selc)$/.test(a)) return rClick(a,t,id);
+ if(/^r(tab|add|new|rm|ren|reset|create|skip|detach|addopen|addcancel|day)$|^ritem/.test(a)) return rClick(a,t,id);
  /* import modal */
  if(a==='ifilter'){ S.m.f=t.dataset.f==='all'?'all':Number(t.dataset.f); return impRe(); }
  if(a==='ihide'){ S.m.hide=!S.m.hide; return impRe('[data-act=ihide]'); }
- if(a==='multi'){ const p=P(); if(p.multi){ bEnd(); return focusFirst('[data-act=multi]'); } p.multi=true; bStart(p); p.csel.clear(); p.targets=[]; SG.open=null; render(); announce(p.multi?'Bulk add crews: tick '+K().lmany+', then choose crews':'Bulk add crews is off'); return focusFirst('[data-act=multi]'); }
+ if(a==='multi'){ const p=P(); p.multi=!p.multi; p.csel.clear(); p.targets=[]; SG.open=null; render(); announce(p.multi?'Bulk add crews: tick '+K().lmany+', then choose crews':'Bulk add crews is off'); return focusFirst('[data-act=multi]'); }
  if(a==='msall'){ P().sites.forEach(x=>P().csel.add(x.id)); render(); announce(P().csel.size+' selected'); return focusFirst('[data-act=msall]','[data-act=mdesel]'); }
  if(a==='mdesel'){ P().csel.clear(); P().targets=[]; render(); announce('Selection cleared'); return focusFirst('[data-act=msall]','[data-act=multi]'); }
  if(a==='msadd'){ const p=P(), sel=p.sites.filter(x=>p.csel.has(x.id)), cr=p.targets.filter(id=>S.crews.some(x=>x.id===id)); if(!sel.length||!cr.length) return; sel.forEach(s=>cr.forEach(cid=>{ if(!s.crews.includes(cid)) s.crews.push(cid); })); p.csel.clear(); p.targets=[]; render(); autosave(); toast((cr.length===1?'1 crew':cr.length+' crews')+' added to '+(sel.length===1?sel[0].name:sel.length+' '+K().many)); return focusFirst('[data-act=msall]','[data-act=multi]'); }
  if(a==='iall'){ impVisible().filter(impPickable).forEach(x=>S.m.sel.add(x.id)); announce(S.m.sel.size+' selected'); return impRe('[data-act=iall]'); }
  if(a==='idesel'){ S.m.sel.clear(); S.m.lvErr=false; announce('Selection cleared'); return impRe('[data-act=iall]'); }
+ if(a==='iclrlv'){ S.m.lvl={}; S.m.f='all'; announce('Types cleared'); return impRe('[data-act=iall]'); }
  if(a==='iaccept'){ const m=S.m; if(m.lv===null){ m.lvErr=true; announce('Choose a type first'); impRe(); const b=document.getElementById('sgb-ilv'); if(b) b.focus(); return; } const n=m.sel.size; m.sel.forEach(x=>{ m.lvl[x]=m.lv; }); m.sel.clear(); m.lv=null; announce(n+(n===1?' item':' items')+' given a type'); return impRe('#imq'); }
  if(a==='iunset'){ delete S.m.lvl[id]; return impRe(); }
 });
@@ -1596,7 +1298,7 @@ document.addEventListener('click',e=>{ const ch=e.target.closest&&e.target.close
 let TD=null,TDt=null,TDm=null,TDd,TDx=0;
 const tClear=()=>{ document.querySelectorAll('.trow.dz-in,.trow.dragging').forEach(x=>x.classList.remove('dz-in','dragging')); const l=document.getElementById('tline'); if(l) l.hidden=true; };
 const tRowAt=(list,y)=>{ let best=null,bd=1e9; list.querySelectorAll('.trow').forEach(r=>{ const b=r.getBoundingClientRect(), d=y<b.top?b.top-y:y>b.bottom?y-b.bottom:0; if(d<bd){ bd=d; best=r; } }); return bd<=12?best:null; };
-document.addEventListener('pointerdown',e=>{ document.querySelectorAll('.trow[draggable]').forEach(r=>r.removeAttribute('draggable')); const r=e.target.closest&&e.target.closest('.trow'); if(r&&S.s.lv>1&&!e.target.closest('.bsel,.tbtns')) r.setAttribute('draggable','true'); });
+document.addEventListener('pointerdown',e=>{ document.querySelectorAll('.trow[draggable]').forEach(r=>r.removeAttribute('draggable')); const r=e.target.closest&&e.target.closest('.trow'); if(r&&S.s.lv>1&&!e.target.closest('.bis-sg,.tbtns')) r.setAttribute('draggable','true'); });
 document.addEventListener('dragstart',e=>{ const r=e.target.closest&&e.target.closest('.trow'); if(!r) return; TD=+r.dataset.i; TDt=null; TDd=undefined; TDx=e.clientX-r.getBoundingClientRect().left; r.classList.add('dragging'); e.dataTransfer.effectAllowed='move'; e.dataTransfer.setData('text/plain',String(TD)); });
 document.addEventListener('dragover',e=>{ if(TD===null) return; const list=document.getElementById('tlist'); document.querySelectorAll('.trow.dz-in').forEach(x=>x.classList.remove('dz-in')); const l0=document.getElementById('tline'); if(l0) l0.hidden=true; TDt=null; if(!list||!list.contains(e.target)) return;
  const r=tRowAt(list,e.clientY); if(!r) return; e.preventDefault();
@@ -1615,17 +1317,17 @@ document.addEventListener('dragover',e=>{ if(TD===null) return; const list=docum
 document.addEventListener('drop',e=>{ if(TD===null||TDt===null) return; e.preventDefault(); const from=TD,t=TDt,m=TDm,d=TDd; TD=null; TDt=null; tClear(); tDrop(from,t,m,d); });
 document.addEventListener('dragend',()=>{ TD=null; TDt=null; tClear(); });
 document.addEventListener('click',e=>{ const row=e.target.closest&&e.target.closest('.irow,.crow-h,.bis-trow,.slist.multi>li'); if(!row||e.target.closest('button,input,a,[data-sg]')) return; const cb=row.querySelector('input.bis-check:not(:disabled)'); if(cb&&cb.getAttribute('aria-disabled')!=='true') cb.click(); });
-document.addEventListener('mousedown',e=>{ if(e.target.closest('.dd,.bs-pop')) e.preventDefault(); });  /* keep the field focused while picking with the mouse */
+document.addEventListener('mousedown',e=>{ if(e.target.closest('.dd,.sgl')) e.preventDefault(); });  /* keep the field focused while picking with the mouse */
 document.addEventListener('change',e=>{ const t=e.target;
  if(t.dataset.act==='sel'){ if(t.getAttribute('aria-disabled')==='true'){ t.checked=false; return; } t.checked?S.sel.add(t.dataset.id):S.sel.delete(t.dataset.id); S.tf=t.dataset.id; keepFocus(render); announce(S.sel.size+' selected'); }
  else if(t.dataset.act==='csel'){ const id=t.dataset.id; t.checked?P().csel.add(id):P().csel.delete(id); P().ctf=id; keepFocus(render); announce(P().csel.size+' selected'); }
  else if(t.dataset.act==='isel'){ const id=t.dataset.id, m=S.m; t.checked?m.sel.add(id):m.sel.delete(id); m.ctf=id; impRe(); announce(m.sel.size+' selected'); }
  else if(t.dataset.act==='selall'){ LOCS.filter(r=>!crewOfLoc(r.id)).forEach(r=>t.checked?S.sel.add(r.id):S.sel.delete(r.id)); keepFocus(render); announce(S.sel.size+' selected'); } });
 document.addEventListener('input',e=>{ const t=e.target;
+ if(t.dataset.act==='rname'){ const c=$('#rncount'); if(c) c.textContent=t.value.length+'/'+NMAX; if(S.r.nameErr){ S.r.nameErr=null; const m2=document.querySelector('.rnm'); if(m2) m2.remove(); t.removeAttribute('aria-invalid'); } }
  if(t.id==='mName'){ S.m.name=t.value; nameUi(); }
  else if(t.dataset.act==='iq'){ S.m.q=t.value; $('#implist').innerHTML=impRows(); }
- else if(t.dataset.sgq){ const sid=t.dataset.sgq, v=t.value, c=SGD[sid]; if(SG.open!==sid){ sgOpen(sid); const f=document.getElementById('sgb-'+sid); if(f) f.value=v; } SG.q=v; SG.shown=SG_PAGE; SG.hl=sgFiltered(sid).length?0:-1; sgListRedraw(sid);
-  const w=document.querySelector(`[data-sg="${sid}"]`), show=!!v.trim()||(c.multi&&!c.list&&c.vals().length>0); if(w) w.querySelectorAll('.bs-x,.bs-dv').forEach(n=>{ n.hidden=!show; }); }
+ else if(t.dataset.sgq){ const sid=t.dataset.sgq, v=t.value; if(SG.open!==sid){ sgOpen(sid); const f=document.getElementById('sgb-'+sid); if(f) f.value=v; } SG.q=v; SG.hl=0; sgListRedraw(sid); }
  else if(t.dataset.pkin){ const k=t.dataset.pkin; S.m[k+'q']=t.value; openPk(k); S.m.hl[k]=0; pkRefresh(k); }
  else if(t.dataset.act==='msearch'){ const q=t.value.toLowerCase(); $('#mlist').innerHTML=peopleList(S.m.members.filter(id=>user(id).n.toLowerCase().includes(q)||user(id).l.includes(q)),{key:'locked',label:'Crew members, from your user hierarchy',empty:'No one matches “'+t.value.replace(/[<>&]/g,'')+'”',icon:'fa-magnifying-glass'}); } });
 document.addEventListener('focusin',e=>{ const t=e.target;
@@ -1635,11 +1337,11 @@ document.addEventListener('focusin',e=>{ const t=e.target;
 document.addEventListener('focusout',e=>{ const w=e.target.closest&&e.target.closest('[data-pk]'); if(!w) return; const k=w.dataset.pk; setTimeout(()=>{ if(S.m&&S.m.open===k&&!document.activeElement.closest('[data-pk="'+k+'"]')){ S.m.open=null; pkRefresh(k); } },120); });
 document.addEventListener('click',e=>{ const i=e.target.closest&&e.target.closest('[data-pkin]'); if(i&&S.m&&S.m.open!==i.dataset.pkin){ openPk(i.dataset.pkin); pkRefresh(i.dataset.pkin); } });
 
-document.addEventListener('focusout',e=>{ const w=e.target.closest&&e.target.closest('[data-sg]'); if(!w) return; const id=w.dataset.sg; setTimeout(()=>{ if(SG.open===id&&!document.activeElement.closest('[data-sg="'+id+'"]')) sgClose(id,false); },120); });
-document.addEventListener('click',e=>{ if(SG.open&&e.target.isConnected&&!e.target.closest('[data-sg],[data-sgopen]')) sgClose(SG.open,false); });  /* data-sgopen: a button that opens a list (Add form) isn't a click outside */  /* isConnected: a pick redraws the list, so the clicked row may be gone already */
+document.addEventListener('focusout',e=>{ const t0=e.target; if(t0.dataset&&t0.dataset.act==='rname') return rNameSave(t0.dataset.id,t0.value,false); const w=e.target.closest&&e.target.closest('[data-sg]'); if(!w) return; const id=w.dataset.sg; setTimeout(()=>{ if(SG.open===id&&!document.activeElement.closest('[data-sg="'+id+'"]')) sgClose(id,false); },120); });
+document.addEventListener('click',e=>{ if(SG.open&&!e.target.closest('[data-sg]')) sgClose(SG.open,false); });
 document.addEventListener('click',e=>{ if($('#rmpop')&&!e.target.closest('#rmpop')&&!e.target.closest('[data-act=siterm]')) closePop(); },true);
 /* clicking in a list or on the field's frame keeps the cursor in the field, so the list stays open while you pick (BisSelect) */
-document.addEventListener('mousedown',e=>{ const t=e.target; if(t.closest&&t.closest('.bsel .bs-pop, .bsel.field .bs-f')&&t.tagName!=='INPUT') e.preventDefault(); });
+document.addEventListener('mousedown',e=>{ const t=e.target; if(t.closest&&t.closest('.bis-sg .sgp, .bis-sg .selbox')&&t.tagName!=='INPUT') e.preventDefault(); });
 /* arrow, Home and End move between the ticks of a list */
 function navList(e,sel){ const boxes=[...document.querySelectorAll(sel)].filter(i=>!i.disabled), i=boxes.indexOf(e.target); if(i<0) return false; let n=null; if(e.key==='ArrowDown') n=boxes[i+1]; else if(e.key==='ArrowUp') n=boxes[i-1]; else if(e.key==='Home') n=boxes[0]; else if(e.key==='End') n=boxes[boxes.length-1]; else return false; e.preventDefault(); if(n) n.focus(); return true; }
 
@@ -1654,15 +1356,15 @@ document.addEventListener('keydown',e=>{
  const t=e.target, m=S.m, mod=e.ctrlKey||e.metaKey;
  if(e.key==='Escape'&&$('#rmpop')){ e.preventDefault(); const f=$('#rmpop').dataset.for; closePop(); return focusFirst(`[data-act=siterm][data-id="${f}"]`); }
  if(mod&&(e.key==='z'||e.key==='Z')&&UNDO&&!(t.matches&&t.matches('input,textarea'))){ e.preventDefault(); return runUndo(); }
+ if(t.dataset&&t.dataset.act==='rname'){ if(e.key==='Enter'){ e.preventDefault(); return rNameSave(t.dataset.id,t.value,true); } if(e.key==='Escape'){ e.preventDefault(); const id=t.dataset.id; S.r.rename=null; render(); return focusFirst(`[data-act=rren][data-id="${id}"]`,'#btn-rnew'); } }
  if(t.dataset&&t.dataset.act==='jword'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); const i=Math.max(0,Math.min(JWORDS.length-1,JWORDS.indexOf(S.j.word)+k)); S.j.word=JWORDS[i]; render(); autosave(); focusFirst('#jw-'+JWORDS[i].replace(/ /g,'-')); } return; }
- /* SelectionCard group: arrows move the pick */
- if(t.dataset&&t.dataset.act==='selc'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k&&S.m&&S.m.kind==='rt'){ e.preventDefault(); const i=(RWHEN.indexOf(S.m.when)+k+RWHEN.length)%RWHEN.length; S.m.when=RWHEN[i]; rtModal(); return focusFirst('#sc-when-'+S.m.when.replace(/\W/g,'')); } if((e.key===' '||e.key==='Enter')&&S.m&&S.m.kind==='rt'){ e.preventDefault(); t.click(); } return; }
+ if(t.dataset&&t.dataset.act==='ritemreq'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); const r=rById(t.dataset.r), it=r.items.find(x=>x.id===t.dataset.id); it.req=k<0; return rChanged(r,`#rq-${r.id}-${it.id}-${it.req?'req':'opt'}`); } return; }
+ if(t.dataset&&t.dataset.act==='rtab'){ const k={ArrowRight:1,ArrowDown:1,ArrowLeft:-1,ArrowUp:-1}[e.key]; if(k){ e.preventDefault(); S.r.tab=k>0?'scratch':'tpl'; render(); return focusFirst('#rt-'+S.r.tab); } return; }
  /* single select (BisSelect): Arrow keys open and move, Enter opens or picks, Esc closes, Tab leaves */
  const sgw=t.closest&&t.closest('[data-sg]');
- if(sgw&&t.id==='sgb-'+sgw.dataset.sg){ const id=sgw.dataset.sg, c=SGD[id], open=SG.open===id, all=sgFiltered(id).length;
-  /* arrows move; past the last shown option, the next 10 load (like Load more) */
-  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!open) return sgOpen(id); if(e.key==='ArrowDown'){ if(SG.hl>=Math.min(all,SG.shown)-1&&all>SG.shown){ SG.shown+=SG_PAGE; sgRedraw(id); } SG.hl=Math.min(SG.hl+1,Math.min(all,SG.shown)-1); } else SG.hl=Math.max(0,SG.hl-1); return sgListRedraw(id); }
-  if(e.key==='Backspace'&&c.multi&&!c.list&&!t.value){ const v=c.vals(); if(v.length){ e.preventDefault(); c.set(v.slice(0,-1)); SG.dirty=true; sgRedraw(id); if(open) sgListRedraw(id); else if(c.after) c.after(); } return; }
+ if(sgw&&(t.classList.contains('sgb')||t.classList.contains('sgq'))){ const id=sgw.dataset.sg, open=SG.open===id, n=sgFiltered(id).length;
+  if(e.key==='ArrowDown'||e.key==='ArrowUp'){ e.preventDefault(); if(!open) return sgOpen(id); SG.hl=e.key==='ArrowDown'?Math.min(SG.hl+1,n-1):(SG.hl<=0?n-1:SG.hl-1); return sgListRedraw(id); }
+  if(e.key==='Backspace'&&SGD[id].multi&&t.classList.contains('sgq')&&!t.value){ const v=SGD[id].vals(); if(v.length){ e.preventDefault(); SGD[id].set(v.slice(0,-1)); SG.dirty=true; sgRedraw(id); if(open) sgListRedraw(id); else if(SGD[id].after) SGD[id].after(); } return; }
   if(e.key==='Enter'&&!mod){ e.preventDefault(); return open?sgPickHl(id):sgOpen(id); }
   if(e.key==='Escape'&&open){ e.preventDefault(); e.stopPropagation(); return sgClose(id,true); }
   if(e.key==='Tab'&&open&&!SGD[id].multi) sgClose(id,false);
@@ -1682,11 +1384,9 @@ document.addEventListener('keydown',e=>{
    if((e.key==='a'||e.key==='A')&&mod){ e.preventDefault(); impVisible().filter(impPickable).forEach(x=>m.sel.add(x.id)); announce(m.sel.size+' selected'); return impRe(); }
    if(e.key==='Enter'&&!mod){ e.preventDefault(); if(m.sel.size&&!JOB()) return sgOpen('ilv'); return t.click(); }
   }
-  /* Esc with a picker list open only closes the list and keeps the picks, wherever focus is (Mika, Dec 15); the next Esc closes the dialog */
-  if(e.key==='Escape'&&SG.open){ e.preventDefault(); return sgClose(SG.open,true); }
-  if(e.key==='Escape'){ e.preventDefault(); const w=t.closest&&t.closest('[data-pk]'); if(w&&m.open===w.dataset.pk) return closePk(w.dataset.pk,false); if(m.kind==='imp'&&m.sel.size){ m.sel.clear(); announce('Selection cleared'); return impRe(); } if(mGuard()) return; return closeModal(); }
+  if(e.key==='Escape'){ e.preventDefault(); const w=t.closest&&t.closest('[data-pk]'); if(w&&m.open===w.dataset.pk) return closePk(w.dataset.pk,false); if(m.kind==='imp'&&m.sel.size){ m.sel.clear(); announce('Selection cleared'); return impRe(); } return closeModal(); }
   if(e.key==='Enter'&&mod){ e.preventDefault(); return saveModal(); }
-  if(e.key==='Enter'&&t.id==='mName'){ e.preventDefault(); const n=$('#sgb-rtreq')||$('#sgb-slevel')||$('#sgb-satsite')||$('#sgb-pk-members')||$('#mSearch')||$('#sgb-pk-sup'); if(n) n.focus(); return; }
+  if(e.key==='Enter'&&t.id==='mName'){ e.preventDefault(); const n=$('#sgb-slevel')||$('#sgb-satsite')||document.querySelector('[data-pkin=members]')||$('#mSearch')||document.querySelector('[data-pkin=sup]'); if(n) n.focus(); return; }
   if(e.key==='Tab'){ const f=[...$('.bis-modal').querySelectorAll('button:not([disabled]),input:not([disabled]),[tabindex]:not([tabindex="-1"])')].filter(n=>n.offsetParent!==null); if(!f.length) return; const first=f[0], last=f[f.length-1];
    if(e.shiftKey&&document.activeElement===first){ e.preventDefault(); last.focus(); } else if(!e.shiftKey&&document.activeElement===last){ e.preventDefault(); first.focus(); } }
   return;
@@ -1716,9 +1416,7 @@ document.addEventListener('keydown',e=>{
  }
 });
 $('#jump').addEventListener('change',e=>go(e.target.value));
-/* a click outside the bulk bar and the list closes Bulk add crews and keeps what was added (it applies as you go), with Undo in the snackbar */
-addEventListener('mousedown',e=>{ if(S.m||!multiOn()) return; const t=e.target; if(!t.closest||t.closest('#bulk,.slist.multi,#foot,#toast,#review,[data-act=multi]')) return; bEnd(); });
-addEventListener('keydown',e=>{ if(e.key==='Escape'&&!S.m&&multiOn()&&!e.target.closest('.bsel')){ bEnd(); focusFirst('[data-act=multi]'); } });
+addEventListener('keydown',e=>{ if(e.key==='Escape'&&!S.m&&multiOn()&&!e.target.closest('.bis-sg')){ const p=P(); p.multi=false; p.csel.clear(); p.targets=[]; render(); focusFirst('[data-act=multi]'); } });
 (function(){ const j=$('#jump'), rv=$('#review'), menu=$('#rvmenu'), cb=$('#cb'), pc=$('#pc');
  const now=()=>{ $('#now').textContent=j.options[j.selectedIndex].text; };
  const step=d=>{ const n=j.options.length; j.selectedIndex=(j.selectedIndex+d+n)%n; go(j.value); now(); };
@@ -1733,7 +1431,6 @@ addEventListener('keydown',e=>{ if(e.key==='Escape'&&!S.m&&multiOn()&&!e.target.
 })();
 $('#portal').addEventListener('change',e=>{ S.portal=e.target.value; render(); });
 $('#viewer').addEventListener('change',e=>{ S.viewer=e.target.value; S.otherOff=false; go('home'); });
-$('#pvar').addEventListener('change',e=>{ S.pv=e.target.value; PF.f='need'; PKEEP.clear(); render(); });
 $('#ssdemo').addEventListener('change',e=>{ const v=e.target.value; clearTimeout(saveT);
  if(v==='live'){ SAVE.status=S.crews.length?'saved':'idle'; SAVE.skew=0; SAVE.at=Date.now(); }
  else if(v==='saving'){ SAVE.status='saving'; } else if(v==='err'){ SAVE.status='error'; }
