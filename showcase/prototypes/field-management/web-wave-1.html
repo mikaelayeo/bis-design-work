@@ -230,7 +230,7 @@ button.chip:hover,a.chip:hover{background:var(--s-lt)}
 .seg .chip{height:18px;padding:2px 4px;font:600 10px/14px var(--font);min-width:0}
 .scard .sf{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:6px 12px;border-top:1px solid var(--stroke-lt);min-height:38px}
 .scard .sf .ct{font:400 12px/16px var(--font);color:var(--text-2)}
-.oc3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.oc3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .sc{background:var(--surface);border:1px solid var(--stroke-lt);border-radius:4px;overflow:hidden;min-width:150px;display:flex;flex-direction:column;text-align:left;cursor:pointer}
 .sc:hover{border-color:var(--stroke)}
 .sc .h{display:flex;align-items:center;gap:6px;padding:6px 8px;min-height:30px;border-bottom:1px solid var(--stroke-lt)}
@@ -244,7 +244,7 @@ button.chip:hover,a.chip:hover{background:var(--s-lt)}
 .sc .ok-line{display:flex;align-items:center;gap:4px;font:600 14px/18px var(--font);color:var(--ok);height:22px}
 .sc .ok-line i{font-size:14px}
 .sc .nt{font:400 12px/16px var(--font);color:var(--text-2)}
-.ovgrid{display:grid;grid-template-columns:1fr 270px;gap:16px;align-items:start}
+.ovgrid{display:grid;grid-template-columns:minmax(0,1fr) 270px;gap:16px;align-items:start}
 .ovcol{display:flex;flex-direction:column;gap:16px;min-width:0}
 .li{display:flex;align-items:center;gap:12px;padding:8px 12px;min-height:40px;border-bottom:1px solid var(--stroke-lt);background:var(--surface);width:100%;text-align:left}
 .li:hover{background:var(--hover)}
@@ -465,13 +465,13 @@ input[type=checkbox]{width:14px;height:14px}
 /* round 3 (Mika, Dec 15) */
 .bs-ph{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:4px 4px 4px 12px;border-bottom:1px solid var(--stroke-lt);font:600 12px/16px var(--font);color:var(--text-2);background:var(--surface)}
 .bs-cl{background:none}.bs-cl:hover{background:var(--hover)}
-.bs-opts{max-height:262px}.bs-opts .bs-more{border-top:1px solid var(--stroke-lt);background:var(--surface)}
+.bs-opts{max-height:231px}/* list mode: 5½ rows (231px at 42px rows), then scroll (DS review no.16, Dec 16) */.bs-opts .bs-more{border-top:1px solid var(--stroke-lt);background:var(--surface)}
 .bs-pke{border:1px solid var(--stroke-lt);border-top:0;border-radius:0 0 4px 4px}.bs-pke .es{padding:24px 16px}
 .bs.list .bs-pk:has(.bs-pke){min-height:0}
 /* BisSnackbar · surface (pre-release Storybook) */
 .snk.bsn{top:56px;right:16px;left:auto;bottom:auto;transform:none;width:360px;max-width:calc(100vw - 32px);padding:12px 12px 16px;gap:12px;align-items:flex-start;background:#FEFEFE;color:#19191A;border-radius:8px;box-shadow:0 0 4px rgba(25,25,26,.15);overflow:hidden;font:400 14px/20px var(--font)}
 .bsn-i{padding-top:2px;font-size:16px;line-height:16px}.bsn.success .bsn-i{color:#167B00}.bsn.info .bsn-i{color:var(--primary-str)}.bsn.danger .bsn-i{color:var(--err)}
-.bsn-i i{font-weight:400}
+.bsn-i i{font-weight:900} /* DS review no.50 (Dec 16): all four statuses use the solid icon */
 .bsn-b{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
 .bsn-h{display:flex;justify-content:space-between;gap:8px;align-items:flex-start}.bsn-h b{font:600 14px/18px var(--font)}
 .snk.bsn .bsn-x{color:#C9C9CE;padding:2px 6px;font-size:12px;line-height:12px;background:none}.snk.bsn .bsn-x:hover{color:var(--icon);background:var(--hover)}
@@ -495,9 +495,9 @@ input[type=checkbox]{width:14px;height:14px}
 .sh{align-items:flex-start}
 /* summary card hover popover (Figma 971:22508, BisPopover) */
 .oc4w{position:relative;display:inline-flex}
-.ocp{display:none;position:absolute;top:calc(100% + 10px);left:50%;transform:translateX(-50%);z-index:40;width:278px;flex-direction:column;gap:8px;padding:12px;background:var(--surface);border-radius:8px;box-shadow:0 0 8px rgba(25,25,27,.25);text-align:left;cursor:default}
+.ocp{display:none;position:fixed;top:var(--oy,0);left:var(--ox,0);z-index:1300;width:278px;flex-direction:column;gap:8px;padding:12px;background:var(--surface);border-radius:8px;box-shadow:0 0 8px rgba(25,25,27,.25);text-align:left;cursor:default}
 .ocp::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
-.ocp::after{content:"";position:absolute;top:-6px;left:50%;width:12px;height:12px;background:var(--surface);transform:translateX(-50%) rotate(45deg);box-shadow:-2px -2px 4px rgba(25,25,27,.08)}
+.ocp::after{content:"";position:absolute;top:-6px;left:var(--ax,50%);width:12px;height:12px;background:var(--surface);transform:translateX(-50%) rotate(45deg);box-shadow:-2px -2px 4px rgba(25,25,27,.08)}
 .oc4w:hover .ocp,.oc4w:focus-within .ocp{display:flex}
 .ocp-h{display:flex;align-items:center;gap:6px}.ocp-h i{font-size:12px;color:var(--icon)}.ocp-h b{font:600 14px/18px var(--font);color:var(--text)}
 .ocp-r{display:flex;align-items:flex-end;justify-content:space-between;height:24px;font:400 14px/18px var(--font);color:var(--text-2)}
@@ -546,12 +546,11 @@ input[type=checkbox]{width:14px;height:14px}
 /* Routines W1: template kinds in the Required list (S-3.6) */
 .bs-row.slot{align-items:flex-start;padding-top:6px;padding-bottom:6px}.bs-row.slot.bad{background:#FFF8F8}.bs-row.slot .bd,.bs-row.slot .del{margin-top:5px}
 .bs-row .slot-f{flex:1;min-width:0}.bs-row .slot-f .ferr{margin-top:4px}.bs-row>.bd{flex:none}
-.tipw{position:relative;cursor:default}.tipw .tip{display:none;position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);background:#19191A;color:#fff;font:400 12px/16px var(--font);padding:4px 8px;border-radius:4px;white-space:nowrap;z-index:30;pointer-events:none}
-.tipw .tip::after{content:"";position:absolute;left:100%;top:50%;margin-top:-4px;border:4px solid transparent;border-left-color:#19191A}.tipw:hover .tip,.tipw:focus-visible .tip{display:block}
+.tipw{position:relative;cursor:default}.tipw .tip{display:none;position:fixed;right:auto;top:var(--ty,0);left:var(--tx,0);transform:none;z-index:1300;background:#19191A;color:#fff;font:400 12px/16px var(--font);padding:4px 8px;border-radius:4px;white-space:nowrap;z-index:30;pointer-events:none}
+.tipw .tip.flip::after{left:auto;right:100%;border-left-color:transparent;border-right-color:#19191A}.tipw .tip::after{content:"";position:absolute;left:100%;top:50%;margin-top:-4px;border:4px solid transparent;border-left-color:#19191A}.tipw:hover .tip,.tipw:focus-visible .tip{display:block}
 .bs-tag{display:flex;align-items:center;margin-right:6px}.bs-o>.bd{margin-left:8px;flex:none}
 .scd-t b .chip{margin-left:6px;vertical-align:1px}
-/* circle-info has no regular style in Font Awesome Free, so the info snackbar uses solid (otherwise a missing-glyph box shows; Attendance chat, Dec 15) */
-.bsn-i i.fa-circle-info{font-weight:900}
+/* Snackbar icons are solid for every status (DS review no.50, Dec 16) */
 
 /* round 5 (Mika, Dec 15) */
 .bs-nox .bs-x,.bs-nox .bs-dv{display:none!important}
@@ -583,6 +582,12 @@ input[type=checkbox]{width:14px;height:14px}
 /* Mika, Dec 15: the app fills the window under the review bar (no grey stage around it), as in the earlier web MVP prototype */
 #stage{padding:0}
 .dev{max-width:none;box-shadow:none;border-radius:0}
+/* Job header: end date, red with an exclamation mark once it has passed */
+.rec .end-over{color:var(--text);font-weight:600}.rec .end-x{display:inline-flex;margin-left:4px;color:var(--warn);font-size:13px;cursor:help;border-radius:4px}.rec .end-x:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+.ib-tip{display:inline-flex;margin-left:6px;color:var(--icon);cursor:help;border-radius:4px;vertical-align:-1px}.ib-tip:focus-visible{outline:2px solid var(--primary);outline-offset:2px}
+/* narrow windows: the Overview's Waiting on card drops under the main column; wide tables scroll sideways inside their card instead of spilling */
+@media (max-width:1180px){.ovgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1180px){.crw-2c{grid-template-columns:minmax(0,1fr)!important}}
 
 /* ===== editset.css: Edit modal + Settings (approved Dec 15; from the side chat's concept.css) ===== */
 .cx-fr{display:flex;align-items:flex-start;gap:8px;min-height:0}.cx-fr .ferr{flex:1}
@@ -605,7 +610,7 @@ input[type=checkbox]{width:14px;height:14px}
 /* BisSelect list mode (Figma 6816:38801): the box hugs the picked rows; only the empty state is tall */
 .cx-sup .bs-pk:has(.bs-rows){min-height:0}.cx-sup .bs-pk .bs-row:last-child{border-bottom:0}
 /* Mika, Dec 15: the picked list shows at most 5 rows, then scrolls inside, so the modal stops growing */
-.cx-sup .bs-rows,.cx-sup .bs-opts{max-height:215px;overflow-y:auto}  /* 5 rows of 43px; the popover too */
+.cx-sup .bs-rows,.cx-sup .bs-opts{max-height:231px;overflow-y:auto}  /* 5½ rows (231px at 42px rows), then scroll; the popover too (DS review no.16) */
 /* Mika, Dec 15: two columns, details left and supervisors right; stacks when narrow */
 .cx-2c{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:start}
 .cx-2c .cx-col{min-width:0}
@@ -613,9 +618,9 @@ input[type=checkbox]{width:14px;height:14px}
 .cx-w{width:320px;max-width:100%;position:relative}
 /* Types of place rows, same look as onboarding-v2 (.trow, .tbtn, .tdel): level colour bar, elbow line, round arrow buttons */
 .cx-tl{list-style:none;margin:0;padding:0}
-.cx-tl .trow{position:relative;display:flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;width:424px;max-width:calc(100% - 48px);margin:0 0 8px calc(var(--d)*24px);padding:0 8px 0 8px;border:1px solid var(--stroke-lt);border-left:4px solid var(--tc);border-radius:4px;background:var(--surface)}
+.cx-tl .trow{position:relative;display:flex;align-items:center;gap:8px;height:36px;box-sizing:border-box;width:min(424px,calc(100% - var(--d)*24px));max-width:none;min-width:0;margin:0 0 8px calc(var(--d)*24px);padding:0 8px 0 8px;border:1px solid var(--stroke-lt);border-left:4px solid var(--tc);border-radius:4px;background:var(--surface)}
 .cx-tl .trow[data-nested]::before{content:"";position:absolute;left:-15px;bottom:50%;width:14px;height:var(--eh);border-left:1px solid var(--stroke-lt);border-bottom:1px solid var(--stroke-lt);border-bottom-left-radius:6px;pointer-events:none}
-.cx-tl .trow .fi{flex:0 0 180px;height:28px;font-size:14px;padding:0 8px}
+.cx-tl .trow .fi{flex:1 1 120px;min-width:0;max-width:180px;height:28px;font-size:14px;padding:0 8px}
 .cx-tl .trow .c{font:400 12px/16px var(--font);color:var(--text-2);white-space:nowrap}
 .cx-tl .tbtns{margin-left:auto;display:flex;align-items:center;gap:6px}
 .cx-tl .tbtn{width:28px;height:28px;border-radius:50%;border:0;display:inline-flex;align-items:center;justify-content:center;background:#E7E7EA;color:var(--text);font-size:13px;cursor:pointer;position:relative}
@@ -624,7 +629,7 @@ input[type=checkbox]{width:14px;height:14px}
 .cx-tl .tdel{border:0;background:none;color:var(--icon);padding:4px;border-radius:4px;display:flex;cursor:pointer;font-size:14px;position:relative}
 .cx-tl .tdel:hover:not([aria-disabled=true]){color:var(--err,#C00);background:#FDECEC}
 .cx-tl .tdel[aria-disabled=true]{cursor:default;color:#C4C4CA}
-.cx-tl .trow.ro{background:var(--s-lt,#F5F5F7);padding-left:12px}.cx-tl .trow.ro .cx-tn{flex:0 0 172px;font:400 14px/20px var(--font);color:var(--text)}
+.cx-tl .trow.ro{background:var(--s-lt,#F5F5F7);padding-left:12px}.cx-tl .trow.ro .cx-tn{flex:1 1 80px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font:400 14px/20px var(--font);color:var(--text)}
 /* Mika, Dec 15: the picker list floats above the modal (like BisSelect's "Portaled menu" story) instead of being cut off by it */
 .bs-pop.cx-port{position:fixed!important;z-index:1250;margin-top:0}
 /* Mika, Dec 15: Settings sections are BisSection (Figma Section 3666:2952, hand-off card R-035, decided 2026-12-05):
@@ -748,10 +753,11 @@ body.att-panel-on .snk.bsn{top:auto;bottom:24px;left:50%;right:auto;transform:tr
 /* ---- BisTable stacked (by the table's own width) ---- */
 .tbl,.scard:has(>.trow){container-type:inline-size;overflow-x:auto}
 /* tablet-size tables (560–1079px wide): keep the table layout at its desktop width and scroll sideways */
-@media (max-width:1023px){@container (min-width:560px) and (max-width:1079px){
+/* (Dec 29) by the table's own width at any window size: a table squeezed beside a side card now scrolls or stacks instead of being cut off */
+@container (min-width:560px) and (max-width:1079px){
   .trow.th,.trow.tr{min-width:var(--rmin,0)}
-}}
-@media (max-width:1023px){@container (max-width:559px){
+}
+@container (max-width:559px){
   .trow.th{display:none}
   .trow.tr{display:block;min-height:0;padding:4px 0}
   .trow.tr>div{min-height:50px;padding:8px 12px;justify-content:flex-end;flex-wrap:wrap;text-align:right;overflow:visible}
@@ -764,7 +770,7 @@ body.att-panel-on .snk.bsn{top:auto;bottom:24px;left:50%;right:auto;transform:tr
   .trow.tr>div>.tx{max-width:100%}
   /* actions are always shown on touch (no hover to reveal them) */
   .racts.reveal .ib,.trow.tr .racts .ib{opacity:1!important}
-}}
+}
 
 /* ---- Settings rows (Mika, Dec 15): when the section is narrow, the label and description sit on top
    and the control (day picker, dropdown, toggle) goes underneath at full width ---- */
@@ -914,7 +920,10 @@ const TYPE_DOT = {Division:'#399300',Site:'#4D6FCB',Yard:'#A8861E',Job:'#009ACB'
 
 /* ---- jobs (22) ---- */
 const JOB_NAMES = [['Pipeline tie-in KP 14','s0_0'],['Hwy 63 culvert replacement',null],['Lagoon desludging, Unit 3','s3_1'],['Soil remediation Phase 2','s1_0'],['Spill response retainer',null],['Outfall inspection and repair','s5_0'],['Tank farm cleaning','s0_1'],['Well pad 7 reclamation',null],['Substation 12 clean-up','s4_2'],['Landfill cell 4 capping','s1_1'],['Stormwater pond dredging','s6_1'],['Fibre trench Phase 2',null],['Bridge deck wash-down','s2_2'],['Quarry haul road dust control','s7_0'],['Transfer station liner replacement','s9_0'],['Pumphouse decommissioning','s8_0'],['Annual yard cleanup','y4_0'],['Plant turnaround Unit 3','s5_1'],['Groundwater monitoring wells','s2_1'],['Oil-water separator service','y1_0'],['Road 41 grading',null],['Lab relocation','s4_1']];
-const JOBS = JOB_NAMES.map((j,i)=>({id:'j'+i,name:j[0],at:j[1],num:String(4400+i*37),state:i===19?'awaiting close':i===21?'closed':'active',supers:[]}));
+/* D-148 (Proposed, Anita to confirm): a Job moves to "Awaiting close" by itself once its expected end date has passed; a Job with no expected end never does.
+   An Active Job can also be closed at any time (S-1.7). Expected end dates below: j19 ended Oct 5 (so it is Awaiting close), j21 is closed, a few have a future end, the rest have none. */
+const JOB_END = {j19:['2026-09-01','2026-10-05'],j21:['2026-08-10','2026-09-20'],j0:['2026-09-14','2026-11-30'],j3:['2026-09-28','2026-12-15'],j5:[null,'2026-10-30']};
+const JOBS = JOB_NAMES.map((j,i)=>{const id='j'+i,d=JOB_END[id]||[null,null];return {id,name:j[0],at:j[1],start:d[0],end:d[1],state:i===21?'closed':(d[1]&&d[1]<TODAY)?'awaiting close':'active',supers:[]}});
 const JB = id => JOBS.find(j=>j.id===id);
 
 /* ---- crews (28): each attaches to a place or a Job ---- */
@@ -944,7 +953,9 @@ JOBS.forEach((j,i)=>{j.supers=[PEOPLE[(i*5+2)%PEOPLE.length].id].concat(i%3===0?
 /* address, working days (1 = Mon .. 7 = Sun) and "only expected when signed in" on every place; start and end on jobs (S-1.1, S-10.4) */
 const STREETS=['Industrial Rd','Main St','Pipeline Rd','Highway 16','River Rd','Depot Ave'];
 PLACES.forEach(p=>{if(p.type!=='Division')p.addr=((hash(p.id)%880)+110)+' '+STREETS[hash(p.id)%6]+', Edmonton AB';p.wd=[1,2,3,4,5];p.onlySigned=false});
-JOBS.forEach((j,i)=>{j.start=i%4===3?null:'2026-09-'+String(1+i).padStart(2,'0');j.end=i%3===0?'2026-11-'+String(10+i).padStart(2,'0'):null});
+JOBS.forEach((j,i)=>{if(JOB_END[j.id])return;   /* the Jobs listed in JOB_END keep their own dates (D-148) */
+  j.start=i%4===3?null:'2026-09-'+String(1+i).padStart(2,'0');j.end=i%3===0?'2026-11-'+String(10+i).padStart(2,'0'):null});
+const fmtDay=iso=>dObj(iso).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
 /* ---- routines (S-3.1): the three the sample data already owes, so Requirements and the Routines page agree ---- */
 const ROUTINES=[
  {id:'r0',base:true,name:'Start of Day',tpl:true,items:[{form:'flha',req:true}],sched:{t:'wd'}},
@@ -1014,17 +1025,26 @@ const crewsOfPlace = (id,roll=true) => { const ids=roll?placeIds(id):[id]; retur
 const crewsOfJob = id => CREWS.filter(c=>c.attaches.includes(id));
 const crewPeople = c => c.supers.concat(c.members);
 /* counts: expected = on a working day, not away, not signed in somewhere else (Attendance W1) */
-function agg(crews,iso,extra=[],excl=[]){
+/* "Expect people once they sign in" (Dec 29, S-4, D-147 neighbour): Off (default) = everyone on a routine line is expected on the working days and is missing if they never sign in
+   (unless away or signed in elsewhere). On = nobody is expected until they sign in: someone who never signs in is never missing, on today or a past day, and is not in
+   "Waiting on" or in a "not signed in" count. A Job at a Site uses the Site's setting; a Job with no place uses the portal setting (no switch of its own in W1). */
+const portalSigned=()=>typeof CXS!=='undefined'&&!!CXS.signed;
+const osOfPlace=id=>{const p=PL(id);return !!(p&&p.onlySigned)};
+const osOfJob=j=>j.at?osOfPlace(j.at):portalSigned();
+const osOfCrew=c=>c.attaches.length>0&&c.attaches.every(a=>PL(a)?osOfPlace(a):JB(a)?osOfJob(JB(a)):false);
+const osOfPerson=pid=>osOfCrew(CR(P(pid).crew));   /* global (Waiting on): expected anywhere they are attached unless every place they are attached to is On */
+function agg(crews,iso,extra=[],excl=[],osf=osOfPerson){
   const ppl=[...new Set([...crews.flatMap(crewPeople),...extra])].filter(id=>!excl.includes(id));
-  let owed=0,miss=0,done=0,signed=0,last=0,expected=0,away=0,off=0,els=0;
+  let owed=0,miss=0,done=0,signed=0,last=0,expected=0,away=0,off=0,els=0,unexp=0;
   ppl.forEach(pid=>{const a=attOf(pid,iso);
     if(a.k==='in'&&iso===TODAY&&ELSEWHERE[pid]){els++;return}
     if(a.k==='away'){away++;return}
     if(a.k==='off'){off++;return}
+    if(a.k==='not'&&osf(pid)){unexp++;return}
     expected++;
     if(a.k==='in'){signed++;last=Math.max(last,a.t)}
     itemsOf(pid,iso).forEach(it=>{owed++;if(outstanding(it))miss++;else{done++;last=Math.max(last,it.when||0)}})});
-  return {people:ppl,owed,miss,done,signed,total:ppl.length,expected,away,off,els,last,behind:miss>0};
+  return {people:ppl,owed,miss,done,signed,total:ppl.length,expected,away,off,els,unexp,last,behind:miss>0};
 }
 const aggPlace = (id,iso)=>agg(crewsOfPlace(id),iso);
 const aggJob = (id,iso)=>agg(crewsOfJob(id),iso);
@@ -1055,14 +1075,16 @@ function ent(type,id){
 }
 const entsOf=type=>(type==='Job'?JOBS:type==='Crew'?CREWS:PLACES.filter(p=>p.type===type)).filter(x=>!x.archived).map(x=>ent(type,x.id));
 const crewsOf=e=>e.type==='Crew'?[e.o]:e.type==='Job'?crewsOfJob(e.id):crewsOfPlace(e.id);
-const aggOf=(e,iso)=>agg(crewsOf(e),iso,e.type==='Crew'?[]:(e.o.direct||[]),e.type==='Crew'?[]:(e.o.excl||[]));
+const onSignOf=e=>e.type==='Crew'?osOfCrew(e.o):e.type==='Job'?osOfJob(e.o):e.type==='Division'?false:osOfPlace(e.id);
+/* on a Site, Yard or Job page the page's own setting decides who is expected there; a Division or a Crew follows its crews' places */
+const aggOf=(e,iso)=>{const on=onSignOf(e),r=agg(crewsOf(e),iso,e.type==='Crew'?[]:(e.o.direct||[]),e.type==='Crew'?[]:(e.o.excl||[]),(e.type==='Site'||e.type==='Yard'||e.type==='Job')?()=>on:osOfPerson);r.onSign=on;return r};
 const jobsAt=pid=>JOBS.filter(j=>j.at&&placeIds(pid).includes(j.at)&&!j.archived);
 function insideText(e){const k=kids(e.id).filter(x=>!x.archived);const s=k.filter(x=>x.type==='Site').length,y=k.filter(x=>x.type==='Yard').length,j=jobsAt(e.id).length;return [plural(s,'site'),plural(y,'yard'),plural(j,'job')].join(', ')}
 function statusOf(e,iso){
   const a=aggOf(e,iso);
   if(e.type==='Job'&&e.o.state==='closed')return{k:'closed',a,badge:['gray','Closed'],line:'Read-only, no longer tracked'};
   if(a.total===0)return{k:'needs',a,badge:['warn',e.type==='Crew'?'No people':'Needs crews'],line:e.type==='Crew'?'Add people to this crew':'No crew attached'};
-  if(e.type==='Job'&&e.o.state==='awaiting close')return{k:a.behind?'behind':'ok',a,badge:['info','Awaiting close'],line:a.behind?plural(a.miss,'missing item'):'Everything done, ready to close'};
+  if(e.type==='Job'&&e.o.state==='awaiting close')return{k:a.behind?'behind':'ok',a,badge:['warn','Awaiting close'],line:a.behind?plural(a.miss,'missing item'):'Everything done, ready to close'};
   if(a.owed===0)return{k:'none',a,badge:['gray','Nothing due'],line:SCN==='none'?'No routines yet':'No routines run today'};
   if(a.behind)return{k:'behind',a,badge:['err','Behind'],line:plural(a.miss,'missing item')};
   return{k:'ok',a,badge:['ok','Up to date'],line:plural(a.owed,'item')+' done'};
@@ -1194,7 +1216,7 @@ function ovData(iso){
   const d={Places:pick(mk([...entsOf('Division'),...entsOf('Site'),...entsOf('Yard')])),Jobs:pick(mk(entsOf('Job').filter(e=>e.o.state!=='closed'))),Crews:pick(mk(entsOf('Crew')))};
   return OVC[key]=d;
 }
-const waitingOn=iso=>PEOPLE.filter(p=>attOf(p.id,iso).k==='not');
+const waitingOn=iso=>PEOPLE.filter(p=>attOf(p.id,iso).k==='not'&&!osOfPerson(p.id));   /* not on a place that expects people only once they sign in */
 function sumCard(label,ic,g,noun,seg,to){
   const due=g.due.length,b=g.behind.length;let body;
   if(S.loading)body=`<span class="skl" style="height:16px;width:60%"></span><span class="skl" style="height:3px"></span><span class="skl" style="height:12px;width:80%"></span>`;
@@ -1243,7 +1265,7 @@ const LCOLS={
 function attachText(c){const n=c.attaches.map(a=>PL(a)||JB(a)).filter(Boolean);if(!n.length)return '<span class="t3">Not attached yet</span>';return `<span class="tx">${esc(n[0].name)}</span>${n.length>1?chip('+'+(n.length-1),0,n.slice(1).map(x=>x.name).join('\n')):''}`}
 function listCells(e,st){
   const t=e.type,to='detail/'+t+'/'+e.id;
-  const c1=t==='Job'?link(e.name,to,'#'+e.o.num):link(e.name,to);
+  const c1=link(e.name,to);
   let c2;
   if(t==='Division')c2=`<span class="tx">${insideText(e)}</span>`;
   else if(t==='Job')c2=e.o.at?link(PL(e.o.at).name,'detail/'+PL(e.o.at).type+'/'+e.o.at):'<span class="t3">No place</span>';
@@ -1257,7 +1279,7 @@ function listSorted(t,iso){
   const q=S.q.trim().toLowerCase();
   let ents=(S.showArch?archOf(t):entsOf(t)).map(e=>({e,st:statusOf(e,iso)}));
   const total=ents.length;
-  if(q)ents=ents.filter(x=>{const par=x.e.o.parent?PL(x.e.o.parent).name:'';return (x.e.name+' '+par+' '+x.e.supers.map(i=>P(i).name).join(' ')+' '+(x.e.o.num||'')).toLowerCase().includes(q)});
+  if(q)ents=ents.filter(x=>{const par=x.e.o.parent?PL(x.e.o.parent).name:'';return (x.e.name+' '+par+' '+x.e.supers.map(i=>P(i).name).join(' ')).toLowerCase().includes(q)});
   const s=S.sort,dir=s.dir;
   ents.sort((a,b)=>{
     if(s.k==='name')return dir*a.e.name.localeCompare(b.e.name);
@@ -1329,18 +1351,26 @@ function recordHeader(e,st){
   else if(t==='Site'||t==='Yard'){const par=PL(e.o.parent);linked=lc(esc(par.name),'detail/Division/'+par.id)+lc(plural(jobsAt(e.id).length,'job'),'tab:jobs')}
   else if(t==='Job'){linked=(e.o.at?lc(esc(PL(e.o.at).name),'detail/'+PL(e.o.at).type+'/'+e.o.at):chip('No place',1))+lc(plural(crews.length,'crew'),'tab:people')}
   else{const n=e.o.attaches.map(x=>PL(x)||JB(x)).filter(Boolean);linked=n.length?n.slice(0,2).map(x=>lc(esc(x.name),'detail/'+(x.type||'Job')+'/'+x.id)).join('')+(n.length>2?chip('+'+(n.length-2),1,n.slice(2).map(x=>x.name).join('\n')):''):chip('Not attached',1)}
+  /* Job: "Ends" beside Supervisors. Once the date has passed on a Job that is not closed, the date is red with an exclamation mark (D-148) */
+  let endGrp='';
+  if(t==='Job'){const j=e.o,over=j.end&&j.end<TODAY&&j.state!=='closed',ago=j.end?Math.round((dObj(TODAY)-dObj(j.end))/864e5):0;
+    endGrp=!j.end?'':dvd+detail('Ends','calendar',j.end?`<span class="${over?'end-over':''}">${fmtDay(j.end)}</span>${over?`<span class="end-x" tabindex="0" role="img" aria-label="The end date has passed" data-tip="The end date passed ${plural(ago,'day')} ago. Close the job when the work is done.">${I('circle-exclamation')}</span>`:''}`:'','The expected end date. Once it has passed, the job moves to Awaiting close.')}
   const past=S.day!==TODAY,closed=t==='Job'&&e.o.state==='closed';
   const acts=btn('Edit',{k:'sec',ic:'pen-to-square',act:'edit-ent'})+btn('Assign',{k:'pri',ic:'circle-plus',act:'assign-one',dis:past||closed,tip:past?'Past days are read-only':closed?'This job is closed':''})+iconBtn('ellipsis','More',{sz:'s32',act:'recmenu'});
   const tip={s:'Who answers for this and can be assigned its forms. Click a name to open their crew.',p:'Crews attached here and the people in them, including places inside.',l:'What this is attached to. Click a link to open it.'};
   const crumbs=[{t:TM[t].pl,to:'list/'+t},{t:e.name}];
-  return `<div class="rec-wrap" style="${tstyle(t)}"><header class="rec" data-comp="Page Header · record"><div class="bar"></div><div class="he"><span class="tile32"><span>${I(TM[t].ic)}</span></span><div class="bd-body"><div class="tline"><h1>${esc(e.name)}</h1>${badge(st.badge[0],st.badge[1])}${t==='Job'?chip('#'+e.o.num,1):''}</div><div class="drow">${detail('Supervisors',null,supHtml,tip.s)}${dvd}${detail('People','user',people,tip.p)}${dvd}${detail('Linked','link',linked,tip.l)}</div></div><div class="acts">${acts}</div></header></div>`;
+  return `<div class="rec-wrap" style="${tstyle(t)}"><header class="rec" data-comp="Page Header · record"><div class="bar"></div><div class="he"><span class="tile32"><span>${I(TM[t].ic)}</span></span><div class="bd-body"><div class="tline"><h1>${esc(e.name)}</h1>${badge(st.badge[0],st.badge[1])}</div><div class="drow">${detail('Supervisors',null,supHtml,tip.s)}${endGrp}${dvd}${detail('People','user',people,tip.p)}${dvd}${detail('Linked','link',linked,tip.l)}</div></div><div class="acts">${acts}</div></header></div>`;
 }
 function subHeader(e,a,showTabsCards=true){
   return `<div class="sticky" data-custom="sticky sub header"><div class="sh"><div class="lead">${dateRange(S.day,S.cal)}<div class="ocs">${ovCard('missing',a,'tab:subs')}${ovCard('attendance',a,'tab:people')}</div></div>${searchField(S.q,'Search')}</div></div>`;
 }
+const D5J=['minmax(0,1.4fr)','150px','minmax(0,1fr)','minmax(0,1fr)','100px'];   /* Jobs tab: no Number column (D-149, W1 has no Job number) */
 const D6=['minmax(0,1fr)','minmax(0,1fr)','150px','minmax(0,1fr)','minmax(0,1fr)','100px'];
 const stRank={miss:0,prog:1,done:2};
 function whenText(it,iso){if(it.status==='done'||SCN!=='normal')return (iso===TODAY?'Today':dayLabel(iso))+' '+timeStr(it.when||9*60);return null}
+/* Submissions "Routine" column (SB-2, Dec 29): the routine's own name. A form that has no routine shows how it started: "One-off" (an admin assigned it) or
+   "On demand" (the person started it). The sample data only has routine forms, so a few rows are tagged this way to show the two labels. */
+const routineOf=(r,iso)=>{const h=hash(r.p.id+'|'+r.f.k+'|'+(iso||''));return h%11===0?'One-off':h%13===0?'On demand':RT(RT_OF_FORM[r.f.k]).name};
 function submissionRows(e,iso){
   const a=aggOf(e,iso),out=[];
   a.people.forEach(pid=>{itemsOf(pid,iso).forEach(it=>{const p=P(pid),f=FORMS.find(x=>x.k===it.form);out.push({p,it,f,c:CR(p.crew),s:istat(it)})})});
@@ -1355,27 +1385,27 @@ function tabContent(e,st){
   if(st.k==='closed')return `<div class="tbl">${emptyState({ic:'lock',title:'This job is closed',sub:'Closed jobs are read-only and nothing is owed on them.'})}</div>`;
   if(a.total===0&&tab!=='jobs')return `<div class="tbl">${emptyState({ic:'users',title:e.type==='Crew'?'No people in this crew yet':'Needs crews',sub:e.type==='Crew'?'Add people to this crew to start tracking their forms.':`No crew is attached to ${esc(e.name)}, so nothing is owed here.`,btnHtml:btn(e.type==='Crew'?'Add people':'Add a crew',{k:'sec',act:e.type==='Crew'?'add-people-crew':'add-to-place',attrs:'data-mode="crew"'})})}</div>`;
   const sortBy=(arr,keys,def)=>{const s=S.sort;const f=s.k&&keys[s.k]?keys[s.k]:def;arr.sort((x,y)=>{const A=f(x),B=f(y);const c=typeof A==='number'&&typeof B==='number'?A-B:String(A).localeCompare(String(B));return (s.k&&keys[s.k]?s.dir:1)*c||(def===f?0:def(x)-def(y)||0)});return arr};
-  const table=(head,rows,total,empty)=>bisTable({cols:D6,head:head.map(([t,k,ac])=>({t,k,act:ac})),rows,total,sort:S.sort.k?S.sort:null,empty:empty||noMatch()});
+  const table=(head,rows,total,empty,cols)=>bisTable({cols:cols||D6,head:head.map(([t,k,ac])=>({t,k,act:ac})),rows,total,sort:S.sort.k?S.sort:null,empty:empty||noMatch()});
   const act=(items)=>iconBtn('ellipsis','Row actions',{act:'rowmenu2',attrs:`data-items="${esc(items)}"`});
   if(tab==='subs'){
     /* Mika, Dec 15: Submissions holds only forms that were submitted and completed, newest first. What is still owed is on Requirements. */
     let rs=submissionRows(e,iso).filter(r=>r.s==='done');
     if(a.owed===0)return `<div class="tbl">${emptyState({ic:'clipboard-list',title:'Nothing due',sub:SCN==='none'?'No routines are set up yet.':'No routines run on this day.'})}</div>`;
     if(!rs.length&&!q)return `<div class="tbl">${emptyState({ic:'clipboard-check',title:'No submissions yet',sub:iso===TODAY?'Forms show here once people submit them. What is still owed is on the Requirements tab.':'Nothing was submitted on this day.',btnHtml:btn('View requirements',{k:'sec',sm:1,act:'nav',attrs:'data-to="tab:reqs"'}),size:'base'})}</div>`;
-    if(q)rs=rs.filter(r=>(r.p.name+' '+r.f.name+' '+r.c.name).toLowerCase().includes(q));
-    sortBy(rs,{sub:r=>r.f.name,by:r=>r.p.name,done:r=>r.it.when||0,status:r=>stRank[r.s],routine:r=>r.c.name},r=>-(r.it.when||0));
+    if(q)rs=rs.filter(r=>(r.p.name+' '+r.f.name+' '+routineOf(r,iso)).toLowerCase().includes(q));
+    sortBy(rs,{sub:r=>r.f.name,by:r=>r.p.name,done:r=>r.it.when||0,status:r=>stRank[r.s],routine:r=>routineOf(r,iso)},r=>-(r.it.when||0));
     SUB_ROWS=rs;   /* the preview's previous / next follow this list: the current sort and search */
-    const rows=rs.slice(0,S.shown).map((r,i)=>{const others=CREW_FORMS(r.c).filter(k=>k!==r.f.k).map(k=>FORMS.find(f=>f.k===k).name);return tr(D6,[
+    const rows=rs.slice(0,S.shown).map((r,i)=>{return tr(D6,[
       `<a class="lk tx" href="#" data-act="sub-view" data-i="${i}" style="font-weight:600">${esc(r.f.name)}</a>`,
       personLink(r.p),
       r.s==='done'?`<span class="tx">${whenText(r.it,iso)}</span>`:`<span class="t3">${r.s==='prog'?'Not submitted':'Not started'}</span>`,
       r.s==='done'?`<span class="bd s" style="background:var(--ok-lter);color:var(--ok)" data-comp="BisBadge">Completed</span>`:r.s==='prog'?`<span class="bd s warn" data-comp="BisBadge">Draft</span>`:`<span class="bd s err" data-comp="BisBadge">Missing</span>`,
-      `<span class="tx">${esc(r.c.name)}</span>${others.length?chip('+'+others.length,0,'Also in this routine:\n'+others.join('\n')):''}`,
+      `<span class="tx">${esc(routineOf(r,iso))}</span>`,   /* the routine's own name, as on Requirements (SB-2); "One-off" / "On demand" when the form has no routine; no "+N" chip */
       `<span class="racts">${r.s==='done'?iconBtn('download','Download PDF',{act:'sub-dl',attrs:`data-i="${i}"`}):`<span class="ib s22 dis" aria-disabled="true" data-tip="Nothing to download until it is submitted" data-comp="BisIconButton">${I('download')}</span>`}${iconBtn('ellipsis','More',{act:'ctx',attrs:`data-ctx="sub|${r.c.id}|${i}"`})}</span>`])});
     return table([['Submission','sub'],['By / When','by'],['Completed','done'],['Status','status'],['Routine','routine'],['Actions',null,1]],rows,rs.length);
   }
   if(tab==='reqs'){
-    if(a.owed===0&&!(e.o.lines||[]).length)return `<div class="tbl">${emptyState({ic:'clipboard-list',title:'Nothing due',sub:SCN==='none'?'No routines are set up yet.':'No routines run on this day.',btnHtml:btn('Add routine',{k:'sec',act:'add-routine',dis:S.day!==TODAY})})}</div>`;
+    if(a.owed===0&&!(e.o.lines||[]).length&&!(iso===TODAY&&(e.o.asg||[]).length))return `<div class="tbl">${emptyState({ic:'clipboard-list',title:'Nothing due',sub:SCN==='none'?'No routines are set up yet.':'No routines run on this day.',btnHtml:btn('Add routine',{k:'sec',act:'add-routine',dis:S.day!==TODAY})})}</div>`;
     const all=submissionRows(e,iso);
     let rs=FORMS.map(f=>{const x=all.filter(r=>r.f.k===f.k);return {f,owed:x.length,done:x.filter(r=>r.s==='done').length,crews:new Set(x.map(r=>r.c.id)).size,src:f.k==='yard'?'Supervisor walk':f.k==='equip'?'Crew routine':'Crew routine (daily)'}}).filter(x=>x.owed>0);
     if(q)rs=rs.filter(r=>r.f.name.toLowerCase().includes(q));
@@ -1388,6 +1418,9 @@ function tabContent(e,st){
       m?badge('err',m+' missing'):badge('ok','Completed'),
       iconBtn('ellipsis','Row actions',{act:'ctx',attrs:`data-ctx="req|${RT_OF_FORM[r.f.k]}"`})])});
     (e.o.lines||[]).forEach((l,li)=>{const rt=RT(l.rid);if(!rt)return;rt.items.forEach(it=>rows.push(tr(D6,[`<span class="tx" style="font-weight:600">${esc(formName(it.form))}</span>`,`<span class="tx">${esc(rt.name)}</span><span class="sm">${esc(lineWho(e,l))} · ${schedText(rt.sched)}</span>`,`<span class="tx">${iso===TODAY?'Today':dayLabel(iso)}</span><span class="sm">Owed once signed in</span>`,it.req?`<span class="tx">0 of ${lineCount(e,l)}</span>`:`<span class="t3">Also available</span>`,it.req?badge('info','New'):badge('gray','Optional'),iconBtn('ellipsis','Row actions',{act:'ctx',attrs:`data-ctx="line|${li}"`})])))});
+    /* Assigned one-off forms (S-6.1, AS-5, D-147): a row as soon as an admin assigns a form, "assigned, not owed yet" until the person signs in. Same columns as the
+       routine rows. W1 assigns are due today only (D-067), so these rows only exist on Today. They change no numbers. "Remove assignment" is in the row menu. */
+    if(iso===TODAY)(e.o.asg||[]).forEach((g,gi)=>rows.push(tr(D6,[`<span class="tx" style="font-weight:600">${esc(g.form)}</span>`,`<span class="tx">One-off · ${esc(g.src)}</span>`,`<span class="tx">Today</span><span class="sm">Owed once signed in</span>`,`<span class="tx">0 of ${g.n}</span>`,badge('gray','Assigned'),iconBtn('ellipsis','Row actions',{act:'ctx',attrs:`data-ctx="asg|${gi}"`})])));
     return table([['Requirement','req'],['Source','src'],['Due',null],['Completed','done'],['Status','status'],['Actions',null,1]],rows,rows.length);
   }
   if(tab==='people'){
@@ -1413,10 +1446,10 @@ function tabContent(e,st){
   if(tab==='jobs'){
     let rs=(e.type==='Division'||e.type==='Site'||e.type==='Yard'?jobsAt(e.id):[]).map(j=>ent('Job',j.id)).map(x=>({e:x,st:statusOf(x,iso)}));
     if(!rs.length)return `<div class="tbl">${emptyState({ic:'briefcase',title:'No jobs here',sub:`No job is linked to ${esc(e.name)}.`,btnHtml:btn('Add job',{k:'sec',act:'add-job-here',dis:S.day!==TODAY})})}</div>`;
-    if(q)rs=rs.filter(x=>(x.e.name+' '+x.e.o.num).toLowerCase().includes(q));
-    sortBy(rs,{job:x=>x.e.name,num:x=>x.e.o.num,state:x=>x.e.o.state,status:x=>statusRank[x.st.k]},x=>statusRank[x.st.k]*100-x.st.a.miss);
-    const rows=rs.slice(0,S.shown).map(x=>tr(D6,[link(x.e.name,'detail/Job/'+x.e.id),`<span class="tx">#${x.e.o.num}</span>`,`<span class="tx" style="text-transform:capitalize">${x.e.o.state}</span>`,`<span class="tx">${plural(crewsOfJob(x.e.id).length,'crew')}</span>`,statusCell(x.st),iconBtn('ellipsis','Row actions',{act:'ctx',attrs:`data-ctx="jobrow|${x.e.id}"`})]));
-    return table([['Job','job'],['Number','num'],['State','state'],['Crews',null],['Status','status'],['Actions',null,1]],rows,rs.length);
+    if(q)rs=rs.filter(x=>x.e.name.toLowerCase().includes(q));
+    sortBy(rs,{job:x=>x.e.name,state:x=>x.e.o.state,status:x=>statusRank[x.st.k]},x=>statusRank[x.st.k]*100-x.st.a.miss);
+    const rows=rs.slice(0,S.shown).map(x=>tr(D5J,[link(x.e.name,'detail/Job/'+x.e.id),`<span class="tx" style="text-transform:capitalize">${x.e.o.state}</span>`,`<span class="tx">${plural(crewsOfJob(x.e.id).length,'crew')}</span>`,statusCell(x.st),iconBtn('ellipsis','Row actions',{act:'ctx',attrs:`data-ctx="jobrow|${x.e.id}"`})]));
+    return table([['Job','job'],['State','state'],['Crews',null],['Status','status'],['Actions',null,1]],rows,rs.length,null,D5J);
   }
   return '';
 }
@@ -1449,7 +1482,7 @@ function detailPage(){
   if(!e)return `<div class="content">${emptyState({ic:'question',title:'Not found',sub:'This item was archived or does not exist.',btnHtml:btn('Back to list',{k:'pri',act:'nav',attrs:`data-to="list/${t}"`})})}</div>`;
   const st=statusOf(e,S.day),a=st.a;
   let banner='';
-  if(t==='Job'&&e.o.state==='awaiting close')banner=`<div class="callout" style="margin:0" data-custom="Job lifecycle banner">${I('circle-info')}<span style="flex:1"><b>Awaiting close.</b> ${a.behind?'Some items are still missing; the job stays on the Overview until they are done.':'Everything is done. Close the job to stop tracking it.'}</span>${btn('Close job',{k:'sec',sm:1,act:'close-job'})}</div>`;
+  if(t==='Job'&&e.o.state==='awaiting close')banner=`<div class="callout warn" style="margin:0;align-items:center" data-custom="Job lifecycle banner (D-148)">${I('triangle-exclamation')}<span style="flex:1"><b>Awaiting close</b>${e.o.end?` · Ended <b>${fmtDay(e.o.end)}</b>`:''} · ${a.behind?plural(a.miss,'item')+' still missing':'Everything is done'}<span class="ib-tip" tabindex="0" role="img" aria-label="More" data-tip="It stays on the Overview until its items are done, or you close it.">${I('circle-info')}</span></span>${btn('Close job',{k:'sec',sm:1,ic:'lock',act:'close-job'})}</div>`;
   if(t==='Job'&&e.o.state==='closed')banner=`<div class="callout" style="margin:0;background:var(--s-lt)" data-custom="Job lifecycle banner">${I('lock','')}<span style="flex:1"><b>Closed.</b> This job is read-only. Its past days stay available.</span>${btn('Reopen',{k:'sec',sm:1,act:'reopen-job'})}</div>`;
   const tl=TABS_FOR(t);
   const mid=t==='Crew'?crewBody(e,st):`${tabs(tl,S.tab)}<div id="tabbody">${tabBar(e,st)}${tabContent(e,st)}</div>`;
@@ -1525,9 +1558,11 @@ function addNewModal(kind0='Site',pre={}){
   <div class="fld" data-mode="new"><b>Supervisors (optional)</b><div id="an-sup"></div><div class="fhelp">Supervisors are assigned here only. They do not get extra access yet.</div></div>`,
   foot:footBtns('an-go','Add')});
   const m=$('#mdl-ov');let kind=kind0;
-  const paint=()=>{$$('[data-for]',m).forEach(x=>x.hidden=!x.dataset.for.split(',').includes(kind)||!!x.dataset.off);$$('[data-mode]',m).forEach(x=>{if(!here)x.hidden=x.dataset.mode==='ex';else if(x.dataset.mode!==mode)x.hidden=true;else if(!x.dataset.for)x.hidden=false;else x.hidden=!x.dataset.for.split(',').includes(kind)});$('#an-go').textContent=here&&mode==='ex'?'Add jobs':'Add';$('#an-n').placeholder=kind+' name';const at=$('#an-at').value;$('#an-jown').hidden=!!at;$('#an-jinh').hidden=!at;if(at)$('#an-jt').textContent='Uses the address and working days of '+PL(at).name+' ('+wdText(wdOf(PL(at)))+').'};
+  const paint=()=>{/* one pass: a block shows only if its type list (data-for) AND its mode (data-mode) both allow it. Before, the mode pass overwrote the type pass, so the Job-only fields showed on every tab (Lallu, Dec 16) */
+  const showIf=x=>{const f=x.dataset.for,md=x.dataset.mode;if(f&&!f.split(',').includes(kind))return false;if(x.dataset.off)return false;if(md&&(here?md!==mode:md==='ex'))return false;return true};
+  $$('[data-for],[data-mode]',m).forEach(x=>x.hidden=!showIf(x));$('#an-go').textContent=here&&mode==='ex'?'Add jobs':'Add';$('#an-n').placeholder=kind+' name';const at=$('#an-at').value;$('#an-jown').hidden=!!at;$('#an-jinh').hidden=!at;if(at)$('#an-jt').textContent='Uses the address and working days of '+PL(at).name+' ('+wdText(wdOf(PL(at)))+').'};
   if(here&&$('#an-m'))segWire($('#an-m'),k=>{mode=k;js&&js.err(false);paint()});else if(!here)segWire($('#an-k'),k=>{kind=k;paint()});$('#an-at').onchange=paint;
-  const js=here?bisSelect('#an-jobs',{label:'Jobs',req:true,ph:'Search jobs',multi:true,noun:'jobs',page:10,items:()=>free().map(j=>({id:j.id,label:j.name,sub:'#'+j.num+' · No place yet'})),sel:[],
+  const js=here?bisSelect('#an-jobs',{label:'Jobs',req:true,ph:'Search jobs',multi:true,noun:'jobs',page:10,items:()=>free().map(j=>({id:j.id,label:j.name,sub:'No place yet'})),sel:[],
     empty:{ic:'briefcase',t:'No jobs without a place',s:'Every Job already has a place. Add a new one instead.'},onChange:()=>js&&js.err(false)}):null;
   paint();
   const sup=bisSelect('#an-sup',{ph:'Search people',multi:true,noun:'people',page:10,items:PPL,sel:[],empty:{ic:'user',t:'No supervisors',s:'Search for the people who look after it.'}});
@@ -1538,10 +1573,17 @@ function addNewModal(kind0='Site',pre={}){
       toast((ids.length===1?'Added “'+esc(JB(ids[0]).name)+'”':'Added '+ids.length+' jobs')+' to '+esc(p.name)+'. '+(ids.length===1?'It takes':'They take')+' its address and working days.',()=>{back.forEach(([j,a,w])=>{j.at=a;if(w)j.wd=w});bust();render()},'ok','Jobs added');return}
     const nm=$('#an-n').value.trim(),err=nameErr(nm,kind==='Job'?JOBS:PLACES,null,kind.toLowerCase());setErr('an-e',err,'an-n');if(err){$('#an-n').focus();return}
     const id=(kind==='Job'?'jn':kind[0].toLowerCase()+'n')+(NID++);
-    if(kind==='Job'){const at=$('#an-at').value;JOBS.push({id,name:nm,at:at||null,num:String(4400+JOBS.length*37),state:'active',supers:sup.get(),start:$('#an-s').value||null,end:$('#an-x').value||null,wd:at?undefined:readDays($('#an-jown'))})}
-    else PLACES.push({id,type:kind,name:nm,parent:kind==='Division'?null:$('#an-p').value,supers:sup.get(),addr:kind==='Division'?undefined:$('#an-a').value.trim()||undefined,wd:kind==='Division'?[1,2,3,4,5]:readDays($('#an-wd1')),onlySigned:false});
+    if(kind==='Job'){const at=$('#an-at').value;JOBS.push({id,name:nm,at:at||null,state:($('#an-x').value&&$('#an-x').value<TODAY)?'awaiting close':'active',supers:sup.get(),start:$('#an-s').value||null,end:$('#an-x').value||null,wd:at?undefined:readDays($('#an-jown'))})}
+    else PLACES.push({id,type:kind,name:nm,parent:kind==='Division'?null:$('#an-p').value,supers:sup.get(),addr:kind==='Division'?undefined:$('#an-a').value.trim()||undefined,wd:kind==='Division'?[1,2,3,4,5]:readDays($('#an-wd1')),onlySigned:kind!=='Division'&&portalSigned()});
     bust();closeModal();go('detail/'+kind+'/'+id);toast('Added “'+esc(nm)+'”. Attach a crew so people can sign in here.');
   };
+}
+
+/* Remove assignment (RQ-3 neighbour, D-125 pattern, D-147): held 7 seconds with Undo. It only takes the form away from people who have not started it:
+   people who already have a draft keep it on their To Do until they finish or the day ends, and the toast says so. */
+function removeAssignment(e,i){
+  const g=e.o.asg[i];if(!g)return;e.o.asg.splice(i,1);bust();render();
+  toast('Removed “'+esc(g.form)+'” from '+esc(e.name)+'.'+(g.started?' '+plural(g.started,'person','people')+' already started this. '+(g.started===1?'They keep':'They keep')+' their draft.':''),()=>{e.o.asg.splice(i,0,g);bust();render()},'ok',g.started?'Assignment removed':null);
 }
 
 /* ================= CREWS (S-2.1) ================= */
@@ -1806,7 +1848,8 @@ function ctxMenu(btn,ctx){
   else if(k==='req'){items=[['ed','Edit routine','pen-to-square','',()=>routineModal(RT(a))],['sub','Open submissions','arrow-up-right-from-square','',()=>go('tab:subs')]]}
   else if(k==='line'){const l=e.o.lines[+a];items=[['ed','Edit routine','pen-to-square','',()=>routineModal(RT(l.rid))],['rm','Remove from here','circle-minus','dng',noPast(()=>{const i=+a;const ln=e.o.lines.splice(i,1)[0];bust();render();toast('Removed “'+esc(RT(ln.rid).name)+'” from '+esc(e.name),()=>{e.o.lines.splice(i,0,ln);bust();render()})})]]}
   else if(k==='routine'){const r=RT(a);items=[['ed','Edit routine','pen-to-square','',()=>routineModal(r)],['rm','Remove routine','trash-can','dng',()=>{const sc=routineScope(r);if(sc.ids.length){cantRemoveRoutine(r);return}const i=ROUTINES.indexOf(r);ROUTINES.splice(i,1);bust();render();toast('Removed routine “'+esc(r.name)+'”',()=>{ROUTINES.splice(i,0,r);bust();render()})}]]}
-  else if(k==='jobrow'){items=[['open','Open job','arrow-up-right-from-square','',()=>go('detail/Job/'+a)]]}
+  else if(k==='asg'){items=[['rm','Remove assignment','circle-minus','dng',noPast(()=>removeAssignment(e,+a))]]}
+  else if(k==='jobrow'){items=[['open','Open job','arrow-up-right-from-square','',()=>go('detail/Job/'+a)],...(canCloseJob(ent('Job',a))?[['close','Close job','lock','',()=>closeJobModal(ent('Job',a))]]:[])]}
   else if(k==='sub'){items=[['o','View submission','eye','',()=>subPreview(+b)],['c','Open crew','users','',()=>go('detail/Crew/'+a)]]}
   else return;
   const el=openPop(btn,items.map(i=>i.slice(0,4)));el._fn=key=>items.find(i=>i[0]===key)[4]();
@@ -1863,7 +1906,7 @@ function bisSelect(root,cfg){
     const filt=!!q.trim(),l=list(),vis=filt?l:l.slice(0,shown);   /* combobox: while typing, every match shows and Load more hides (Routines W1) */
     /* Mika, Dec 15: Load more is the last row inside the scrolling list (shows once you scroll to the 10th), not pinned to the bottom.
        Multi-select gets a header with the count and a close button, so it is obvious how to put the list away (FM footer stays off). */
-    const hd=multi?`<div class="bs-ph" data-custom="Popover header with close (Mika, Dec 15)"><span>${sel.length?sel.length+' selected':`Choose ${cfg.noun||'items'}`}</span><button type="button" class="ib s22 bs-cl" data-close aria-label="Close list" data-tip="Close (Esc)">${I('xmark')}</button></div>`:'';
+    const hd=multi?`<div class="bs-ph" data-custom="Popover header with close (Mika, Dec 15)"><span>${sel.length?sel.length+' selected':`Choose ${cfg.noun||'items'}`}</span><button type="button" class="ib s22 bs-cl" tabindex="-1" data-close aria-label="Close list" data-tip="Close (Esc)">${I('xmark')}</button></div>`:'';
     pop.innerHTML=hd+(l.length?`<div class="bs-opts">${vis.map((x,i)=>{const on=sel.includes(x.id);return `<div class="bs-o${on?' on':''}${i===act?' act':''}" role="option" tabindex="-1" id="${uid}-o${i}" aria-selected="${on}" data-o="${x.id}">${multi?cbx(on?'on':''):''}<span class="nm">${hl(x.label,q.trim())}${x.sub?` <small>${esc(x.sub)}</small>`:''}</span>${x.tag?badge('info',esc(x.tag),1):''}${!multi&&on?`<span class="tick">${I('check')}</span>`:''}</div>`}).join('')}${!filt&&l.length>shown?`<button type="button" class="bs-more" tabindex="-1" data-more>Load more</button>`:''}</div>`
       :pkEmpty('magnifying-glass',`No ${cfg.noun||'results'} match “${esc(q.trim())}”`,'Check the spelling or try another name.'));
     const f=$('.bs-f',el);pop.style.top=(f.offsetTop+f.offsetHeight)+'px';
@@ -1877,19 +1920,23 @@ function bisSelect(root,cfg){
   const toggle=id=>{if(multi){sel=sel.includes(id)?sel.filter(x=>x!==id):[...sel,id]}else{sel=[id]}
     if(sel.length)setBad(false);paintPicked();paintField();fire();if(!multi){closeIt();inp.blur()}else paintPop()};
   const setBad=(b,msg)=>{bad=b;$('.bs-err',el).innerHTML=b&&msg?I('circle-exclamation')+' '+esc(msg):'';paintField();paintPicked()};
-  inp.addEventListener('focus',()=>{if(quiet){quiet=false;return}openIt()});
+  /* focusing the field (Tab) does not open the list: click, ↓, Enter or Space does (DS review #13) */
   const back=()=>{quiet=true;inp.focus();quiet=false};   /* focus back on the field without reopening the list */
   const opts=()=>[...pop.querySelectorAll('[data-o],[data-more]')];
   const more=()=>{const o=$('.bs-opts',pop),y=o?o.scrollTop:0;shown+=page;paintPop();const o2=$('.bs-opts',pop);if(o2)o2.scrollTop=y};inp.addEventListener('click',openIt);
   inp.addEventListener('input',()=>{q=inp.value;shown=page;act=list().length?0:-1;if(!open)openIt();paintField();paintPop()});
-  inp.addEventListener('keydown',e=>{
-    const n=Math.min(list().length,shown);
-    /* keyboard into the list (Routines W1, Mika Dec 15): ↓ or Tab from the field moves focus to the first option */
-    if(e.key==='ArrowDown'||(e.key==='Tab'&&!e.shiftKey&&open&&n)){e.preventDefault();if(!open)openIt();const o=opts()[0];if(o)o.focus()}
-    else if(e.key==='ArrowUp'){e.preventDefault();act=Math.max(0,act-1);paintPop()}
-    else if(e.key==='Enter'&&open&&act>=0){e.preventDefault();const x=list()[act];if(x)toggle(x.id)}
-    else if(e.key==='Escape'&&open){e.preventDefault();e.stopPropagation();closeIt()}
-    else if(e.key==='Tab')closeIt();
+  /* Keyboard (DS review #13, Dec 16; BisSelect card): the field is the one tab stop. ↓ / Enter / Space opens the list; ↑ / ↓ move the highlight (focus stays in
+     the field, aria-activedescendant); Enter or Space picks; Esc closes; Tab leaves and never walks the options. Space only picks while nothing is typed. */
+  inp.addEventListener("keydown",e=>{
+    const k=e.key,L=list().length,n=q.trim()?L:Math.min(L,shown);
+    if(k==="ArrowDown"){e.preventDefault();if(!open){openIt();return}
+      if(act>=n-1&&!q.trim()&&L>shown){shown+=page}   /* keyboard reaches Load more: the next page appears and the highlight moves on */
+      act=Math.min(Math.min(L,q.trim()?L:shown)-1,act+1);paintPop()}
+    else if(k==="ArrowUp"){e.preventDefault();if(!open){openIt();return}act=Math.max(0,act-1);paintPop()}
+    else if(k==="Enter"||(k===" "&&!q)){if(!open){e.preventDefault();openIt();return}
+      if(act>=0){e.preventDefault();const x=list()[act];if(x)toggle(x.id)}}
+    else if(k==="Escape"&&open){e.preventDefault();e.stopPropagation();closeIt()}
+    else if(k==="Tab")closeIt();
   });
   /* in the list: ↑/↓ and Tab move, Shift+Tab or ↑ on the first goes back to the field, Enter or Space picks (multi keeps focus on the row,
      single closes and returns to the field), Esc closes and returns to the field */
@@ -2016,7 +2063,10 @@ function assignModal(ents,pre={}){
       const n=st.who==='all'?ppl.length:st.who==='crew'?crewPpl.size:st.people.length;
       const to=st.who==='crew'?`${st.crews.length===1?esc(CR(st.crews[0]).name):plural(st.crews.length,'crew')} (${plural(n,'person','people')})`:st.who==='all'?`everyone here (${plural(n,'person','people')})`:plural(n,'person','people');
       const fn=st.forms.length===1?'“'+esc(ASSIGN_FORMS.find(f=>f.id===st.forms[0]).label)+'”':plural(st.forms.length,'form');
-      closeModal();S.sel=new Set();S.editMode=false;render();toast(`${fn.replace(/^“|”$/g,'')} assigned to ${to}. Due today, owed once they sign in.`,null,'ok',st.forms.length===1?'Form assigned':'Forms assigned')};
+      /* S-6.1: the assigned form shows in each place's Requirements tab at once as "Assigned" (AS-5, D-147). started = how many already have a draft (sample: a few when 3 or more owe it) */
+      const srcTxt=st.who==='crew'?(st.crews.length===1?CR(st.crews[0]).name:plural(st.crews.length,'crew')):st.who==='all'?'Everyone here':plural(n,'person','people');
+      ents.forEach(en=>st.forms.forEach(fid=>{const lab=ASSIGN_FORMS.find(f=>f.id===fid).label;(en.o.asg=en.o.asg||[]).push({id:'ag'+(NID++),form:lab,src:srcTxt,n,started:n>=3?(hash(en.id+fid)%2)+1:0})}));
+      closeModal();S.sel=new Set();S.editMode=false;bust();render();toast(`${fn.replace(/^“|”$/g,'')} assigned to ${to}. Due today, owed once they sign in.`,null,'ok',st.forms.length===1?'Form assigned':'Forms assigned')};
     if(pre.err===2){cards.err(true);msg('Choose who owes it.')}
     if(pre.err===3&&cs)cs.err(true,'Choose at least one crew.');
     if(pre.err===4)lb.err(true,'Choose at least one person.');
@@ -2151,12 +2201,12 @@ function openModal({title,body,foot,custom,w,label,warn}){const m=$('#mdl-ov');m
 /* closeModal: in editset.js (it also clears the unsaved-changes guard) */
 /* Unsaved changes (Mika, Dec 15: "anytime I click outside the modal it just leaves ... all my progress will be lost"): a click outside, Esc or
    the × never throws away changes. A warning Section Message appears at the top of the modal: the modal's own main action, or Close without
-   saving. Cancel stays the deliberate way out. Same pattern as the onboarding Create routine dialog. The Edit modal keeps its own confirm. */
+   saving. Cancel stays the deliberate way out. Same pattern as the onboarding Create routine dialog. The Edit modal uses it too (DS review #10, Dec 16); the Confirm dialog stays only for leaving Settings. */
 let MD_SNAP=null;
 function mdSnap(){const d=$('#mdl-ov .mdl');if(!d)return '';
   const v=[...d.querySelectorAll('input,textarea,select')].filter(x=>!x.closest('.bs-pop')&&!x.closest('#md-warn')&&!(x.getAttribute('role')==='combobox'&&x.closest('.bs')&&x.closest('.bs').dataset.comp!=='BisSelect')).map(x=>x.type==='checkbox'||x.type==='radio'?x.checked:x.value);
   return JSON.stringify([v,[...d.querySelectorAll('.bs-rows')].map(x=>x.textContent),[...d.querySelectorAll('.dtile.on,.seg .on,[aria-pressed="true"]')].map(x=>x.textContent)])}
-const mdDirty=()=>MD_SNAP!==null&&typeof CX_GUARD!=='undefined'&&!CX_GUARD&&mdSnap()!==MD_SNAP;
+const mdDirty=()=>MD_SNAP!==null&&(typeof CX_GUARD!=='undefined'&&CX_GUARD?CX_GUARD():mdSnap()!==MD_SNAP);
 function mdWarn(){const d=$('#mdl-ov .mdl'),body=$('.mc2',d),pri=$('.mf .btn.pri',d);if(!body)return closeModal();
   let w=$('#md-warn');if(!w){w=document.createElement('div');w.id='md-warn';w.className='smsg warn';w.setAttribute('role','alert');w.dataset.comp='Section Message · warning, with actions';body.prepend(w)}
   const lab=pri?pri.textContent.trim():'';
@@ -2173,7 +2223,14 @@ addEventListener('keydown',e=>{if(e.key!=='Tab'||e.defaultPrevented)return;const
   if(!e.shiftKey&&c===f[f.length-1]){e.preventDefault();f[0].focus()}else if(e.shiftKey&&c===f[0]){e.preventDefault();f[f.length-1].focus()}});
 
 /* assign forms: moved to pickers.js (Pt.18, Figma 954:17611). Edit modal: editset.js */
-function closeJobModal(e){openModal({title:'Close '+esc(e.name)+'?',body:`<p style="margin:0">Nothing more is owed on this job once it is closed. You can reopen it later.</p>`,foot:`<button class="btn sec" data-md="close">Cancel</button><button class="btn pri" id="cj">Close job</button>`});$('#cj').onclick=()=>{e.o.state='closed';closeModal();Object.keys(OVC).forEach(k=>delete OVC[k]);render();toast('Closed “'+esc(e.name)+'”',()=>{e.o.state='awaiting close';Object.keys(OVC).forEach(k=>delete OVC[k]);render()})}}
+/* Close job (JB-4, S-1.7): an admin can close any Active Job at any time, and an Awaiting-close one. With work outstanding today the dialog warns the same way as
+   Archive (AR-3): the count, then "{form}: N missing". Nothing outstanding: the plain dialog. Undo puts the Job back in the state it was in. */
+function closeJobModal(e){
+  if(S.day!==TODAY){toast('Past days are read-only');return}
+  const miss=aggOf(e,TODAY).miss,list=miss?submissionRows(e,TODAY).filter(r=>outstanding(r.it)):[],byForm={};list.forEach(r=>{byForm[r.f.name]=(byForm[r.f.name]||0)+1});
+  openModal({title:'Close '+esc(e.name)+'?',custom:'Close job (JB-4; outstanding warning = Archive AR-3)',body:`<p style="margin:0">Nothing more is owed on this job once it is closed. You can reopen it later.</p>${miss?`<div class="callout warn">${I('triangle-exclamation')}<span><b>${plural(miss,'item')} outstanding today.</b> They stop being owed and stay in history, marked unfinished.<ul class="lst">${Object.entries(byForm).map(([n,c])=>`<li>${esc(n)}: ${c} missing</li>`).join('')}</ul></span></div>`:''}`,foot:`<button class="btn sec" data-md="close">Cancel</button><button class="btn pri" id="cj">Close job</button>`});
+  $('#cj').onclick=()=>{const was=e.o.state;e.o.state='closed';closeModal();bust();Object.keys(OVC).forEach(k=>delete OVC[k]);render();toast('Closed “'+esc(e.name)+'”',()=>{e.o.state=was;bust();Object.keys(OVC).forEach(k=>delete OVC[k]);render()})}}
+const canCloseJob=en=>en&&en.type==='Job'&&en.o.state==='active';
 /* waiting-on drawer */
 function drawer(){
   const iso=S.day,all=waitingOn(iso);const dw=$('#dwr'),ov=$('#dwr-ov');let q='';
@@ -2191,6 +2248,18 @@ const tipEl=$('#tip');
 /* data-tipd = wait that many ms before showing (tabs: 2 s, Mika Dec 15) */
 let TIP_T=null;
 const tipShow=t=>{if(!t.isConnected)return;tipEl.textContent=t.dataset.tip;tipEl.style.display='block';const r=t.getBoundingClientRect(),w=tipEl.offsetWidth;tipEl.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';tipEl.style.top=(r.top-tipEl.offsetHeight-6<4?r.bottom+6:r.top-tipEl.offsetHeight-6)+'px'};
+/* Popovers and tooltips are fixed, so no scroll area or card can clip them: placed from the trigger's box, kept inside the window */
+function placeFloat(trg){
+  const o=trg.querySelector(':scope>.ocp'),t=trg.matches('.tipw')?trg.querySelector(':scope>.tip'):null,r=trg.getBoundingClientRect();
+  if(o){o.style.display='flex';const w=o.offsetWidth,h=o.offsetHeight,cx=r.left+r.width/2;const x=Math.max(8,Math.min(innerWidth-w-8,cx-w/2));
+    const below=r.bottom+10+h<=innerHeight-8||r.top-10-h<8;o.style.removeProperty('display');
+    o.style.setProperty('--ox',x+'px');o.style.setProperty('--oy',(below?r.bottom+10:r.top-10-h)+'px');o.style.setProperty('--ax',Math.max(14,Math.min(w-14,cx-x))+'px')}
+  if(t){t.style.display='block';const w=t.offsetWidth,h=t.offsetHeight;t.style.removeProperty('display');
+    const left=r.left-8-w>=6;t.style.setProperty('--tx',(left?r.left-8-w:Math.min(innerWidth-w-6,r.right+8))+'px');t.style.setProperty('--ty',Math.max(6,Math.min(innerHeight-h-6,r.top+r.height/2-h/2))+'px');t.classList.toggle('flip',!left)}
+}
+let FLT=null;
+['mouseover','focusin'].forEach(ev=>document.addEventListener(ev,e=>{const t=e.target.closest&&e.target.closest('.oc4w,.tipw');if(t){FLT=t;placeFloat(t)}}));
+addEventListener('scroll',()=>{if(FLT&&FLT.isConnected)placeFloat(FLT)},true);addEventListener('resize',()=>{if(FLT&&FLT.isConnected)placeFloat(FLT)});
 document.addEventListener('mouseover',e=>{const t=e.target.closest('[data-tip]');if(!t||!t.dataset.tip)return;if(e.relatedTarget&&t.contains(e.relatedTarget))return;clearTimeout(TIP_T);if(t.dataset.tipd){TIP_T=setTimeout(()=>tipShow(t),+t.dataset.tipd);return}tipEl.textContent=t.dataset.tip;tipEl.style.display='block';const r=t.getBoundingClientRect(),w=tipEl.offsetWidth;tipEl.style.left=Math.max(6,Math.min(innerWidth-w-6,r.left+r.width/2-w/2))+'px';tipEl.style.top=(r.top-tipEl.offsetHeight-6<4?r.bottom+6:r.top-tipEl.offsetHeight-6)+'px'});
 document.addEventListener('mouseout',e=>{const t=e.target.closest('[data-tip]');if(!t||(e.relatedTarget&&t.contains(e.relatedTarget)))return;clearTimeout(TIP_T);tipEl.style.display='none'});
 document.addEventListener('mousedown',()=>{clearTimeout(TIP_T)},true);
@@ -2234,8 +2303,8 @@ $('#app').addEventListener('click',e=>{
     case 'close-job':{const [,,id]=S.route.split('/');closeJobModal(ent('Job',id));break}
     case 'reopen-job':{const [,,id]=S.route.split('/');const e2=ent('Job',id);e2.o.state='active';Object.keys(OVC).forEach(k=>delete OVC[k]);render();toast('Reopened “'+esc(e2.name)+'”');break}
     case 'rowgo':go(d.to);break;
-    case 'rowmenu':{const e2=ent(d.t,d.id);const el=openPop(t,[['open','Open','arrow-up-right-from-square'],['assign','Assign forms','circle-plus'],['archive','Archive','box-archive','dng']]);el._e=e2;break}
-    case 'recmenu':{const [,tt,id]=S.route.split('/');const el=openPop(t,[['archive','Archive','box-archive','dng']]);el._e=ent(tt,id);break}
+    case 'rowmenu':{const e2=ent(d.t,d.id);const el=openPop(t,[['open','Open','arrow-up-right-from-square'],['assign','Assign forms','circle-plus'],...(canCloseJob(e2)?[['close','Close job','lock']]:[]),['archive','Archive','box-archive','dng']]);el._e=e2;break}
+    case 'recmenu':{const [,tt,id]=S.route.split('/');const e2=ent(tt,id);const el=openPop(t,[...(canCloseJob(e2)?[['close','Close job','lock']]:[]),['archive','Archive','box-archive','dng']]);el._e=e2;break}
     case 'ctx':ctxMenu(t,d.ctx);break;
     case 'sub-view':subPreview(+d.i);break;
     case 'sub-dl':subDownload(SUB_ROWS[+d.i]);break;
@@ -2265,6 +2334,7 @@ document.addEventListener('click',e=>{
   if(k==='all'){S.shown=1e9;render()}else if(k==='top'){const a=$('#area');a&&(a.scrollTop=0)}
   else if(k==='open')go('detail/'+en.type+'/'+en.id);
   else if(k==='assign'){if(S.day!==TODAY)toast('Past days are read-only');else assignModal([en])}
+  else if(k==='close')closeJobModal(en);
   else if(k==='archive')archiveEnt(en);
 });
 $('#app').addEventListener('change',e=>{const t=e.target;if(t.dataset&&t.dataset.act==='sel-all'){t.click&&0;const {ents}=listSorted(S.type,S.day);const vis=ents.slice(0,S.shown).map(x=>x.e.id);vis.forEach(i=>t.checked?S.sel.add(i):S.sel.delete(i));render()}else if(t.dataset&&t.dataset.act==='sel'){t.checked?S.sel.add(t.dataset.id):S.sel.delete(t.dataset.id);render()}});
@@ -2328,7 +2398,10 @@ const VIEWS=[
  ['Dialogs','Edit',()=>({route:'detail/Site/'+behindOf('Site').id,after:()=>editModal(ent('Site',behindOf('Site').id))})],
  ['Dialogs','Archive warning · division with places',()=>({route:'detail/Division/d0',after:()=>archiveEnt(ent('Division','d0'))})],
  ['Dialogs','Archive warning · site with missing work',()=>{const id=behindOf('Site').id;return {route:'detail/Site/'+id,after:()=>archiveEnt(ent('Site',id))}}],
- ['Dialogs','Close job',()=>({route:'detail/Job/j19',after:()=>closeJobModal(ent('Job','j19'))})],
+ ['Dialogs','Close job · awaiting close, nothing outstanding',()=>({route:'detail/Job/j19',after:()=>closeJobModal(ent('Job','j19'))})],
+ ['Dialogs','Close job · Active Job with items outstanding (JB-4, same warning as Archive)',()=>{const j=JOBS.find(j=>j.state==='active'&&aggOf(ent('Job',j.id),TODAY).miss>0)||JOBS[0];return {route:'detail/Job/'+j.id,after:()=>closeJobModal(ent('Job',j.id))}}],
+ ['Detail pages','Site · set to "Expect people once they sign in" (Attendance card, nobody missing until they sign in)',()=>{cxReset();const s=PLACES.filter(p=>p.type==='Site'&&p.onlySigned)[0];return {route:'detail/Site/'+s.id,tab:'people'}}],
+ ['Add and manage','Site · Requirements with assigned one-off forms (Assigned badge, Remove assignment)',()=>{const e=ent('Site',behindOf('Site').id),n=aggOf(e,TODAY).people.length;e.o.asg=[{id:'agx1',form:ASSIGN_FORMS[0].label,src:'Everyone here',n,started:0},{id:'agx2',form:ASSIGN_FORMS[1].label,src:crewsOf(e)[0]?crewsOf(e)[0].name:'1 crew',n:Math.min(n,6),started:2}];return {route:'detail/Site/'+e.id,tab:'reqs'}}],
  /* ---- added in Pt.14: the W1 gaps (not in the Figma; every one is tagged custom) ---- */
  ['Add and manage','Add new · Site',()=>({route:'list/Site',type:'Site',after:()=>addNewModal('Site')})],
  ['Add and manage','Add new · Job',()=>({route:'list/Job',type:'Job',after:()=>addNewModal('Job')})],
@@ -2385,6 +2458,7 @@ const VIEWS=[
 function applyView(i){
   if(typeof cxSoftReset==='function')cxSoftReset();attReset();
   PLACES.forEach(x=>{if(x._demoArch){x.archived=false;delete x._demoArch}});
+  [...PLACES,...JOBS].forEach(o=>{delete o.asg;o.onlySigned=false;o.signOwn=null});   /* each review state starts with no assigned forms and "Expect people once they sign in" off */
   closeModal();closeDrawer();closePop();setScn('normal');S=Object.assign(S0(),{navCol:S.navCol});Object.keys(OVC).forEach(k=>delete OVC[k]);const v=VIEWS[i][2]();Object.keys(OVC).forEach(k=>delete OVC[k]);
   setScn(v.scn||'normal');$('#scn').value=SCN;
   const after=v.after;delete v.after;delete v.scn;
@@ -2442,7 +2516,7 @@ function cxReset(){
   [...PLACES,...JOBS].forEach(o=>{o.wdOwn=null;o.signOwn=null;if(!(o.at))o.wd=[1,2,3,4,5];o.onlySigned=false});
   const b=behindOf('Site').id,sites=PLACES.filter(p=>p.type==='Site'&&p.id!==b);
   sites.slice(0,3).forEach(s=>{s.wdOwn=[1,2,3,4,5,6];s.wd=s.wdOwn});
-  sites[0].signOwn=true;sites[6].signOwn=true;
+  sites[0].signOwn=true;sites[0].onlySigned=true;sites[6].signOwn=true;sites[6].onlySigned=true;
   const j=cxJobNoSite();j.wdOwn=[1,2,3,4];j.wd=j.wdOwn;
 }
 const cxJobNoSite=()=>JOBS.find(j=>!j.at&&j.state==='active');
@@ -2463,7 +2537,7 @@ const cxMsg=(txt,k='info')=>`<div class="cx-sm ${k}" role="status" data-comp="Se
 const cxSwt=(id,on,label,help)=>`<div class="fld" data-custom="Switch: no switch in the DS New/Updated section (flag)">${swt(id,on,label)}${help?`<div class="fhelp">${help}</div>`:''}<div class="cx-st" id="${id}s"></div></div>`;
 const cxDays=(id,sel)=>`<div id="${id}" data-custom="BisDayPicker (R-017, signed off look; not in the New/Updated section)" data-ds-standin="R-017">${dayTiles(sel)}</div>`;
 /* ===== Decided with Mika, Dec 15 (round 2) =====
-   1 unsaved changes: closing Edit or leaving Settings asks "Discard your changes?"  2 archived: no Edit (list shows Restore only);
+   1 unsaved changes: closing Edit shows the warning Section Message in the modal; leaving Settings asks "Discard your changes?"  2 archived: no Edit (list shows Restore only);
    a closed Job edits name and supervisors only  3 admins only: supervisors see Settings read-only and no Edit
    4 save fails: error snackbar, the form stays open with what they typed  5 name, address, supervisors change now; days and
    sign-in from tomorrow  6 changing the word for Jobs asks first */
@@ -2476,16 +2550,15 @@ function cxConfirm({title,body,ok,keep,onOk}){cxCfClose();
   c.innerHTML=`<div class="mdl" role="alertdialog" aria-modal="true" aria-label="${esc(title)}" data-custom="Confirm dialog (BisModal, small; not in the New/Updated section)" style="width:440px"><div class="mh"><h2>${title}</h2><button class="ib s32" data-cf="keep" aria-label="Close" style="background:none">${I('xmark')}</button></div><div class="mc2"><p style="margin:0;font-size:14px;line-height:20px">${body}</p></div><div class="mf"><span class="cx-bg" data-comp="Button Group"><button class="btn sec" data-cf="keep">${keep||'Keep editing'}</button><button class="btn pri" data-cf="ok">${ok}</button></span></div></div>`;
   document.body.appendChild(c);$('[data-cf=keep].btn',c).focus();
   c.onclick=ev=>{const b=ev.target.closest('[data-cf]');if(ev.target===c||(b&&b.dataset.cf==='keep')){cxCfClose();return}if(b&&b.dataset.cf==='ok'){cxCfClose();onOk()}}}
+/* Confirm dialog: only for leaving Settings (a full page with a sticky save bar). Modals, Edit included, use the warning Section Message (DS review #10). */
 const cxDiscard=onOk=>cxConfirm({title:'Discard your changes?',body:'You have changes that aren’t saved. If you leave now, they’re lost.',ok:'Discard',onOk});
 document.addEventListener('click',ev=>{
   if($('#cx-cf')||CX_PASS)return;const m=$('#mdl-ov');
-  if(CX_GUARD&&m.classList.contains('on')&&(ev.target===m||ev.target.closest('#mdl-ov [data-md=close]'))&&CX_GUARD()){ev.stopPropagation();ev.preventDefault();cxDiscard(closeModal);return}
   const nav=ev.target.closest('[data-act=nav]');
   if(nav&&S.route==='settings'&&CXD&&CXD.dirty&&nav.dataset.to!=='settings'){ev.stopPropagation();ev.preventDefault();cxDiscard(()=>{CXD=null;CX_PASS=true;nav.click();CX_PASS=false})}
 },true);
 addEventListener('keydown',ev=>{if(ev.key!=='Escape')return;
-  if($('#cx-cf')){ev.stopImmediatePropagation();cxCfClose();return}
-  const m=$('#mdl-ov');if(CX_GUARD&&m.classList.contains('on')&&!$('#mdl-ov [aria-expanded="true"]')&&CX_GUARD()){ev.stopImmediatePropagation();cxDiscard(closeModal)}},true);
+  if($('#cx-cf')){ev.stopImmediatePropagation();cxCfClose()}},true);
 
 /* Portaled picker list: now part of BisSelect (bsPlace in pickers.js), for every modal */
 
@@ -2498,7 +2571,7 @@ function editModal(e,pre={}){
   const days=hasDays?`<div class="cx-grp">
     <div class="cx-gh"><b>Days and sign-in</b><span>Follows Settings unless you change it here. Changes apply from tomorrow.</span></div>
     <div class="fld"><b>Working days</b>${cxDays('ed-wd',st.wd||CXS.wd)}<div class="ferr" id="ed-wde" role="alert"></div><div class="cx-st" id="ed-wds"></div></div>
-    ${hasSign?cxSwt('ed-sg',effSg(),'Expect people once they sign in','If this is on, people owe forms here only after they sign in. For irregular work.'):''}</div>`:'';
+    ${hasSign?cxSwt('ed-sg',effSg(),'Expect people once they sign in','If this is on, nobody is missing here until they sign in. For irregular work.'):''}</div>`:'';
   const date=(lb,id,v,eid)=>`<div class="fld"><b>${lb}</b><input class="fi" id="${id}" type="date" value="${v||''}" data-custom="Date field: no date input in the DS New/Updated section">${eid?`<div class="ferr" id="${eid}" role="alert"></div>`:''}</div>`;
   const jobF=job?`<div class="frow">${date('Start date (optional)','ed-s',o.start)}${date('Expected end (optional)','ed-x',o.end,'ed-xe')}</div>
     ${o.at?cxMsg(`Uses the address and working days of ${esc(PL(o.at).name)} (${wdText(wdOf(PL(o.at)))}).`):''}`:'';
@@ -2550,7 +2623,7 @@ function editModal(e,pre={}){
   const sig=()=>JSON.stringify([nIn.value,sp.get(),place?$('#ed-a').value:0,job?[$('#ed-s').value,$('#ed-x').value]:0,st.wd,st.sg]),s0=sig();
   CX_GUARD=()=>sig()!==s0;
   /* Mika, Dec 15: the footer shows only Close until something changes, then Cancel + Save */
-  let fd=null;const paintFoot=()=>{const d=CX_GUARD();if(d===fd)return;fd=d;
+  let fd=null;const paintFoot=()=>{if(!CX_GUARD)return;const d=CX_GUARD();if(d===fd)return;fd=d;
     $('.mf',m).innerHTML=d?`<span class="cx-bg" data-comp="Button Group"><button class="btn sec" data-md="close">Cancel</button><button class="btn pri" id="ed-go">Save</button></span>`
       :`<span class="cx-bg" data-comp="Button Group · single"><button class="btn sec" data-md="close">Close</button></span>`;
     if(d)$('#ed-go').onclick=go};
@@ -2595,12 +2668,12 @@ function cxPaintSet(){
   const toc=`<nav class="cx-toc" aria-label="Settings sections" data-custom="Settings table of contents (sticky; same idea as other BIS settings pages, not in the DS New/Updated section)">${SECS.map(([k,t],i)=>`<button type="button" data-toc="${k}"${i?'':' aria-current="true"'}><span class="n">${i+1}</span>${t}</button>`).join('')}</nav>`;
   h.innerHTML=(ro?cxMsg('Only admins can change these settings. Ask an admin if something needs to change.'):'')+`<div class="cx-setl">${toc}<fieldset class="cx-fs"${ro?' disabled':''}>
   <section class="scard cx-bsec" data-comp="BisSection · base, primary bar, title + subtitle (Figma 3666:2952; R-035)" id="cx-sec-time">${head('Day and time','When a day starts and ends for every Site and Job.')}
-    ${row('Time zone','Used for sign-in times and the end of the day.','<div class="cx-w" id="cx-tz"></div>')}
+    ${row('Time zone','One time zone for the whole portal. Used for sign-in times and the end of the day.','<div class="cx-w" id="cx-tz"></div>')}
     ${row('End of day','Work before this time counts toward the day before. For night shifts.','<div class="cx-w" id="cx-end"></div>')}
   </section>
   <section class="scard cx-bsec" data-comp="BisSection · base, primary bar, title + subtitle (Figma 3666:2952; R-035)" id="cx-sec-days">${head('Working days and sign-in','The defaults for every Site and Job.')}
     ${row('Working days','Sites and Jobs use these unless they set their own.',`${cxDays('cx-wd',D.wd)}<div class="ferr" id="cx-wde" role="alert"></div>${ownLine(own.wd,'wd')}`)}
-    ${row('Expect people once they sign in','If this is on, people owe forms only after they sign in. For irregular work.',`<div data-custom="Switch: no switch in the DS New/Updated section (flag)">${swt('cx-sg',D.signed,cxSg(D.signed))}</div>${ownLine(own.sg,'sg')}`)}
+    ${row('Expect people once they sign in','If this is on, nobody is missing until they sign in. For irregular work. A Job at a Site follows its Site; a Job with no place follows this.',`<div data-custom="Switch: no switch in the DS New/Updated section (flag)">${swt('cx-sg',D.signed,cxSg(D.signed))}</div>${ownLine(own.sg,'sg')}`)}
   </section>
   <section class="scard cx-bsec" data-comp="BisSection · base, primary bar, title + subtitle (Figma 3666:2952; R-035)" id="cx-sec-words">${head('Your words','Help and support always say Site, Job and Crew.')}
     ${row('Word for Jobs','Shows everywhere in Field Management.','<div class="cx-w" id="cx-jw"></div>')}
@@ -2824,11 +2897,15 @@ const attSub=(r,iso)=>{const today=iso===TODAY,tm=timeStr(r.at.t||0);
 /* summary: a Section built like the Overview summary cards; its header holds the button that opens attendance */
 function attSummary(a,iso,{btn:withBtn=true,flat=false}={}){
   const past=iso!==TODAY,exp=a.expected,here=a.signed,not=exp-here,pc=exp?Math.round(here/exp*100):0;
-  const head=exp===0?`<div class="ok-line" style="color:var(--text-2)">No one expected</div><div class="nt">Not a working day here.</div>`
+  /* A place set to "Expect people once they sign in" (1C open item 4, designed Dec 29): nobody is expected until they sign in, so there is no "of N" and no "not yet" count.
+     The card says how many signed in, and one line says why nobody is missing. */
+  const osHead=a.onSign&&!(exp===0&&a.off>0)?`<div class="pct"><b>${here}</b><span>${past?'signed in':'signed in so far'}</span></div><div class="nt">Nobody is expected here until they sign in.</div>
+     <div class="leg"><span><i style="background:var(--ok)"></i>${here} signed in</span>${a.away?`<span><i style="background:var(--icon-lt)"></i>${a.away} away</span>`:''}${a.els?`<span><i style="background:var(--ok);opacity:.45"></i>${a.els} signed in elsewhere</span>`:''}</div>`:null;
+  const head=osHead?osHead:exp===0?`<div class="ok-line" style="color:var(--text-2)">No one expected</div><div class="nt">Not a working day here.</div>`
     :`<div class="pct"><b>${here}</b><span>of ${exp} here</span>${not===0?`<span class="att-all">${I('circle-check')}Everyone expected is here</span>`:''}</div><div class="pbar"><i class="ok" style="width:${pc}%"></i><i class="rest"></i></div>
      <div class="leg"><span><i style="background:var(--ok)"></i>${here} here</span><span><i style="background:transparent;border:1.5px solid var(--icon-lt)"></i>${not} ${past?'didn’t sign in':'not yet'}</span>${a.away?`<span><i style="background:var(--icon-lt)"></i>${a.away} away</span>`:''}${a.els?`<span><i style="background:var(--ok);opacity:.45"></i>${a.els} signed in elsewhere</span>`:''}</div>`;
   if(flat)return `<div class="att-flat" data-custom="Attendance counts (no card inside the modal)">${head}</div>`;
-  const b=withBtn&&exp>0?`<span class="att-open">${btn(past?'View attendance':'Take attendance',{k:'secp',sm:1,ic:past?'eye':'clipboard-check',attrs:'data-aa="open"'})}</span>`:'';
+  const b=withBtn&&(exp>0||a.onSign)?`<span class="att-open">${btn(past?'View attendance':'Take attendance',{k:'secp',sm:1,ic:past?'eye':'clipboard-check',attrs:'data-aa="open"'})}</span>`:'';
   return `<div class="sc att-sum" data-comp="Section" style="cursor:default"><div class="h"><span class="tile16">${I('clipboard-user')}</span><b>${past?'Attendance · '+dayLabel(iso):'Attendance today'}</b>${b}</div><div class="b">${head}</div></div>`;
 }
 function peopleWrap(e,st){return `<div class="att-page">${attSummary(st.a,S.day,{btn:false})}${peopleTab(e,st)}</div>`}
